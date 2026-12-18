@@ -153,11 +153,356 @@
       background: linear-gradient(180deg, #e7f6ff 0%, #fff7fa 62%, #e5f5ea 100%);
       border: 2px solid #f2e4ec;
       border-radius: 26px;
-      padding: 18px 16px 20px;
+      padding: 18px 16px 18px;
       text-align: center;
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
+      transition: background 0.6s ease, color 0.4s ease, border-color 0.4s ease;
+    }
+
+    /* 10 chủ đề khung cảnh */
+    .plant-stage.theme-garden {
+      background: linear-gradient(180deg, #e7f6ff 0%, #fff7fa 62%, #e5f5ea 100%);
+      border-color: #f2e4ec;
+      color: var(--text-main);
+    }
+    .plant-stage.theme-sunset {
+      background: linear-gradient(180deg, #ffd6a5 0%, #ffcfd2 55%, #fde4cf 100%);
+      border-color: #f7c6c7;
+      color: #5a3e4d;
+    }
+    .plant-stage.theme-night {
+      background: linear-gradient(180deg, #2b2d42 0%, #4a4e69 58%, #3c4858 100%);
+      border-color: #4a4e69;
+      color: #fff8f0;
+    }
+    .plant-stage.theme-night .stage-label { color: #d7d2e8; }
+    .plant-stage.theme-window {
+      background: linear-gradient(180deg, #fff8e7 0%, #fdf0d5 62%, #eae2b7 100%);
+      border-color: #ebdcb9;
+      color: #5c4b3a;
+    }
+    .plant-stage.theme-sakura {
+      background: linear-gradient(180deg, #ffe5ec 0%, #fff0f3 60%, #e9f5db 100%);
+      border-color: #f8c8d8;
+      color: #5c3d4e;
+    }
+    .plant-stage.theme-rain {
+      background: linear-gradient(180deg, #cbd5e1 0%, #e2e8f0 58%, #d8e7e4 100%);
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .plant-stage.theme-snow {
+      background: linear-gradient(180deg, #dbeafe 0%, #f0f9ff 62%, #ffffff 100%);
+      border-color: #bfdbfe;
+      color: #334155;
+    }
+    .plant-stage.theme-rainbow {
+      background: linear-gradient(180deg, #e0f2fe 0%, #fdf2f8 55%, #ecfdf5 100%);
+      border-color: #e9d5ff;
+      color: #4a3f47;
+    }
+    .plant-stage.theme-ocean {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 58%, #fef3c7 100%);
+      border-color: #7dd3fc;
+      color: #1e3a5f;
+    }
+    .plant-stage.theme-autumn {
+      background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 55%, #fef3c7 100%);
+      border-color: #fdba74;
+      color: #5c3d2e;
+    }
+
+    /* Khối hiệu ứng môi trường cho từng theme */
+    .scene-fx {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .fx-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    .theme-garden .fx-garden,
+    .theme-sunset .fx-sunset,
+    .theme-night .fx-night,
+    .theme-window .fx-window,
+    .theme-sakura .fx-sakura,
+    .theme-rain .fx-rain,
+    .theme-snow .fx-snow,
+    .theme-rainbow .fx-rainbow,
+    .theme-ocean .fx-ocean,
+    .theme-autumn .fx-autumn {
+      opacity: 1;
+    }
+
+    /* 1. Sân vườn: Mây trắng trôi */
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.6);
+      animation: cloudDrift 18s linear infinite;
+    }
+    .cloud::before, .cloud::after {
+      content: "";
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .cloud.c1 { width: 64px; height: 22px; top: 22px; left: -70px; }
+    .cloud.c1::before { width: 26px; height: 26px; top: -12px; left: 10px; }
+    .cloud.c1::after { width: 20px; height: 20px; top: -8px; right: 12px; }
+    .cloud.c2 { width: 48px; height: 16px; top: 58px; left: -60px; animation-duration: 24s; animation-delay: 8s; opacity: 0.7; }
+    .cloud.c2::before { width: 20px; height: 20px; top: -10px; left: 8px; }
+    @keyframes cloudDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(580px); }
+    }
+
+    /* 2. Hoàng hôn: Mặt trời + đom đóm ấm */
+    .sunset-sun {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff3b0 0%, #ffb703 45%, rgba(255, 138, 91, 0) 72%);
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: sunPulse 4.5s ease-in-out infinite;
+    }
+    @keyframes sunPulse {
+      0%, 100% { transform: translateX(-50%) scale(0.95); opacity: 0.8; }
+      50% { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    }
+    .firefly {
+      position: absolute;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fff3b0;
+      box-shadow: 0 0 8px 2px rgba(255, 224, 102, 0.85);
+      animation: fireflyFloat 5s ease-in-out infinite;
+    }
+    @keyframes fireflyFloat {
+      0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+      50% { transform: translate(12px, -18px); opacity: 1; }
+    }
+
+    /* 3. Đêm sao: Trăng + sao + sao băng */
+    .moon {
+      position: absolute;
+      top: 18px;
+      right: 26px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      box-shadow: -8px 6px 0 0 #fff3b0;
+      filter: drop-shadow(0 0 8px rgba(255, 243, 176, 0.7));
+    }
+    .fx-night span.star {
+      position: absolute;
+      color: #fff8dc;
+      font-size: 13px;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    .shooting-star {
+      position: absolute;
+      top: 26px;
+      right: -40px;
+      width: 52px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,0), #fff8dc);
+      transform: rotate(-28deg);
+      opacity: 0;
+      animation: shoot 7s ease-in-out infinite;
+    }
+    @keyframes shoot {
+      0%, 82% { transform: translate(0, 0) rotate(-28deg); opacity: 0; }
+      86% { opacity: 0.95; }
+      94%, 100% { transform: translate(-280px, 140px) rotate(-28deg); opacity: 0; }
+    }
+
+    /* 4. Nắng sớm: Tia nắng xiên + hạt bụi nắng */
+    .sunbeam {
+      position: absolute;
+      top: -40px;
+      left: -20px;
+      width: 120px;
+      height: 360px;
+      background: linear-gradient(180deg, rgba(255, 248, 210, 0.65) 0%, rgba(255, 248, 210, 0) 100%);
+      transform: rotate(-28deg);
+      animation: beamGlow 5s ease-in-out infinite;
+    }
+    .sunbeam.b2 { left: 95px; width: 70px; opacity: 0.5; animation-delay: 1.8s; }
+    @keyframes beamGlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.8; }
+    }
+    .dust {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: rgba(255, 232, 163, 0.9);
+      animation: dustRise 6s ease-in-out infinite;
+    }
+    @keyframes dustRise {
+      0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.25; }
+      50% { transform: translateY(-22px) scale(1.2); opacity: 0.9; }
+    }
+
+    /* 5. Xuân hồng: Cánh hoa anh đào rơi */
+    .petal-fall {
+      position: absolute;
+      top: -16px;
+      width: 10px;
+      height: 7px;
+      background: linear-gradient(135deg, #ffc2d1, #ff8fab);
+      border-radius: 80% 0 80% 0;
+      opacity: 0.85;
+      animation: petalDrift 6.5s linear infinite;
+    }
+    @keyframes petalDrift {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.9; }
+      100% { transform: translate(75px, 340px) rotate(320deg); opacity: 0; }
+    }
+
+    /* 6. Mưa dịu */
+    .raindrop {
+      position: absolute;
+      top: -20px;
+      width: 2px;
+      height: 16px;
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0), rgba(100, 149, 237, 0.75));
+      border-radius: 999px;
+      animation: rainFall 1.15s linear infinite;
+    }
+    @keyframes rainFall {
+      0% { transform: translate(0, 0) rotate(12deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translate(-28px, 360px) rotate(12deg); opacity: 0; }
+    }
+
+    /* 7. Tuyết rơi */
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: #ffffff;
+      font-size: 13px;
+      text-shadow: 0 0 6px rgba(147, 197, 253, 0.8);
+      animation: snowDrift 7s linear infinite;
+    }
+    @keyframes snowDrift {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      100% { transform: translate(34px, 350px) rotate(180deg); opacity: 0; }
+    }
+
+    /* 8. Cầu vồng pastel */
+    .rainbow-arc {
+      position: absolute;
+      top: 38px;
+      left: 50%;
+      width: 310px;
+      height: 155px;
+      transform: translateX(-50%);
+      border-radius: 200px 200px 0 0;
+      background: radial-gradient(circle at 50% 100%,
+        transparent 58%,
+        rgba(196, 181, 253, 0.32) 60%,
+        rgba(147, 197, 253, 0.32) 66%,
+        rgba(167, 243, 208, 0.32) 72%,
+        rgba(253, 230, 138, 0.32) 78%,
+        rgba(254, 202, 202, 0.32) 84%,
+        transparent 88%
+      );
+      animation: rainbowGlow 5s ease-in-out infinite;
+    }
+    @keyframes rainbowGlow {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+
+    /* 9. Biển xanh: Sóng nước nhẹ */
+    .wave {
+      position: absolute;
+      left: -20%;
+      bottom: 62px;
+      width: 140%;
+      height: 54px;
+      background: rgba(56, 189, 248, 0.16);
+      border-radius: 45%;
+      animation: waveMove 7s ease-in-out infinite;
+    }
+    .wave.w2 { bottom: 48px; background: rgba(14, 165, 233, 0.12); animation-delay: -3s; animation-duration: 9s; }
+    @keyframes waveMove {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(24px) rotate(1deg); }
+    }
+
+    /* 10. Thu vàng: Lá rơi */
+    .autumn-leaf {
+      position: absolute;
+      top: -18px;
+      width: 11px;
+      height: 8px;
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      border-radius: 0 80% 0 80%;
+      opacity: 0.85;
+      animation: leafDrift 7s linear infinite;
+    }
+    .autumn-leaf.gold { background: linear-gradient(135deg, #facc15, #eab308); }
+    @keyframes leafDrift {
+      0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      100% { transform: translate(-60px, 350px) rotate(-290deg); opacity: 0; }
+    }
+
+    /* Thanh chọn khung cảnh */
+    .theme-picker {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      position: relative;
+      z-index: 3;
+    }
+    .theme-btn {
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.72);
+      color: #4a3f47;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .theme-btn:hover { transform: translateY(-1px); background: #fff; }
+    .theme-btn.active {
+      background: #fff;
+      border-color: var(--pink-deep);
+      color: var(--pink-deep);
+      box-shadow: 0 3px 10px rgba(232, 121, 169, 0.22);
+    }
+
+    .time-badge {
+      display: inline-block;
+      margin-top: 6px;
+      font-size: 11px;
+      opacity: 0.82;
+      position: relative;
+      z-index: 3;
     }
 
     .rarity-tag {
@@ -179,6 +524,7 @@
       height: 220px;
       margin: 0 auto 6px;
       position: relative;
+      z-index: 2;
     }
 
     .svg-scene svg {
@@ -187,7 +533,6 @@
       overflow: visible;
     }
 
-    /* Hoạt ảnh cây đung đưa nhẹ trong gió */
     .sway-group {
       transform-origin: 120px 158px;
       animation: breeze 3.6s ease-in-out infinite;
@@ -204,7 +549,6 @@
     .mood-warning .sway-group { filter: sepia(0.38) saturate(0.78); animation: none; transform: rotate(-8deg); }
     .mood-wilted .sway-group { filter: grayscale(0.65) sepia(0.35) brightness(0.84); animation: none; transform: rotate(-15deg); }
 
-    /* Hoạt ảnh bình tưới nước */
     .watering-can {
       position: absolute;
       top: 16px;
@@ -247,7 +591,6 @@
       100% { opacity: 0; transform: translateY(95px) scale(0.6); }
     }
 
-    /* Hiệu ứng lấp lánh khi nở rộ */
     .sparkle {
       animation: twinkle 2s ease-in-out infinite;
     }
@@ -259,8 +602,8 @@
       50% { opacity: 1; transform: scale(1.15); }
     }
 
-    .flower-title { font-size: 18px; font-weight: 700; }
-    .stage-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
+    .flower-title { font-size: 18px; font-weight: 700; position: relative; z-index: 2; }
+    .stage-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; position: relative; z-index: 2; }
 
     .health-pill {
       display: inline-block;
@@ -269,6 +612,8 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
+      position: relative;
+      z-index: 2;
     }
 
     .health-good { background: var(--mint-soft); color: var(--mint-deep); }
@@ -354,11 +699,83 @@
     </div>
 
     <div class="garden-panel" id="gardenPanel">
-      <div class="plant-stage mood-fresh" id="plantStage">
+      <div class="plant-stage theme-garden mood-fresh" id="plantStage">
+        <div class="scene-fx" aria-hidden="true">
+          <div class="fx-layer fx-garden">
+            <div class="cloud c1"></div>
+            <div class="cloud c2"></div>
+          </div>
+
+          <div class="fx-layer fx-sunset">
+            <div class="sunset-sun"></div>
+            <div class="firefly" style="top:130px; left:68px;"></div>
+            <div class="firefly" style="top:105px; right:76px; animation-delay:1.5s;"></div>
+            <div class="firefly" style="top:160px; right:110px; animation-delay:2.8s;"></div>
+          </div>
+
+          <div class="fx-layer fx-night">
+            <div class="moon"></div>
+            <div class="shooting-star"></div>
+            <span class="star" style="top:22px; left:30px;">✦</span>
+            <span class="star" style="top:54px; left:72px; animation-delay:0.8s;">·</span>
+            <span class="star" style="top:86px; right:48px; animation-delay:1.4s;">★</span>
+            <span class="star" style="top:118px; left:42px; animation-delay:0.4s;">✦</span>
+            <span class="star" style="top:38px; right:98px; animation-delay:1.9s;">✨</span>
+          </div>
+
+          <div class="fx-layer fx-window">
+            <div class="sunbeam"></div>
+            <div class="sunbeam b2"></div>
+            <div class="dust" style="top:90px; left:60px;"></div>
+            <div class="dust" style="top:140px; left:118px; animation-delay:1.8s;"></div>
+            <div class="dust" style="top:110px; right:82px; animation-delay:3.2s;"></div>
+          </div>
+
+          <div class="fx-layer fx-sakura">
+            <div class="petal-fall" style="left:12%; animation-delay:0s;"></div>
+            <div class="petal-fall" style="left:32%; animation-delay:2.1s; animation-duration:7.2s;"></div>
+            <div class="petal-fall" style="left:54%; animation-delay:0.9s; animation-duration:6s;"></div>
+            <div class="petal-fall" style="left:72%; animation-delay:3.4s; animation-duration:7.5s;"></div>
+            <div class="petal-fall" style="left:86%; animation-delay:1.7s; animation-duration:6.8s;"></div>
+          </div>
+
+          <div class="fx-layer fx-rain">
+            <div class="raindrop" style="left:14%; animation-delay:0.1s;"></div>
+            <div class="raindrop" style="left:28%; animation-delay:0.5s;"></div>
+            <div class="raindrop" style="left:46%; animation-delay:0.25s;"></div>
+            <div class="raindrop" style="left:62%; animation-delay:0.8s;"></div>
+            <div class="raindrop" style="left:78%; animation-delay:0.4s;"></div>
+            <div class="raindrop" style="left:90%; animation-delay:0.65s;"></div>
+          </div>
+
+          <div class="fx-layer fx-snow">
+            <span class="snowflake" style="left:12%; animation-delay:0s;">❄</span>
+            <span class="snowflake" style="left:30%; animation-delay:2.2s; font-size:10px;">✦</span>
+            <span class="snowflake" style="left:52%; animation-delay:1s; font-size:15px;">❄</span>
+            <span class="snowflake" style="left:70%; animation-delay:3.4s;">❅</span>
+            <span class="snowflake" style="left:86%; animation-delay:1.8s; font-size:11px;">❄</span>
+          </div>
+
+          <div class="fx-layer fx-rainbow">
+            <div class="rainbow-arc"></div>
+          </div>
+
+          <div class="fx-layer fx-ocean">
+            <div class="wave"></div>
+            <div class="wave w2"></div>
+          </div>
+
+          <div class="fx-layer fx-autumn">
+            <div class="autumn-leaf" style="left:22%; animation-delay:0s;"></div>
+            <div class="autumn-leaf gold" style="left:48%; animation-delay:2.2s;"></div>
+            <div class="autumn-leaf" style="left:68%; animation-delay:1.1s; animation-duration:6.4s;"></div>
+            <div class="autumn-leaf gold" style="left:86%; animation-delay:3.5s;"></div>
+          </div>
+        </div>
+
         <div class="rarity-tag" id="rarityTag">Độ hiếm: —</div>
 
         <div class="svg-scene" id="svgScene">
-          <!-- Bình tưới nước hoạt ảnh -->
           <svg class="watering-can" id="wateringCan" viewBox="0 0 90 70">
             <path d="M55 24 C75 24, 78 46, 56 48" fill="none" stroke="#64b5f6" stroke-width="5" stroke-linecap="round"/>
             <path d="M32 30 L12 22 L8 29 L28 40 Z" fill="#90caf9"/>
@@ -370,13 +787,27 @@
           <div class="drop" id="drop2" style="top:62px; right:82px; animation-delay:0.16s;"></div>
           <div class="drop" id="drop3" style="top:58px; right:66px; animation-delay:0.32s;"></div>
 
-          <!-- Khung SVG chính vẽ chậu và hoa -->
           <svg id="flowerSvg" viewBox="0 0 240 220"></svg>
         </div>
 
         <div class="flower-title" id="flowerName">Bông hoa của bạn</div>
         <div class="stage-label" id="stageLabel">Giai đoạn: Hạt giống</div>
         <div class="health-pill health-good" id="healthPill">Độ tươi: 100%</div>
+
+        <div class="theme-picker" id="themePicker">
+          <button type="button" class="theme-btn active" data-theme="auto" onclick="setSceneTheme('auto')">🕒 Tự động</button>
+          <button type="button" class="theme-btn" data-theme="window" onclick="setSceneTheme('window')">☀️ Nắng sớm</button>
+          <button type="button" class="theme-btn" data-theme="garden" onclick="setSceneTheme('garden')">🌤️ Trưa / Chiều</button>
+          <button type="button" class="theme-btn" data-theme="sunset" onclick="setSceneTheme('sunset')">🌇 Hoàng hôn</button>
+          <button type="button" class="theme-btn" data-theme="night" onclick="setSceneTheme('night')">🌙 Đêm sao</button>
+          <button type="button" class="theme-btn" data-theme="sakura" onclick="setSceneTheme('sakura')">🌸 Xuân hồng</button>
+          <button type="button" class="theme-btn" data-theme="rain" onclick="setSceneTheme('rain')">🌧️ Mưa dịu</button>
+          <button type="button" class="theme-btn" data-theme="snow" onclick="setSceneTheme('snow')">❄️ Tuyết rơi</button>
+          <button type="button" class="theme-btn" data-theme="rainbow" onclick="setSceneTheme('rainbow')">🌈 Cầu vồng</button>
+          <button type="button" class="theme-btn" data-theme="ocean" onclick="setSceneTheme('ocean')">🌊 Biển xanh</button>
+          <button type="button" class="theme-btn" data-theme="autumn" onclick="setSceneTheme('autumn')">🍂 Thu vàng</button>
+        </div>
+        <div class="time-badge" id="timeBadge"></div>
       </div>
 
       <div class="progress-wrap">
@@ -439,11 +870,70 @@
     let studentId = "";
     let currentStudent = null;
     let wheelRotation = 0;
+    let selectedTheme = "auto";
+    let currentMood = "mood-fresh";
 
     function setStatus(msg, isError = false) {
       const el = document.getElementById("statusMsg");
       el.textContent = msg;
       el.style.color = isError ? "#c9184a" : "#d65a8f";
+    }
+
+    function getRealtimeThemeInfo() {
+      const now = new Date();
+      const hour = now.getHours() + now.getMinutes() / 60;
+      const timeStr = now.toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" });
+
+      if (hour >= 5 && hour < 10) {
+        return { theme: "window", label: `Sáng sớm (${timeStr})` };
+      }
+      if (hour >= 10 && hour < 16) {
+        return { theme: "garden", label: `Trưa / Chiều (${timeStr})` };
+      }
+      if (hour >= 16 && hour < 18.5) {
+        return { theme: "sunset", label: `Hoàng hôn (${timeStr})` };
+      }
+      return { theme: "night", label: `Ban đêm (${timeStr})` };
+    }
+
+    function applyStageClasses() {
+      const stageEl = document.getElementById("plantStage");
+      const badgeEl = document.getElementById("timeBadge");
+      let activeTheme = selectedTheme;
+
+      if (selectedTheme === "auto") {
+        const rt = getRealtimeThemeInfo();
+        activeTheme = rt.theme;
+        if (badgeEl) badgeEl.textContent = `🕒 Theo giờ thực: ${rt.label}`;
+      } else if (badgeEl) {
+        badgeEl.textContent = "Đang dùng khung cảnh tự chọn";
+      }
+
+      stageEl.className = `plant-stage theme-${activeTheme} ${currentMood}`;
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === selectedTheme);
+      });
+    }
+
+    function setSceneTheme(themeName) {
+      selectedTheme = themeName || "auto";
+      applyStageClasses();
+      if (studentId) {
+        try {
+          localStorage.setItem(`garden_theme_${studentId}`, selectedTheme);
+        } catch (e) {}
+      }
+    }
+
+    function loadSavedTheme() {
+      if (!studentId) return;
+      try {
+        const saved = localStorage.getItem(`garden_theme_${studentId}`);
+        selectedTheme = saved || "auto";
+      } catch (e) {
+        selectedTheme = "auto";
+      }
+      applyStageClasses();
     }
 
     function drawWheel() {
@@ -523,7 +1013,6 @@
           }
           return buds + `<ellipse cx="120" cy="39" rx="6" ry="8" fill="${cfg.center}"/>`;
         }
-        // Các hoa cánh tròn / hướng dương / hồng / anh đào / sen
         const petalsCount = cfg.type === "sunflower" ? 12 : (cfg.type === "daisy" ? 10 : 6);
         let petals = "";
         for (let i = 0; i < petalsCount; i++) {
@@ -544,7 +1033,7 @@
       const svg = document.getElementById("flowerSvg");
 
       const potSvg = `
-        <ellipse cx="120" cy="204" rx="52" ry="9" fill="rgba(74, 63, 71, 0.1)"/>
+        <ellipse cx="120" cy="204" rx="52" ry="9" fill="rgba(74, 63, 71, 0.14)"/>
         <path d="M80 158 L160 158 L149 201 C148 205, 144 207, 140 207 L100 207 C96 207, 92 205, 91 201 Z" fill="#e6a57e"/>
         <path d="M80 158 L120 158 L120 207 L100 207 C96 207, 92 205, 91 201 Z" fill="#edba99"/>
         <rect x="73" y="148" width="94" height="14" rx="7" fill="#d98e62"/>
@@ -632,8 +1121,8 @@
       const stage = getGrowthStage(exp);
       const health = getHealthInfo(data.lastWatered);
 
-      const stageEl = document.getElementById("plantStage");
-      stageEl.className = `plant-stage ${health.moodClass}`;
+      currentMood = health.moodClass;
+      applyStageClasses();
       renderFlowerSvg(data.flowerName, stage.mode);
 
       document.getElementById("rarityTag").textContent = `Độ hiếm: ${data.rarity}`;
@@ -675,8 +1164,13 @@
         return;
       }
 
+      loadSavedTheme();
       document.getElementById("studentTag").style.display = "inline-block";
       document.getElementById("headerStudentId").textContent = studentId;
+
+      setInterval(() => {
+        if (selectedTheme === "auto") applyStageClasses();
+      }, 300000);
 
       try {
         const res = await fetch(`${API_URL}?action=check&studentId=${encodeURIComponent(studentId)}`);
