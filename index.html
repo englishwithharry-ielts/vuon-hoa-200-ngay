@@ -143,6 +143,7 @@
     .window-mullion-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; transform: translateX(-50%); background: rgba(255, 253, 249, 0.55); pointer-events: none; z-index: 2; }
     .window-mullion-h { position: absolute; left: 0; right: 0; top: 46%; height: 6px; background: rgba(255, 253, 249, 0.55); pointer-events: none; z-index: 2; }
 
+    /* Bảng màu 13 khung cảnh (7 thiên nhiên + 6 lễ hội) */
     .room-card.theme-everest .window-frame { background: linear-gradient(180deg, #bfdbfe 0%, #e0f2fe 58%, #f8fafc 100%); }
     .room-card.theme-amazon .window-frame { background: linear-gradient(180deg, #1b4332 0%, #2d6a4f 52%, #40916c 100%); }
     .room-card.theme-fuji .window-frame { background: linear-gradient(180deg, #ffd6e7 0%, #fff0f5 56%, #e0f2fe 100%); }
@@ -151,13 +152,24 @@
     .room-card.theme-aurora .window-frame { background: linear-gradient(180deg, #0f172a 0%, #1e293b 55%, #334155 100%); }
     .room-card.theme-vietnam .window-frame { background: linear-gradient(180deg, #fde68a 0%, #ffedd5 45%, #bbf7d0 100%); }
 
+    .room-card.theme-tet .window-frame { background: linear-gradient(180deg, #991b1b 0%, #dc2626 52%, #fef08a 100%); }
+    .room-card.theme-midautumn .window-frame { background: linear-gradient(180deg, #1e1b4b 0%, #312e81 55%, #4f46e5 100%); }
+    .room-card.theme-christmas .window-frame { background: linear-gradient(180deg, #0f172a 0%, #1e3a8a 58%, #e2e8f0 100%); }
+    .room-card.theme-halloween .window-frame { background: linear-gradient(180deg, #2e1065 0%, #581c87 56%, #ea580c 100%); }
+    .room-card.theme-newyear .window-frame { background: linear-gradient(180deg, #090d16 0%, #1e293b 60%, #334155 100%); }
+    .room-card.theme-lantern .window-frame { background: linear-gradient(180deg, #0c0a09 0%, #292524 55%, #78350f 100%); }
+
     .scenery-bg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
     .scene-fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
     .fx-layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s ease; }
+
     .room-card.theme-everest .fx-everest, .room-card.theme-amazon .fx-amazon, .room-card.theme-fuji .fx-fuji,
     .room-card.theme-maldives .fx-maldives, .room-card.theme-sahara .fx-sahara, .room-card.theme-aurora .fx-aurora,
-    .room-card.theme-vietnam .fx-vietnam { opacity: 1; }
+    .room-card.theme-vietnam .fx-vietnam, .room-card.theme-tet .fx-tet, .room-card.theme-midautumn .fx-midautumn,
+    .room-card.theme-christmas .fx-christmas, .room-card.theme-halloween .fx-halloween,
+    .room-card.theme-newyear .fx-newyear, .room-card.theme-lantern .fx-lantern { opacity: 1; }
 
+    /* Hiệu ứng cũ */
     .snowflake { position: absolute; top: -18px; color: #fff; font-size: 13px; text-shadow: 0 0 6px rgba(147,197,253,0.9); animation: snowDrift 6.5s linear infinite; }
     @keyframes snowDrift { 0% { transform: translate(0,0) rotate(0deg); opacity: 0; } 15% { opacity: 0.95; } 100% { transform: translate(38px,280px) rotate(180deg); opacity: 0; } }
 
@@ -165,6 +177,7 @@
     @keyframes fireflyFloat { 0%,100% { transform: translate(0,0); opacity: 0.25; } 50% { transform: translate(14px,-22px); opacity: 1; } }
 
     .petal-fall { position: absolute; top: -16px; width: 10px; height: 7px; background: linear-gradient(135deg,#ffc2d1,#ff8fab); border-radius: 80% 0 80% 0; opacity: 0.9; animation: petalDrift 6.5s linear infinite; }
+    .petal-fall.yellow { background: linear-gradient(135deg,#fef08a,#facc15); }
     @keyframes petalDrift { 0% { transform: translate(0,0) rotate(0deg); opacity: 0; } 12% { opacity: 0.95; } 100% { transform: translate(75px,280px) rotate(320deg); opacity: 0; } }
 
     .cloud { position: absolute; background: rgba(255,255,255,0.85); border-radius: 999px; animation: cloudDrift 19s linear infinite; }
@@ -178,6 +191,71 @@
 
     .sahara-glow { position: absolute; top: 12px; right: 28px; width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle,#fef08a 0%,#fbbf24 55%,rgba(251,146,60,0) 75%); animation: sunPulse 4.5s ease-in-out infinite; }
     @keyframes sunPulse { 0%,100% { transform: scale(0.95); opacity: 0.85; } 50% { transform: scale(1.1); opacity: 1; } }
+
+    /* Hiệu ứng Lễ hội mới */
+    .floating-lantern {
+      position: absolute;
+      bottom: -24px;
+      width: 14px;
+      height: 18px;
+      border-radius: 6px 6px 4px 4px;
+      background: radial-gradient(circle at 50% 60%, #fef08a 0%, #fb923c 70%, #ea580c 100%);
+      box-shadow: 0 0 12px rgba(251, 146, 60, 0.85);
+      animation: lanternRise 9s linear infinite;
+    }
+    @keyframes lanternRise {
+      0% { transform: translate(0, 0) scale(0.85); opacity: 0; }
+      15% { opacity: 0.95; }
+      100% { transform: translate(22px, -310px) scale(0.55); opacity: 0; }
+    }
+
+    .firework-burst {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      opacity: 0;
+      animation: fwPop 2.8s ease-out infinite;
+    }
+    @keyframes fwPop {
+      0% { transform: scale(0.2); opacity: 0; box-shadow: 0 0 0 0 currentColor; }
+      25% { opacity: 1; }
+      75% {
+        transform: scale(1.1);
+        opacity: 0.9;
+        box-shadow:
+          0 -26px 0 -2px currentColor,
+          22px -14px 0 -2px currentColor,
+          22px 14px 0 -2px currentColor,
+          0 26px 0 -2px currentColor,
+          -22px 14px 0 -2px currentColor,
+          -22px -14px 0 -2px currentColor;
+      }
+      100% {
+        transform: scale(1.35);
+        opacity: 0;
+        box-shadow:
+          0 -34px 0 -3px currentColor,
+          30px -18px 0 -3px currentColor,
+          30px 18px 0 -3px currentColor,
+          0 34px 0 -3px currentColor,
+          -30px 18px 0 -3px currentColor,
+          -30px -18px 0 -3px currentColor;
+      }
+    }
+
+    .bat {
+      position: absolute;
+      font-size: 16px;
+      animation: batFly 9s linear infinite;
+    }
+    @keyframes batFly {
+      0% { transform: translate(-40px, 0) scale(0.8); opacity: 0; }
+      10% { opacity: 1; }
+      50% { transform: translate(230px, -18px) scale(1); }
+      90% { opacity: 1; }
+      100% { transform: translate(520px, 6px) scale(0.85); opacity: 0; }
+    }
 
     .rarity-tag { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #9b5de5; border: 1px solid #e4d4f8; z-index: 4; white-space: nowrap; }
 
@@ -220,36 +298,26 @@
     .health-mid { background: var(--peach-soft); color: #b5651d; }
     .health-bad { background: #fde2e4; color: #b53448; }
 
-    /* Tính năng 3: Huy hiệu thành tựu */
-    .badges-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
+    .badges-row { display: flex; justify-content: center; margin: 8px 0 12px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 7px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 800; letter-spacing: 0.2px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.1);
+      border: 2px solid transparent; transition: transform 0.25s ease;
     }
-    .ach-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid #e5d4df;
-      background: #f8f5f7;
-      color: #a89ba4;
-    }
-    .ach-badge.unlocked {
-      background: #fff3b0;
-      border-color: #facc15;
-      color: #7c5800;
-    }
+    .hero-badge:hover { transform: scale(1.04); }
+    .hero-badge .hb-icon { font-size: 18px; line-height: 1; }
 
-    /* Thanh chọn khung cảnh thu gọn */
+    .tier-0 { background: linear-gradient(135deg, #f3f4f6, #e5e7eb); border-color: #d1d5db; color: #4b5563; }
+    .tier-7 { background: linear-gradient(135deg, #dcfce7, #86efac); border-color: #22c55e; color: #14532d; box-shadow: 0 5px 14px rgba(34, 197, 94, 0.25); }
+    .tier-30 { background: linear-gradient(135deg, #dbeafe, #93c5fd); border-color: #3b82f6; color: #1e3a8a; box-shadow: 0 5px 14px rgba(59, 130, 246, 0.28); }
+    .tier-100 { background: linear-gradient(135deg, #f3e8ff, #d8b4fe); border-color: #9333ea; color: #581c87; box-shadow: 0 6px 18px rgba(147, 51, 234, 0.3); }
+    .tier-200 { background: linear-gradient(135deg, #fef08a, #fbbf24, #f59e0b); border-color: #d97706; color: #78350f; box-shadow: 0 6px 20px rgba(245, 158, 11, 0.42); }
+
     .scenery-control {
-      background: #fff;
-      border: 1.5px solid #edd9c8;
-      border-radius: 14px;
-      padding: 8px 12px;
-      margin-bottom: 10px;
+      background: #fff; border: 1.5px solid #edd9c8;
+      border-radius: 14px; padding: 8px 12px; margin-bottom: 10px;
     }
     .scenery-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
     .scenery-label { font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -257,32 +325,16 @@
     .scenery-slider { width: 100%; accent-color: #e879a9; cursor: pointer; height: 6px; }
     .time-badge { display: block; margin-top: 3px; font-size: 11px; color: var(--text-muted); text-align: center; }
 
-    /* Tính năng 4: Hộp Quote / Idiom tiếng Anh */
     .quote-box {
       background: linear-gradient(135deg, #f3f0ff, #fff5f9);
-      border: 1.5px solid #e9d5ff;
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 12px;
-      text-align: left;
+      border: 1.5px solid #e9d5ff; border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 12px; text-align: left;
     }
-    .quote-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
+    .quote-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .quote-tag { font-size: 11px; font-weight: 700; color: #7e22ce; }
     .btn-next-quote {
-      border: none;
-      background: #fff;
-      color: #7e22ce;
-      border: 1px solid #d8b4fe;
-      border-radius: 999px;
-      padding: 2px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+      border: none; background: #fff; color: #7e22ce; border: 1px solid #d8b4fe;
+      border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
     }
     .quote-en { font-size: 13px; font-weight: 700; color: #3b2f4a; line-height: 1.4; }
     .quote-vi { font-size: 12px; color: #6b5d78; margin-top: 3px; }
@@ -297,40 +349,22 @@
     .stat-val { font-size: 16px; font-weight: 800; color: var(--pink-deep); }
     .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    /* Modal Top 5 */
     .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(58, 42, 54, 0.45);
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      z-index: 99;
+      display: none; position: fixed; inset: 0; background: rgba(58, 42, 54, 0.45);
+      justify-content: center; align-items: center; padding: 16px; z-index: 99;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #fff;
-      border-radius: 24px;
-      padding: 18px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
-      text-align: left;
+      width: 100%; max-width: 400px; background: #fff; border-radius: 24px;
+      padding: 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.18); text-align: left;
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .modal-title { font-size: 17px; font-weight: 800; color: var(--text-main); }
     .btn-close { border: none; background: #f5ebf0; color: #4a3f47; border-radius: 999px; width: 28px; height: 28px; font-weight: 700; cursor: pointer; }
     .lb-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #fffaf5;
-      border: 1px solid #f3e5ec;
-      border-radius: 14px;
-      padding: 9px 12px;
-      margin-bottom: 8px;
-      font-size: 13px;
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fffaf5; border: 1px solid #f3e5ec; border-radius: 14px;
+      padding: 9px 12px; margin-bottom: 8px; font-size: 13px;
     }
     .lb-rank { font-weight: 800; margin-right: 8px; }
     .lb-stats { font-weight: 700; color: var(--pink-deep); font-size: 12px; text-align: right; }
@@ -406,6 +440,45 @@
               <span class="star" style="top:88px; right:102px; animation-delay:0.4s;">✦</span>
             </div>
             <div class="fx-layer fx-vietnam"><div class="cloud c1" style="opacity:0.65;"></div></div>
+
+            <!-- 6 hiệu ứng lễ hội mới -->
+            <div class="fx-layer fx-tet">
+              <div class="petal-fall yellow" style="left:16%; animation-delay:0s;"></div>
+              <div class="petal-fall yellow" style="left:40%; animation-delay:1.8s;"></div>
+              <div class="petal-fall yellow" style="left:72%; animation-delay:0.7s;"></div>
+              <div class="firework-burst" style="top:58px; left:86px; color:#fef08a;"></div>
+              <div class="firework-burst" style="top:72px; right:88px; color:#fed7aa; animation-delay:1.2s;"></div>
+            </div>
+            <div class="fx-layer fx-midautumn">
+              <div class="floating-lantern" style="left:18%; animation-delay:0s;"></div>
+              <div class="floating-lantern" style="left:76%; animation-delay:3.2s;"></div>
+              <span class="star" style="top:28px; left:40px;">✦</span>
+              <span class="star" style="top:50px; right:52px; animation-delay:1.1s;">★</span>
+            </div>
+            <div class="fx-layer fx-christmas">
+              <span class="snowflake" style="left:10%; animation-delay:0.4s;">❄</span>
+              <span class="snowflake" style="left:28%; animation-delay:2.2s; font-size:11px;">❅</span>
+              <span class="snowflake" style="left:50%; animation-delay:1s; font-size:15px;">❄</span>
+              <span class="snowflake" style="left:72%; animation-delay:3.1s;">✦</span>
+              <span class="snowflake" style="left:90%; animation-delay:1.7s;">❄</span>
+            </div>
+            <div class="fx-layer fx-halloween">
+              <span class="bat" style="top:46px; animation-delay:0s;">🦇</span>
+              <span class="bat" style="top:84px; animation-delay:4.2s; font-size:13px;">🦇</span>
+              <span class="star" style="top:26px; left:46px;">✦</span>
+            </div>
+            <div class="fx-layer fx-newyear">
+              <div class="firework-burst" style="top:64px; left:72px; color:#fb7185;"></div>
+              <div class="firework-burst" style="top:52px; left:50%; color:#38bdf8; animation-delay:0.9s;"></div>
+              <div class="firework-burst" style="top:74px; right:74px; color:#facc15; animation-delay:1.7s;"></div>
+            </div>
+            <div class="fx-layer fx-lantern">
+              <div class="floating-lantern" style="left:12%; animation-delay:0s;"></div>
+              <div class="floating-lantern" style="left:32%; animation-delay:2.6s;"></div>
+              <div class="floating-lantern" style="left:58%; animation-delay:1.1s;"></div>
+              <div class="floating-lantern" style="left:78%; animation-delay:4s;"></div>
+              <div class="floating-lantern" style="left:88%; animation-delay:5.5s;"></div>
+            </div>
           </div>
 
           <div class="window-mullion-v"></div>
@@ -435,12 +508,11 @@
           <div class="health-pill health-good" id="healthPill">Độ tươi: 100%</div>
         </div>
 
-        <!-- Tính năng 3: Huy hiệu thành tựu -->
-        <div class="badges-row" id="badgesRow">
-          <span class="ach-badge" id="bdg7">🌱 Mầm non (7d)</span>
-          <span class="ach-badge" id="bdg30">🌿 Bàn tay xanh (30d)</span>
-          <span class="ach-badge" id="bdg100">⭐ Kiên trì (100d)</span>
-          <span class="ach-badge" id="bdg200">👑 Huyền thoại (200d)</span>
+        <div class="badges-row">
+          <div class="hero-badge tier-0" id="heroBadge">
+            <span class="hb-icon" id="hbIcon">🌰</span>
+            <span id="hbText">Tân binh chăm hoa</span>
+          </div>
         </div>
 
         <div class="scenery-control">
@@ -448,20 +520,29 @@
             <span class="scenery-label">🗺️ Cảnh ngoài cửa sổ</span>
             <select id="scenerySelect" class="scenery-select" onchange="onSelectScenery(this.value)">
               <option value="auto">🕒 Tự động theo giờ</option>
-              <option value="everest">🏔️ Núi Everest</option>
-              <option value="amazon">🌳 Rừng Amazon</option>
-              <option value="fuji">🏯 Phú Sĩ & Anh đào</option>
-              <option value="maldives">🏝️ Biển Maldives</option>
-              <option value="sahara">🏜️ Sa mạc Sahara</option>
-              <option value="aurora">🌌 Cực quang Bắc Cực</option>
-              <option value="vietnam">🌾 Đồng quê Việt Nam</option>
+              <optgroup label="Thiên nhiên thế giới">
+                <option value="everest">🏔️ Núi Everest</option>
+                <option value="amazon">🌳 Rừng Amazon</option>
+                <option value="fuji">🏯 Phú Sĩ & Anh đào</option>
+                <option value="maldives">🏝️ Biển Maldives</option>
+                <option value="sahara">🏜️ Sa mạc Sahara</option>
+                <option value="aurora">🌌 Cực quang Bắc Cực</option>
+                <option value="vietnam">🌾 Đồng quê Việt Nam</option>
+              </optgroup>
+              <optgroup label="Lễ hội Việt Nam & Thế giới">
+                <option value="tet">🧧 Tết Nguyên Đán</option>
+                <option value="midautumn">🏮 Trung Thu</option>
+                <option value="christmas">🎄 Giáng Sinh</option>
+                <option value="halloween">🎃 Halloween</option>
+                <option value="newyear">🎆 Giao thừa Quốc tế</option>
+                <option value="lantern">🪔 Lễ hội Đèn lồng</option>
+              </optgroup>
             </select>
           </div>
-          <input type="range" id="scenerySlider" class="scenery-slider" min="0" max="7" step="1" value="0" oninput="onSlideScenery(this.value)" />
+          <input type="range" id="scenerySlider" class="scenery-slider" min="0" max="13" step="1" value="0" oninput="onSlideScenery(this.value)" />
           <span class="time-badge" id="timeBadge">Kéo thanh trượt để đổi khung cảnh</span>
         </div>
 
-        <!-- Tính năng 4: Quote / Idiom tiếng Anh (Kho 500 câu) -->
         <div class="quote-box">
           <div class="quote-head">
             <span class="quote-tag" id="quoteIndexTag">💡 Daily English (#1/500)</span>
@@ -571,9 +652,10 @@
       for (let v = 0; v < VERB_PHRASES.length; v++) {
         for (let o = 0; o < OUTCOMES.length; o++) {
           if (QUOTE_BANK.length >= 500) break outer;
-          const en = `${PREFIXES[p]}${VERB_PHRASES[v][0]}, ${OUTCOMES[o][0]}`;
-          const vi = `${PREFIX_VI[p]}${VERB_PHRASES[v][1]}, ${OUTCOMES[o][1]}`;
-          QUOTE_BANK.push([en, vi]);
+          QUOTE_BANK.push([
+            `${PREFIXES[p]}${VERB_PHRASES[v][0]}, ${OUTCOMES[o][0]}`,
+            `${PREFIX_VI[p]}${VERB_PHRASES[v][1]}, ${OUTCOMES[o][1]}`
+          ]);
         }
       }
     }
@@ -604,7 +686,13 @@
       { id: "maldives", name: "Biển Maldives" },
       { id: "sahara", name: "Sa mạc Sahara" },
       { id: "aurora", name: "Cực quang Bắc Cực" },
-      { id: "vietnam", name: "Đồng quê Việt Nam" }
+      { id: "vietnam", name: "Đồng quê Việt Nam" },
+      { id: "tet", name: "Tết Nguyên Đán" },
+      { id: "midautumn", name: "Trung Thu" },
+      { id: "christmas", name: "Giáng Sinh" },
+      { id: "halloween", name: "Halloween" },
+      { id: "newyear", name: "Giao thừa Quốc tế" },
+      { id: "lantern", name: "Lễ hội Đèn lồng" }
     ];
 
     const WHEEL_ITEMS = [
@@ -654,6 +742,55 @@
       if (theme === "maldives") return `<rect x="0" y="218" width="500" height="72" fill="#38bdf8" opacity="0.72"/><path d="M0 282 Q180 258 340 285 T500 278 L500 330 L0 330 Z" fill="#fde68a"/><path d="M62 288 Q52 215 86 155" stroke="#92400e" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M86 155 Q40 135 20 165 Q60 160 86 155 Z" fill="#22c55e"/><path d="M86 155 Q132 125 154 152 Q115 156 86 155 Z" fill="#16a34a"/><path d="M86 155 Q95 100 130 108 Q105 132 86 155 Z" fill="#4ade80"/>`;
       if (theme === "sahara") return `<path d="M0 245 Q150 185 310 250 T500 225 L500 330 L0 330 Z" fill="#f59e0b" opacity="0.65"/><path d="M0 275 Q180 225 360 280 T500 255 L500 330 L0 330 Z" fill="#d97706" opacity="0.55"/><rect x="74" y="202" width="16" height="68" rx="8" fill="#15803d"/><path d="M74 236 Q56 236 56 218" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M90 226 Q108 226 108 208" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/>`;
       if (theme === "aurora") return `<polygon points="0,285 110,185 225,285" fill="#1e293b"/><polygon points="165,285 305,160 450,285" fill="#0f172a"/><polygon points="350,285 445,200 520,285" fill="#1e293b"/><rect x="0" y="275" width="500" height="55" fill="#0b1120" opacity="0.8"/>`;
+
+      // 6 cảnh lễ hội
+      if (theme === "tet") return `
+        <line x1="78" y1="0" x2="78" y2="54" stroke="#facc15" stroke-width="3"/>
+        <ellipse cx="78" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
+        <line x1="422" y1="0" x2="422" y2="54" stroke="#facc15" stroke-width="3"/>
+        <ellipse cx="422" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
+        <circle cx="38" cy="148" r="14" fill="#facc15"/><circle cx="66" cy="134" r="10" fill="#fde047"/>
+        <circle cx="462" cy="146" r="14" fill="#facc15"/><circle cx="436" cy="132" r="10" fill="#fde047"/>
+        <rect x="0" y="270" width="500" height="60" fill="#7f1d1d" opacity="0.5"/>
+      `;
+      if (theme === "midautumn") return `
+        <circle cx="250" cy="88" r="46" fill="#fef08a" opacity="0.95"/>
+        <path d="M0 278 Q120 225 250 268 T500 250 L500 320 L0 320 Z" fill="#1e1b4b"/>
+        <path d="M40 245 L58 245 L58 280 L40 280 Z" fill="#312e81"/>
+        <polygon points="34,245 49,226 64,245" fill="#4338ca"/>
+      `;
+      if (theme === "christmas") return `
+        <rect x="0" y="268" width="500" height="60" fill="#f8fafc"/>
+        <polygon points="62,268 102,165 142,268" fill="#15803d"/>
+        <polygon points="70,220 102,145 134,220" fill="#16a34a"/>
+        <circle cx="102" cy="140" r="8" fill="#facc15"/>
+        <circle cx="88" cy="212" r="5" fill="#ef4444"/><circle cx="116" cy="236" r="5" fill="#facc15"/>
+        <polygon points="370,268 412,155 454,268" fill="#15803d"/>
+        <polygon points="380,215 412,135 444,215" fill="#16a34a"/>
+        <circle cx="412" cy="130" r="8" fill="#facc15"/>
+      `;
+      if (theme === "halloween") return `
+        <circle cx="408" cy="72" r="34" fill="#fef08a" opacity="0.9"/>
+        <path d="M0 260 Q150 215 320 262 T500 240 L500 320 L0 320 Z" fill="#1e1b4b"/>
+        <ellipse cx="82" cy="264" rx="28" ry="20" fill="#f97316"/>
+        <rect x="78" y="236" width="8" height="12" fill="#15803d"/>
+        <polygon points="68,258 76,258 72,250" fill="#fef08a"/>
+        <polygon points="88,258 96,258 92,250" fill="#fef08a"/>
+      `;
+      if (theme === "newyear") return `
+        <rect x="42" y="210" width="44" height="110" fill="#1e293b"/>
+        <rect x="102" y="180" width="52" height="140" fill="#0f172a"/>
+        <rect x="356" y="195" width="48" height="125" fill="#1e293b"/>
+        <rect x="418" y="220" width="42" height="100" fill="#0f172a"/>
+        <rect x="0" y="280" width="500" height="45" fill="#020617"/>
+      `;
+      if (theme === "lantern") return `
+        <rect x="0" y="268" width="500" height="58" fill="#1c1917"/>
+        <path d="M0 268 Q125 258 250 268 T500 268" stroke="#f59e0b" stroke-width="2" fill="none" opacity="0.45"/>
+        <ellipse cx="96" cy="268" rx="18" ry="7" fill="#fb923c" opacity="0.7"/>
+        <ellipse cx="404" cy="268" rx="18" ry="7" fill="#fbbf24" opacity="0.7"/>
+      `;
+
       return `<path d="M0 235 Q130 195 270 240 T500 215 L500 330 L0 330 Z" fill="#86efac"/><path d="M0 262 Q160 228 340 268 T500 250 L500 330 L0 330 Z" fill="#4ade80"/><path d="M0 288 Q210 268 500 284 L500 330 L0 330 Z" fill="#22c55e" opacity="0.85"/><circle cx="95" cy="95" r="34" fill="#fef08a" opacity="0.9"/>`;
     }
 
@@ -754,11 +891,35 @@
     }
 
     function updateBadges(exp, bestStreak) {
-      const score = Math.max(Number(exp) || 0, Number(bestStreak) || 0);
-      document.getElementById("bdg7").classList.toggle("unlocked", score >= 7);
-      document.getElementById("bdg30").classList.toggle("unlocked", score >= 30);
-      document.getElementById("bdg100").classList.toggle("unlocked", score >= 100);
-      document.getElementById("bdg200").classList.toggle("unlocked", (Number(exp) || 0) >= 200);
+      const e = Number(exp) || 0;
+      const s = Number(bestStreak) || 0;
+      const score = Math.max(e, s);
+
+      const badge = document.getElementById("heroBadge");
+      const icon = document.getElementById("hbIcon");
+      const text = document.getElementById("hbText");
+
+      if (e >= 200) {
+        badge.className = "hero-badge tier-200";
+        icon.textContent = "👑";
+        text.textContent = "Huyền thoại 200 ngày";
+      } else if (score >= 100) {
+        badge.className = "hero-badge tier-100";
+        icon.textContent = "⭐";
+        text.textContent = "Học bá kiên trì (100 ngày)";
+      } else if (score >= 30) {
+        badge.className = "hero-badge tier-30";
+        icon.textContent = "🌿";
+        text.textContent = "Bàn tay xanh (30 ngày)";
+      } else if (score >= 7) {
+        badge.className = "hero-badge tier-7";
+        icon.textContent = "🌱";
+        text.textContent = "Mầm non chăm chỉ (7 ngày)";
+      } else {
+        badge.className = "hero-badge tier-0";
+        icon.textContent = "🌰";
+        text.textContent = "Tân binh chăm hoa";
+      }
     }
 
     function playWaterAnimation() {
