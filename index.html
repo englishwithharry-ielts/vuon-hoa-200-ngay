@@ -8,7 +8,6 @@
     :root {
       --bg-cream: #fffaf5;
       --card-white: #ffffff;
-      --pink-soft: #ffd6e7;
       --pink-deep: #e879a9;
       --mint-soft: #d8f3dc;
       --mint-deep: #40916c;
@@ -44,13 +43,7 @@
       border-radius: 28px;
       padding: 24px;
       box-shadow: 0 14px 36px rgba(232, 121, 169, 0.12);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .header {
       text-align: center;
-      margin-bottom: 18px;
     }
 
     .badge-pill {
@@ -64,120 +57,94 @@
       margin-bottom: 8px;
     }
 
-    .header h1 {
-      font-size: 22px;
-      color: var(--text-main);
-      font-weight: 700;
-    }
+    h1 { font-size: 22px; font-weight: 700; }
+    .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 4px; margin-bottom: 16px; }
 
-    .header p {
+    .status-msg {
       font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
+      min-height: 22px;
+      color: var(--pink-deep);
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
-    .login-box {
-      display: flex;
-      gap: 10px;
+    .student-tag {
+      display: inline-block;
       background: var(--bg-cream);
-      padding: 12px;
-      border-radius: 20px;
-      border: 1.5px solid var(--border-pastel);
+      border: 1px solid var(--border-pastel);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13px;
       margin-bottom: 14px;
     }
 
-    .login-box input {
-      flex: 1;
-      border: 1.5px solid #ead8e2;
-      background: #fff;
-      border-radius: 14px;
-      padding: 11px 14px;
-      font-size: 14px;
-      color: var(--text-main);
-      outline: none;
-      text-transform: uppercase;
+    .wheel-panel { display: none; }
+    .wheel-panel.active { display: block; animation: fadeUp 0.35s ease; }
+
+    .wheel-container {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 10px auto 18px;
     }
 
-    .login-box input:focus {
-      border-color: var(--pink-deep);
+    .wheel-pointer {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-top: 24px solid #e879a9;
+      z-index: 10;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+
+    .wheel-canvas {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 10px 26px rgba(232, 121, 169, 0.22);
+      transition: transform 4.2s cubic-bezier(0.17, 0.67, 0.12, 0.99);
     }
 
     .btn {
       border: none;
       border-radius: 16px;
-      padding: 12px 18px;
-      font-size: 14px;
+      padding: 13px 22px;
+      font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.97);
-    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
+    .btn-spin {
+      width: 100%;
       background: linear-gradient(135deg, #ff9ebb, #e879a9);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(232, 121, 169, 0.3);
+      box-shadow: 0 8px 20px rgba(232, 121, 169, 0.3);
     }
 
     .btn-water {
       width: 100%;
       background: linear-gradient(135deg, #74c69d, #40916c);
       color: #fff;
-      font-size: 15px;
-      padding: 14px 20px;
       box-shadow: 0 8px 20px rgba(64, 145, 108, 0.25);
       margin-top: 12px;
     }
 
-    .btn-switch {
-      background: var(--lavender-soft);
-      color: #5e548e;
-      padding: 7px 12px;
-      font-size: 12px;
-      border-radius: 12px;
-    }
-
-    .status-msg {
-      text-align: center;
-      font-size: 13px;
-      min-height: 20px;
-      color: var(--pink-deep);
-      font-weight: 600;
-      margin-bottom: 10px;
-    }
-
-    .garden-panel {
-      display: none;
-    }
-
-    .garden-panel.active {
-      display: block;
-      animation: fadeUp 0.35s ease;
-    }
+    .garden-panel { display: none; text-align: left; }
+    .garden-panel.active { display: block; animation: fadeUp 0.35s ease; }
 
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    .student-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg-cream);
-      padding: 10px 14px;
-      border-radius: 16px;
-      border: 1px solid var(--border-pastel);
-      margin-bottom: 14px;
-      font-size: 13px;
     }
 
     .plant-stage {
@@ -186,7 +153,6 @@
       border-radius: 24px;
       padding: 22px 16px;
       text-align: center;
-      position: relative;
       margin-bottom: 16px;
     }
 
@@ -207,35 +173,15 @@
       line-height: 1.15;
       margin: 6px auto 10px;
       transition: transform 0.3s ease, filter 0.3s ease;
-      user-select: none;
-    }
-
-    .plant-visual.spin-gacha {
-      animation: popSpin 0.75s ease;
-    }
-
-    @keyframes popSpin {
-      0% { transform: scale(0.4) rotate(-20deg); }
-      65% { transform: scale(1.18) rotate(8deg); }
-      100% { transform: scale(1) rotate(0deg); }
     }
 
     .mood-fresh { filter: none; }
-    .mood-thirsty { filter: saturate(0.75) brightness(0.98); transform: rotate(-3deg); }
+    .mood-thirsty { filter: saturate(0.75); transform: rotate(-3deg); }
     .mood-warning { filter: sepia(0.35) saturate(0.75); transform: rotate(-6deg); }
     .mood-wilted { filter: grayscale(0.85) brightness(0.78); transform: rotate(-12deg); }
 
-    .flower-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .stage-label {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .flower-title { font-size: 18px; font-weight: 700; }
+    .stage-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
 
     .health-pill {
       display: inline-block;
@@ -250,10 +196,7 @@
     .health-mid { background: var(--peach-soft); color: #b5651d; }
     .health-bad { background: #fde2e4; color: #b53448; }
 
-    .progress-wrap {
-      margin-bottom: 14px;
-    }
-
+    .progress-wrap { margin-bottom: 14px; }
     .progress-meta {
       display: flex;
       justify-content: space-between;
@@ -261,7 +204,6 @@
       font-weight: 600;
       margin-bottom: 6px;
     }
-
     .progress-track {
       width: 100%;
       height: 14px;
@@ -269,7 +211,6 @@
       border-radius: 999px;
       overflow: hidden;
     }
-
     .progress-fill {
       height: 100%;
       width: 0%;
@@ -283,7 +224,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-
     .stat-card {
       background: var(--bg-cream);
       border: 1px solid var(--border-pastel);
@@ -291,47 +231,50 @@
       padding: 10px 8px;
       text-align: center;
     }
+    .stat-val { font-size: 16px; font-weight: 800; color: var(--pink-deep); }
+    .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
-    .stat-val {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--pink-deep);
+    .error-box {
+      display: none;
+      background: #fff0f3;
+      border: 1.5px solid #ffccd5;
+      color: #c9184a;
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.5;
     }
-
-    .stat-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
+    .error-box.active { display: block; }
   </style>
 </head>
 <body>
   <div class="garden-shell">
-    <div class="header">
-      <div class="badge-pill">🌸 Góc Chăm Hoa Mỗi Ngày</div>
-      <h1>Vườn Hoa 200 Ngày</h1>
-      <p>Mỗi ngày tưới 1 lần (+1 EXP) • Không tưới 3 ngày hoa sẽ héo</p>
+    <div class="badge-pill">🌸 Góc Chăm Hoa Mỗi Ngày</div>
+    <h1>Vườn Hoa 200 Ngày</h1>
+    <p class="subtitle">Mỗi ngày tưới 1 lần (+1 EXP) • Không tưới 3 ngày hoa sẽ héo</p>
+
+    <div class="student-tag" id="studentTag" style="display:none;">
+      Học sinh: <strong id="headerStudentId">—</strong>
     </div>
 
-    <div class="login-box">
-      <input
-        type="text"
-        id="studentInput"
-        placeholder="Nhập mã học sinh (VD: 10C8-01)"
-        maxlength="24"
-        onkeydown="if (event.key === 'Enter') handleLogin();"
-      />
-      <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Vào vườn</button>
+    <div class="status-msg" id="statusMsg">Đang tải dữ liệu vườn hoa...</div>
+
+    <div class="error-box" id="errorBox">
+      Không tìm thấy mã học sinh trên đường link.<br />
+      Hãy mở đúng đường link vườn hoa riêng của bạn trên <strong>Gnomio</strong> nhé!
     </div>
 
-    <div class="status-msg" id="statusMsg"></div>
+    <div class="wheel-panel" id="wheelPanel">
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" class="wheel-canvas" width="280" height="280"></canvas>
+      </div>
+      <button class="btn btn-spin" id="spinBtn" onclick="handleSpin()">
+        🎡 Quay chọn bông hoa của bạn!
+      </button>
+    </div>
 
     <div class="garden-panel" id="gardenPanel">
-      <div class="student-bar">
-        <span>Mã học sinh: <strong id="displayId">—</strong></span>
-        <button class="btn btn-switch" onclick="resetView()">Đổi mã</button>
-      </div>
-
       <div class="plant-stage">
         <div class="rarity-tag" id="rarityTag">Độ hiếm: —</div>
         <div class="plant-visual mood-fresh" id="plantVisual">🌱</div>
@@ -353,7 +296,7 @@
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-val" id="streakVal">0</div>
-          <div class="stat-lbl">Chuỗi ngày (Streak)</div>
+          <div class="stat-lbl">Chuỗi ngày</div>
         </div>
         <div class="stat-card">
           <div class="stat-val" id="bestStreakVal">0</div>
@@ -375,7 +318,20 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxtufr9ucxVW6c8dE3V-4xBr_ORN0_gWxSSUPJw90wlJkwVpOMoqgYtFg8g_hPTMXS-uw/exec";
     const MAX_EXP = 200;
 
+    const WHEEL_ITEMS = [
+      { emoji: "🌻", color: "#fff3b0" },
+      { emoji: "🌷", color: "#ffd6e7" },
+      { emoji: "🌼", color: "#e8f8e5" },
+      { emoji: "🌹", color: "#ffccd5" },
+      { emoji: "🌺", color: "#ffe5d9" },
+      { emoji: "🌸", color: "#f8d7ec" },
+      { emoji: "🪷", color: "#e2ece9" },
+      { emoji: "🪻", color: "#e5ddff" }
+    ];
+
+    let studentId = "";
     let currentStudent = null;
+    let wheelRotation = 0;
 
     function setStatus(msg, isError = false) {
       const el = document.getElementById("statusMsg");
@@ -383,30 +339,69 @@
       el.style.color = isError ? "#c9184a" : "#d65a8f";
     }
 
-    function getGrowthStage(exp) {
-      if (exp >= 200) return { label: "Nở rộ rực rỡ (Hoàn thành!)", iconMode: "bloom" };
-      if (exp >= 140) return { label: "Nụ lớn sắp nở", iconMode: "bud_big" };
-      if (exp >= 80) return { label: "Cây lớn & ra nụ nhỏ", iconMode: "bud_small" };
-      if (exp >= 30) return { label: "Cây con ra lá xanh", iconMode: "sprout_leaf" };
-      return { label: "Hạt giống / Nảy mầm", iconMode: "seed" };
+    function drawWheel() {
+      const canvas = document.getElementById("wheelCanvas");
+      const ctx = canvas.getContext("2d");
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 4;
+      const slice = (Math.PI * 2) / WHEEL_ITEMS.length;
+
+      WHEEL_ITEMS.forEach((item, i) => {
+        const start = -Math.PI / 2 + i * slice;
+        const end = start + slice;
+
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, end);
+        ctx.closePath();
+        ctx.fillStyle = item.color;
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + slice / 2);
+        ctx.font = "28px serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(item.emoji, r * 0.65, 0);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#f3e5ec";
+      ctx.lineWidth = 4;
+      ctx.stroke();
     }
 
-    function getPlantEmoji(flowerEmoji, exp, hoursSinceWater, hasNeverWatered) {
-      if (!hasNeverWatered && hoursSinceWater >= 72) {
-        return "🥀";
-      }
+    function getGrowthStage(exp) {
+      if (exp >= 200) return { label: "Nở rộ rực rỡ (Hoàn thành!)", mode: "bloom" };
+      if (exp >= 140) return { label: "Nụ lớn sắp nở", mode: "bud_big" };
+      if (exp >= 80) return { label: "Cây lớn & ra nụ nhỏ", mode: "bud_small" };
+      if (exp >= 30) return { label: "Cây con ra lá xanh", mode: "sprout" };
+      return { label: "Hạt giống / Nảy mầm", mode: "seed" };
+    }
+
+    function getPlantEmoji(flowerEmoji, exp, hours, never) {
+      if (!never && hours >= 72) return "🥀";
       const stage = getGrowthStage(exp);
-      if (stage.iconMode === "seed") return "🌱";
-      if (stage.iconMode === "sprout_leaf") return "🌿";
-      if (stage.iconMode === "bud_small") return "🌷";
-      if (stage.iconMode === "bud_big") return "💐";
+      if (stage.mode === "seed") return "🌱";
+      if (stage.mode === "sprout") return "🌿";
+      if (stage.mode === "bud_small") return "🌷";
+      if (stage.mode === "bud_big") return "💐";
       return flowerEmoji || "🌸";
     }
 
     function getHealthInfo(lastWatered) {
       if (!lastWatered) {
         return {
-          text: "Chưa tưới lần nào • Hãy tưới ngay!",
+          text: "Chưa tưới lần nào • Hãy tưới ngay hôm nay nhé!",
           badgeText: "Độ tươi: Mới gieo",
           badgeClass: "health-mid",
           moodClass: "mood-thirsty",
@@ -414,177 +409,141 @@
           never: true
         };
       }
-
-      const diffMs = Date.now() - new Date(lastWatered).getTime();
-      const hours = Math.max(0, diffMs / (1000 * 60 * 60));
-
+      const hours = Math.max(0, (Date.now() - new Date(lastWatered).getTime()) / (1000 * 60 * 60));
       if (hours >= 72) {
-        return {
-          text: "Hoa đã héo sau 3 ngày không tưới! Tưới ngay để chăm lại nhé.",
-          badgeText: "Héo rũ (quá 72h)",
-          badgeClass: "health-bad",
-          moodClass: "mood-wilted",
-          hours,
-          never: false
-        };
+        return { text: "Hoa đã héo sau 3 ngày không tưới!", badgeText: "Héo rũ (quá 72h)", badgeClass: "health-bad", moodClass: "mood-wilted", hours, never: false };
       }
       if (hours >= 48) {
-        return {
-          text: "Cây đang vàng lá (ngày thứ 2 chưa tưới) — sắp héo rồi!",
-          badgeText: "Độ tươi: 33% (Cảnh báo)",
-          badgeClass: "health-bad",
-          moodClass: "mood-warning",
-          hours,
-          never: false
-        };
+        return { text: "Cây đang vàng lá — sắp héo rồi!", badgeText: "Độ tươi: 33%", badgeClass: "health-bad", moodClass: "mood-warning", hours, never: false };
       }
       if (hours >= 24) {
-        return {
-          text: "Cây hơi khát nước (quá 24h) — tưới hôm nay để giữ chuỗi nhé!",
-          badgeText: "Độ tươi: 66% (Hơi khát)",
-          badgeClass: "health-mid",
-          moodClass: "mood-thirsty",
-          hours,
-          never: false
-        };
+        return { text: "Cây hơi khát nước — tưới hôm nay để giữ chuỗi nhé!", badgeText: "Độ tươi: 66%", badgeClass: "health-mid", moodClass: "mood-thirsty", hours, never: false };
       }
-      return {
-        text: "Bông hoa đang rất tươi tốt!",
-        badgeText: "Độ tươi: 100%",
-        badgeClass: "health-good",
-        moodClass: "mood-fresh",
-        hours,
-        never: false
-      };
+      return { text: "Bông hoa đang rất tươi tốt!", badgeText: "Độ tươi: 100%", badgeClass: "health-good", moodClass: "mood-fresh", hours, never: false };
     }
 
     function isWateredToday(lastWatered) {
       if (!lastWatered) return false;
       const now = new Date();
       const last = new Date(lastWatered);
-      return (
-        now.getFullYear() === last.getFullYear() &&
-        now.getMonth() === last.getMonth() &&
-        now.getDate() === last.getDate()
-      );
+      return now.getFullYear() === last.getFullYear() && now.getMonth() === last.getMonth() && now.getDate() === last.getDate();
     }
 
-    function renderFlower(data, triggerGachaAnim = false) {
+    function renderFlower(data) {
       currentStudent = data;
+      document.getElementById("wheelPanel").classList.remove("active");
       document.getElementById("gardenPanel").classList.add("active");
-      document.getElementById("displayId").textContent = data.studentId;
-      document.getElementById("rarityTag").textContent = `Độ hiếm: ${data.rarity}`;
-      document.getElementById("flowerName").textContent = `${data.flowerEmoji} ${data.flowerName}`;
 
       const exp = Number(data.exp) || 0;
       const stage = getGrowthStage(exp);
       const health = getHealthInfo(data.lastWatered);
-      const emoji = getPlantEmoji(data.flowerEmoji, exp, health.hours, health.never);
-
       const visualEl = document.getElementById("plantVisual");
-      visualEl.textContent = emoji;
+
+      visualEl.textContent = getPlantEmoji(data.flowerEmoji, exp, health.hours, health.never);
       visualEl.className = `plant-visual ${health.moodClass}`;
 
-      if (triggerGachaAnim) {
-        visualEl.classList.remove("spin-gacha");
-        void visualEl.offsetWidth;
-        visualEl.classList.add("spin-gacha");
-      }
-
+      document.getElementById("rarityTag").textContent = `Độ hiếm: ${data.rarity}`;
+      document.getElementById("flowerName").textContent = `${data.flowerEmoji} ${data.flowerName}`;
       document.getElementById("stageLabel").textContent = `Giai đoạn: ${stage.label}`;
 
-      const pillEl = document.getElementById("healthPill");
-      pillEl.textContent = health.badgeText;
-      pillEl.className = `health-pill ${health.badgeClass}`;
+      const pill = document.getElementById("healthPill");
+      pill.textContent = health.badgeText;
+      pill.className = `health-pill ${health.badgeClass}`;
 
-      const pct = Math.min(100, (exp / MAX_EXP) * 100);
-      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("progressFill").style.width = `${Math.min(100, (exp / MAX_EXP) * 100)}%`;
       document.getElementById("expText").textContent = `${exp} / ${MAX_EXP} EXP`;
-
       document.getElementById("streakVal").textContent = data.streak || 0;
       document.getElementById("bestStreakVal").textContent = data.bestStreak || 0;
       document.getElementById("remainDaysVal").textContent = Math.max(0, MAX_EXP - exp);
 
       const waterBtn = document.getElementById("waterBtn");
-      const doneToday = isWateredToday(data.lastWatered);
-
       if (exp >= MAX_EXP) {
         waterBtn.disabled = true;
         waterBtn.textContent = "🌸 Bông hoa đã nở rộ trọn vẹn 200/200!";
-      } else if (doneToday) {
+      } else if (isWateredToday(data.lastWatered)) {
         waterBtn.disabled = true;
         waterBtn.textContent = "✅ Hôm nay bạn đã tưới hoa rồi — hẹn ngày mai nhé!";
       } else {
         waterBtn.disabled = false;
         waterBtn.textContent = "💧 Tưới nước hôm nay (+1 EXP)";
       }
-
       setStatus(health.text);
     }
 
-    async function fetchWithTimeout(url, ms = 12000) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), ms);
-      try {
-        return await fetch(url, { signal: controller.signal });
-      } finally {
-        clearTimeout(timer);
-      }
-    }
+    async function initApp() {
+      drawWheel();
+      const params = new URLSearchParams(window.location.search);
+      studentId = (params.get("id") || "").trim().toUpperCase();
 
-    async function handleLogin() {
-      const input = document.getElementById("studentInput");
-      const studentId = input.value.trim().toUpperCase();
       if (!studentId) {
-        setStatus("Vui lòng nhập mã học sinh trước nhé!", true);
+        setStatus("");
+        document.getElementById("errorBox").classList.add("active");
         return;
       }
 
-      const btn = document.getElementById("loginBtn");
-      btn.disabled = true;
-      setStatus("Đang mở vườn hoa của bạn...");
+      document.getElementById("studentTag").style.display = "inline-block";
+      document.getElementById("headerStudentId").textContent = studentId;
 
       try {
-        const res = await fetchWithTimeout(
-          `${API_URL}?action=login&studentId=${encodeURIComponent(studentId)}`
-        );
+        const res = await fetch(`${API_URL}?action=check&studentId=${encodeURIComponent(studentId)}`);
         const data = await res.json();
         if (data.error) {
           setStatus(data.error, true);
+          return;
+        }
+        if (data.needsSpin) {
+          document.getElementById("wheelPanel").classList.add("active");
+          setStatus("Lần đầu vào vườn! Hãy quay vòng quay để nhận bông hoa của bạn.");
         } else {
-          renderFlower(data, Boolean(data.isNew));
-          if (data.isNew) {
-            setStatus(`Chúc mừng! Bạn vừa quay ra ${data.flowerEmoji} ${data.flowerName} (${data.rarity})!`);
-          }
+          renderFlower(data);
         }
       } catch (err) {
-        setStatus(
-          err.name === "AbortError"
-            ? "Máy chủ phản hồi chậm, thử lại nhé!"
-            : "Không kết nối được với máy chủ Google Sheet.",
-          true
-        );
-      } finally {
+        setStatus("Không kết nối được với máy chủ Google Sheet.", true);
+      }
+    }
+
+    async function handleSpin() {
+      const btn = document.getElementById("spinBtn");
+      btn.disabled = true;
+      setStatus("Đang quay vòng quay may mắn...");
+
+      try {
+        const res = await fetch(`${API_URL}?action=spin&studentId=${encodeURIComponent(studentId)}`);
+        const data = await res.json();
+        if (data.error) {
+          setStatus(data.error, true);
+          btn.disabled = false;
+          return;
+        }
+
+        const idx = typeof data.pickedIndex === "number" ? data.pickedIndex : 0;
+        const sliceDeg = 360 / WHEEL_ITEMS.length;
+        const targetAngle = 360 * 5 + (360 - (idx * sliceDeg + sliceDeg / 2));
+        wheelRotation += targetAngle;
+
+        document.getElementById("wheelCanvas").style.transform = `rotate(${wheelRotation}deg)`;
+
+        setTimeout(() => {
+          renderFlower(data);
+          setStatus(`🎉 Chúc mừng! Bạn quay trúng ${data.flowerEmoji} ${data.flowerName} (${data.rarity})!`);
+        }, 4400);
+      } catch (err) {
+        setStatus("Lỗi khi quay hoa, thử lại nhé!", true);
         btn.disabled = false;
       }
     }
 
     async function handleWater() {
-      if (!currentStudent || !currentStudent.studentId) {
-        setStatus("Vui lòng nhập mã học sinh và bấm Vào vườn trước nhé!", true);
-        return;
-      }
+      if (!currentStudent) return;
       const btn = document.getElementById("waterBtn");
       btn.disabled = true;
-      setStatus("Đang tưới nước cho hoa...");
+      setStatus("Đang tưới nước...");
 
       try {
-        const url = `${API_URL}?action=water&studentId=${encodeURIComponent(currentStudent.studentId)}`;
-        const res = await fetchWithTimeout(url);
+        const res = await fetch(`${API_URL}?action=water&studentId=${encodeURIComponent(studentId)}`);
         const data = await res.json();
-
         if (data.status === "already_watered") {
-          renderFlower(data, false);
+          renderFlower(data);
           setStatus(data.message);
           return;
         }
@@ -593,21 +552,15 @@
           btn.disabled = false;
           return;
         }
-
-        renderFlower(data, false);
-        setStatus("💧 Tưới nước thành công! Hoa vừa nhận thêm +1 EXP.");
+        renderFlower(data);
+        setStatus("💧 Tưới nước thành công! Hoa nhận thêm +1 EXP.");
       } catch (err) {
         setStatus("Lỗi khi lưu lượt tưới nước, thử lại nhé!", true);
         btn.disabled = false;
       }
     }
 
-    function resetView() {
-      currentStudent = null;
-      document.getElementById("gardenPanel").classList.remove("active");
-      document.getElementById("studentInput").value = "";
-      setStatus("");
-    }
+    window.addEventListener("DOMContentLoaded", initApp);
   </script>
 </body>
 </html>
