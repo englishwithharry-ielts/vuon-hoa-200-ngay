@@ -58,7 +58,7 @@
     }
 
     h1 { font-size: 22px; font-weight: 700; }
-    .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 4px; margin-bottom: 16px; }
+    .subtitle { font-size: 13px; color: var(--text-muted); margin-top: 4px; margin-bottom: 14px; }
 
     .status-msg {
       font-size: 13px;
@@ -75,9 +75,10 @@
       border-radius: 999px;
       padding: 5px 14px;
       font-size: 13px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
+    /* Vòng quay may mắn */
     .wheel-panel { display: none; }
     .wheel-panel.active { display: block; animation: fadeUp 0.35s ease; }
 
@@ -139,6 +140,7 @@
       margin-top: 12px;
     }
 
+    /* Giao diện chậu hoa SVG */
     .garden-panel { display: none; text-align: left; }
     .garden-panel.active { display: block; animation: fadeUp 0.35s ease; }
 
@@ -148,37 +150,114 @@
     }
 
     .plant-stage {
-      background: linear-gradient(180deg, #f3faff 0%, #fff6fa 65%, #e9f7ee 100%);
-      border: 2px dashed #edd9e4;
-      border-radius: 24px;
-      padding: 22px 16px;
+      background: linear-gradient(180deg, #e7f6ff 0%, #fff7fa 62%, #e5f5ea 100%);
+      border: 2px solid #f2e4ec;
+      border-radius: 26px;
+      padding: 18px 16px 20px;
       text-align: center;
       margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
     }
 
     .rarity-tag {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      background: #fff;
+      background: rgba(255, 255, 255, 0.9);
       color: #9b5de5;
       border: 1px solid #e4d4f8;
-      margin-bottom: 8px;
+      margin-bottom: 4px;
+      position: relative;
+      z-index: 3;
     }
 
-    .plant-visual {
-      font-size: 68px;
-      line-height: 1.15;
-      margin: 6px auto 10px;
-      transition: transform 0.3s ease, filter 0.3s ease;
+    .svg-scene {
+      width: 240px;
+      height: 220px;
+      margin: 0 auto 6px;
+      position: relative;
     }
 
-    .mood-fresh { filter: none; }
-    .mood-thirsty { filter: saturate(0.75); transform: rotate(-3deg); }
-    .mood-warning { filter: sepia(0.35) saturate(0.75); transform: rotate(-6deg); }
-    .mood-wilted { filter: grayscale(0.85) brightness(0.78); transform: rotate(-12deg); }
+    .svg-scene svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Hoạt ảnh cây đung đưa nhẹ trong gió */
+    .sway-group {
+      transform-origin: 120px 158px;
+      animation: breeze 3.6s ease-in-out infinite;
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    @keyframes breeze {
+      0%, 100% { transform: rotate(-1.6deg); }
+      50% { transform: rotate(1.8deg); }
+    }
+
+    .mood-fresh .sway-group { filter: none; }
+    .mood-thirsty .sway-group { filter: saturate(0.75); animation: none; transform: rotate(-4deg); }
+    .mood-warning .sway-group { filter: sepia(0.38) saturate(0.78); animation: none; transform: rotate(-8deg); }
+    .mood-wilted .sway-group { filter: grayscale(0.65) sepia(0.35) brightness(0.84); animation: none; transform: rotate(-15deg); }
+
+    /* Hoạt ảnh bình tưới nước */
+    .watering-can {
+      position: absolute;
+      top: 16px;
+      right: 12px;
+      width: 78px;
+      height: 62px;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: 70% 50%;
+    }
+
+    .watering-can.pouring {
+      animation: pourAnim 1.5s ease-in-out forwards;
+    }
+
+    @keyframes pourAnim {
+      0% { opacity: 0; transform: translate(20px, -10px) rotate(0deg); }
+      20% { opacity: 1; transform: translate(0px, 0px) rotate(-28deg); }
+      75% { opacity: 1; transform: translate(0px, 4px) rotate(-34deg); }
+      100% { opacity: 0; transform: translate(15px, -12px) rotate(0deg); }
+    }
+
+    .drop {
+      position: absolute;
+      width: 7px;
+      height: 11px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      background: #64b5f6;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .drop.falling {
+      animation: dropFall 0.9s ease-in forwards;
+    }
+
+    @keyframes dropFall {
+      0% { opacity: 0; transform: translateY(0) scale(0.8); }
+      20% { opacity: 0.95; }
+      100% { opacity: 0; transform: translateY(95px) scale(0.6); }
+    }
+
+    /* Hiệu ứng lấp lánh khi nở rộ */
+    .sparkle {
+      animation: twinkle 2s ease-in-out infinite;
+    }
+    .sparkle:nth-child(2) { animation-delay: 0.7s; }
+    .sparkle:nth-child(3) { animation-delay: 1.3s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
 
     .flower-title { font-size: 18px; font-weight: 700; }
     .stage-label { font-size: 13px; color: var(--text-muted); margin-top: 2px; }
@@ -275,9 +354,26 @@
     </div>
 
     <div class="garden-panel" id="gardenPanel">
-      <div class="plant-stage">
+      <div class="plant-stage mood-fresh" id="plantStage">
         <div class="rarity-tag" id="rarityTag">Độ hiếm: —</div>
-        <div class="plant-visual mood-fresh" id="plantVisual">🌱</div>
+
+        <div class="svg-scene" id="svgScene">
+          <!-- Bình tưới nước hoạt ảnh -->
+          <svg class="watering-can" id="wateringCan" viewBox="0 0 90 70">
+            <path d="M55 24 C75 24, 78 46, 56 48" fill="none" stroke="#64b5f6" stroke-width="5" stroke-linecap="round"/>
+            <path d="M32 30 L12 22 L8 29 L28 40 Z" fill="#90caf9"/>
+            <ellipse cx="9" cy="25.5" rx="3" ry="6" transform="rotate(-24 9 25.5)" fill="#bbdefb"/>
+            <rect x="28" y="20" width="32" height="32" rx="10" fill="#64b5f6"/>
+            <rect x="33" y="24" width="10" height="16" rx="5" fill="#90caf9" opacity="0.7"/>
+          </svg>
+          <div class="drop" id="drop1" style="top:54px; right:74px;"></div>
+          <div class="drop" id="drop2" style="top:62px; right:82px; animation-delay:0.16s;"></div>
+          <div class="drop" id="drop3" style="top:58px; right:66px; animation-delay:0.32s;"></div>
+
+          <!-- Khung SVG chính vẽ chậu và hoa -->
+          <svg id="flowerSvg" viewBox="0 0 240 220"></svg>
+        </div>
+
         <div class="flower-title" id="flowerName">Bông hoa của bạn</div>
         <div class="stage-label" id="stageLabel">Giai đoạn: Hạt giống</div>
         <div class="health-pill health-good" id="healthPill">Độ tươi: 100%</div>
@@ -329,6 +425,17 @@
       { emoji: "🪻", color: "#e5ddff" }
     ];
 
+    const FLOWER_COLORS = {
+      "Hoa Hướng Dương": { petal: "#ffd166", inner: "#ffb703", center: "#6f4518", type: "sunflower" },
+      "Hoa Tulip": { petal: "#ff8fab", inner: "#fb6f92", center: "#ffe5ec", type: "tulip" },
+      "Hoa Cúc": { petal: "#fffdf7", inner: "#f1ede2", center: "#ffbe0b", type: "daisy" },
+      "Hoa Hồng": { petal: "#ff5c8a", inner: "#e01e5a", center: "#ffccd5", type: "rose" },
+      "Hoa Dâm Bụt": { petal: "#ff7b54", inner: "#ff4d6d", center: "#ffd166", type: "hibiscus" },
+      "Hoa Anh Đào": { petal: "#ffc2d1", inner: "#ff8fab", center: "#ff4d6d", type: "sakura" },
+      "Hoa Sen": { petal: "#ff9ebb", inner: "#ffb3c6", center: "#ffd166", type: "lotus" },
+      "Hoa Oải Hương": { petal: "#b892ff", inner: "#8e6cef", center: "#e0c3fc", type: "lavender" }
+    };
+
     let studentId = "";
     let currentStudent = null;
     let wheelRotation = 0;
@@ -350,7 +457,6 @@
       WHEEL_ITEMS.forEach((item, i) => {
         const start = -Math.PI / 2 + i * slice;
         const end = start + slice;
-
         ctx.beginPath();
         ctx.moveTo(cx, cy);
         ctx.arc(cx, cy, r, start, end);
@@ -388,14 +494,104 @@
       return { label: "Hạt giống / Nảy mầm", mode: "seed" };
     }
 
-    function getPlantEmoji(flowerEmoji, exp, hours, never) {
-      if (!never && hours >= 72) return "🥀";
-      const stage = getGrowthStage(exp);
-      if (stage.mode === "seed") return "🌱";
-      if (stage.mode === "sprout") return "🌿";
-      if (stage.mode === "bud_small") return "🌷";
-      if (stage.mode === "bud_big") return "💐";
-      return flowerEmoji || "🌸";
+    function buildFlowerHeadSvg(flowerName, mode) {
+      const cfg = FLOWER_COLORS[flowerName] || FLOWER_COLORS["Hoa Anh Đào"];
+      if (mode === "bud_small") {
+        return `<path d="M120 96 C106 84, 110 66, 120 62 C130 66, 134 84, 120 96 Z" fill="${cfg.petal}" stroke="${cfg.inner}" stroke-width="2"/>`;
+      }
+      if (mode === "bud_big") {
+        return `
+          <ellipse cx="110" cy="80" rx="12" ry="18" transform="rotate(-16 110 80)" fill="${cfg.inner}" opacity="0.9"/>
+          <ellipse cx="130" cy="80" rx="12" ry="18" transform="rotate(16 130 80)" fill="${cfg.inner}" opacity="0.9"/>
+          <ellipse cx="120" cy="76" rx="13" ry="20" fill="${cfg.petal}"/>
+        `;
+      }
+      if (mode === "bloom") {
+        if (cfg.type === "tulip") {
+          return `
+            <path d="M96 74 C96 42, 120 44, 120 74 Z" fill="${cfg.inner}"/>
+            <path d="M144 74 C144 42, 120 44, 120 74 Z" fill="${cfg.inner}"/>
+            <path d="M98 70 C94 94, 108 100, 120 100 C132 100, 146 94, 142 70 C134 52, 126 56, 120 44 C114 56, 106 52, 98 70 Z" fill="${cfg.petal}"/>
+          `;
+        }
+        if (cfg.type === "lavender") {
+          let buds = "";
+          for (let i = 0; i < 6; i++) {
+            const y = 44 + i * 9;
+            buds += `<ellipse cx="112" cy="${y}" rx="6" ry="4.5" transform="rotate(-20 112 ${y})" fill="${cfg.petal}"/>`;
+            buds += `<ellipse cx="128" cy="${y}" rx="6" ry="4.5" transform="rotate(20 128 ${y})" fill="${cfg.inner}"/>`;
+          }
+          return buds + `<ellipse cx="120" cy="39" rx="6" ry="8" fill="${cfg.center}"/>`;
+        }
+        // Các hoa cánh tròn / hướng dương / hồng / anh đào / sen
+        const petalsCount = cfg.type === "sunflower" ? 12 : (cfg.type === "daisy" ? 10 : 6);
+        let petals = "";
+        for (let i = 0; i < petalsCount; i++) {
+          const angle = (360 / petalsCount) * i;
+          petals += `<ellipse cx="120" cy="48" rx="${cfg.type === "sunflower" ? 9 : 14}" ry="${cfg.type === "sunflower" ? 20 : 22}" fill="${i % 2 === 0 ? cfg.petal : cfg.inner}" transform="rotate(${angle} 120 72)"/>`;
+        }
+        const sparkles = `
+          <text class="sparkle" x="72" y="42" font-size="14">✨</text>
+          <text class="sparkle" x="158" y="38" font-size="13">✨</text>
+          <text class="sparkle" x="164" y="90" font-size="11">⭐</text>
+        `;
+        return sparkles + petals + `<circle cx="120" cy="72" r="${cfg.type === "sunflower" ? 15 : 11}" fill="${cfg.center}"/>`;
+      }
+      return "";
+    }
+
+    function renderFlowerSvg(flowerName, mode) {
+      const svg = document.getElementById("flowerSvg");
+
+      const potSvg = `
+        <ellipse cx="120" cy="204" rx="52" ry="9" fill="rgba(74, 63, 71, 0.1)"/>
+        <path d="M80 158 L160 158 L149 201 C148 205, 144 207, 140 207 L100 207 C96 207, 92 205, 91 201 Z" fill="#e6a57e"/>
+        <path d="M80 158 L120 158 L120 207 L100 207 C96 207, 92 205, 91 201 Z" fill="#edba99"/>
+        <rect x="73" y="148" width="94" height="14" rx="7" fill="#d98e62"/>
+        <ellipse cx="120" cy="153" rx="40" ry="7" fill="#7f5539"/>
+        <ellipse cx="120" cy="151" rx="34" ry="4" fill="#9c6644"/>
+      `;
+
+      let plantContent = "";
+      if (mode === "seed") {
+        plantContent = `
+          <path d="M120 152 L120 132" stroke="#74c69d" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="111" cy="130" rx="10" ry="6" transform="rotate(-24 111 130)" fill="#95d5b2"/>
+          <ellipse cx="129" cy="130" rx="10" ry="6" transform="rotate(24 129 130)" fill="#74c69d"/>
+        `;
+      } else if (mode === "sprout") {
+        plantContent = `
+          <path d="M120 152 Q118 128 120 108" fill="none" stroke="#52b788" stroke-width="6" stroke-linecap="round"/>
+          <path d="M119 134 Q96 130 92 114 Q112 112 119 134 Z" fill="#74c69d"/>
+          <path d="M121 128 Q144 124 148 108 Q128 106 121 128 Z" fill="#52b788"/>
+          <ellipse cx="113" cy="106" rx="9" ry="5" transform="rotate(-30 113 106)" fill="#95d5b2"/>
+          <ellipse cx="127" cy="106" rx="9" ry="5" transform="rotate(30 127 106)" fill="#74c69d"/>
+        `;
+      } else {
+        plantContent = `
+          <path d="M120 152 Q117 118 120 74" fill="none" stroke="#40916c" stroke-width="7" stroke-linecap="round"/>
+          <path d="M119 136 Q88 130 82 108 Q110 108 119 136 Z" fill="#74c69d"/>
+          <path d="M121 128 Q152 122 158 100 Q130 100 121 128 Z" fill="#52b788"/>
+          <path d="M119 112 Q96 106 94 92 Q114 94 119 112 Z" fill="#95d5b2"/>
+          ${buildFlowerHeadSvg(flowerName, mode)}
+        `;
+      }
+
+      svg.innerHTML = `<g class="sway-group">${plantContent}</g>${potSvg}`;
+    }
+
+    function playWaterAnimation() {
+      const can = document.getElementById("wateringCan");
+      const drops = [document.getElementById("drop1"), document.getElementById("drop2"), document.getElementById("drop3")];
+      can.classList.remove("pouring");
+      void can.offsetWidth;
+      can.classList.add("pouring");
+
+      drops.forEach((d) => {
+        d.classList.remove("falling");
+        void d.offsetWidth;
+        d.classList.add("falling");
+      });
     }
 
     function getHealthInfo(lastWatered) {
@@ -404,22 +600,20 @@
           text: "Chưa tưới lần nào • Hãy tưới ngay hôm nay nhé!",
           badgeText: "Độ tươi: Mới gieo",
           badgeClass: "health-mid",
-          moodClass: "mood-thirsty",
-          hours: 0,
-          never: true
+          moodClass: "mood-thirsty"
         };
       }
       const hours = Math.max(0, (Date.now() - new Date(lastWatered).getTime()) / (1000 * 60 * 60));
       if (hours >= 72) {
-        return { text: "Hoa đã héo sau 3 ngày không tưới!", badgeText: "Héo rũ (quá 72h)", badgeClass: "health-bad", moodClass: "mood-wilted", hours, never: false };
+        return { text: "Hoa đã héo sau 3 ngày không tưới! Tưới ngay để hồi sinh nhé.", badgeText: "Héo rũ (quá 72h)", badgeClass: "health-bad", moodClass: "mood-wilted" };
       }
       if (hours >= 48) {
-        return { text: "Cây đang vàng lá — sắp héo rồi!", badgeText: "Độ tươi: 33%", badgeClass: "health-bad", moodClass: "mood-warning", hours, never: false };
+        return { text: "Cây đang vàng lá — sắp héo rồi!", badgeText: "Độ tươi: 33%", badgeClass: "health-bad", moodClass: "mood-warning" };
       }
       if (hours >= 24) {
-        return { text: "Cây hơi khát nước — tưới hôm nay để giữ chuỗi nhé!", badgeText: "Độ tươi: 66%", badgeClass: "health-mid", moodClass: "mood-thirsty", hours, never: false };
+        return { text: "Cây hơi khát nước — tưới hôm nay để giữ chuỗi nhé!", badgeText: "Độ tươi: 66%", badgeClass: "health-mid", moodClass: "mood-thirsty" };
       }
-      return { text: "Bông hoa đang rất tươi tốt!", badgeText: "Độ tươi: 100%", badgeClass: "health-good", moodClass: "mood-fresh", hours, never: false };
+      return { text: "Bông hoa đang rất tươi tốt!", badgeText: "Độ tươi: 100%", badgeClass: "health-good", moodClass: "mood-fresh" };
     }
 
     function isWateredToday(lastWatered) {
@@ -437,10 +631,10 @@
       const exp = Number(data.exp) || 0;
       const stage = getGrowthStage(exp);
       const health = getHealthInfo(data.lastWatered);
-      const visualEl = document.getElementById("plantVisual");
 
-      visualEl.textContent = getPlantEmoji(data.flowerEmoji, exp, health.hours, health.never);
-      visualEl.className = `plant-visual ${health.moodClass}`;
+      const stageEl = document.getElementById("plantStage");
+      stageEl.className = `plant-stage ${health.moodClass}`;
+      renderFlowerSvg(data.flowerName, stage.mode);
 
       document.getElementById("rarityTag").textContent = `Độ hiếm: ${data.rarity}`;
       document.getElementById("flowerName").textContent = `${data.flowerEmoji} ${data.flowerName}`;
@@ -538,6 +732,7 @@
       const btn = document.getElementById("waterBtn");
       btn.disabled = true;
       setStatus("Đang tưới nước...");
+      playWaterAnimation();
 
       try {
         const res = await fetch(`${API_URL}?action=water&studentId=${encodeURIComponent(studentId)}`);
@@ -552,8 +747,10 @@
           btn.disabled = false;
           return;
         }
-        renderFlower(data);
-        setStatus("💧 Tưới nước thành công! Hoa nhận thêm +1 EXP.");
+        setTimeout(() => {
+          renderFlower(data);
+          setStatus("💧 Tưới nước thành công! Hoa nhận thêm +1 EXP.");
+        }, 650);
       } catch (err) {
         setStatus("Lỗi khi lưu lượt tưới nước, thử lại nhé!", true);
         btn.disabled = false;
