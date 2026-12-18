@@ -319,6 +319,7 @@
         id="studentInput"
         placeholder="Nhập mã học sinh (VD: 10C8-01)"
         maxlength="24"
+        onkeydown="if (event.key === 'Enter') handleLogin();"
       />
       <button class="btn btn-primary" id="loginBtn" onclick="handleLogin()">Vào vườn</button>
     </div>
@@ -429,4 +430,184 @@
       }
       if (hours >= 48) {
         return {
-          text: "Cây đang vàng lá (ngày thứ 2 chưa tư
+          text: "Cây đang vàng lá (ngày thứ 2 chưa tưới) — sắp héo rồi!",
+          badgeText: "Độ tươi: 33% (Cảnh báo)",
+          badgeClass: "health-bad",
+          moodClass: "mood-warning",
+          hours,
+          never: false
+        };
+      }
+      if (hours >= 24) {
+        return {
+          text: "Cây hơi khát nước (quá 24h) — tưới hôm nay để giữ chuỗi nhé!",
+          badgeText: "Độ tươi: 66% (Hơi khát)",
+          badgeClass: "health-mid",
+          moodClass: "mood-thirsty",
+          hours,
+          never: false
+        };
+      }
+      return {
+        text: "Bông hoa đang rất tươi tốt!",
+        badgeText: "Độ tươi: 100%",
+        badgeClass: "health-good",
+        moodClass: "mood-fresh",
+        hours,
+        never: false
+      };
+    }
+
+    function isWateredToday(lastWatered) {
+      if (!lastWatered) return false;
+      const now = new Date();
+      const last = new Date(lastWatered);
+      return (
+        now.getFullYear() === last.getFullYear() &&
+        now.getMonth() === last.getMonth() &&
+        now.getDate() === last.getDate()
+      );
+    }
+
+    function renderFlower(data, triggerGachaAnim = false) {
+      currentStudent = data;
+      document.getElementById("gardenPanel").classList.add("active");
+      document.getElementById("displayId").textContent = data.studentId;
+      document.getElementById("rarityTag").textContent = `Độ hiếm: ${data.rarity}`;
+      document.getElementById("flowerName").textContent = `${data.flowerEmoji} ${data.flowerName}`;
+
+      const exp = Number(data.exp) || 0;
+      const stage = getGrowthStage(exp);
+      const health = getHealthInfo(data.lastWatered);
+      const emoji = getPlantEmoji(data.flowerEmoji, exp, health.hours, health.never);
+
+      const visualEl = document.getElementById("plantVisual");
+      visualEl.textContent = emoji;
+      visualEl.className = `plant-visual ${health.moodClass}`;
+
+      if (triggerGachaAnim) {
+        visualEl.classList.remove("spin-gacha");
+        void visualEl.offsetWidth;
+        visualEl.classList.add("spin-gacha");
+      }
+
+      document.getElementById("stageLabel").textContent = `Giai đoạn: ${stage.label}`;
+
+      const pillEl = document.getElementById("healthPill");
+      pillEl.textContent = health.badgeText;
+      pillEl.className = `health-pill ${health.badgeClass}`;
+
+      const pct = Math.min(100, (exp / MAX_EXP) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+      document.getElementById("expText").textContent = `${exp} / ${MAX_EXP} EXP`;
+
+      document.getElementById("streakVal").textContent = data.streak || 0;
+      document.getElementById("bestStreakVal").textContent = data.bestStreak || 0;
+      document.getElementById("remainDaysVal").textContent = Math.max(0, MAX_EXP - exp);
+
+      const waterBtn = document.getElementById("waterBtn");
+      const doneToday = isWateredToday(data.lastWatered);
+
+      if (exp >= MAX_EXP) {
+        waterBtn.disabled = true;
+        waterBtn.textContent = "🌸 Bông hoa đã nở rộ trọn vẹn 200/200!";
+      } else if (doneToday) {
+        waterBtn.disabled = true;
+        waterBtn.textContent = "✅ Hôm nay bạn đã tưới hoa rồi — hẹn ngày mai nhé!";
+      } else {
+        waterBtn.disabled = false;
+        waterBtn.textContent = "💧 Tưới nước hôm nay (+1 EXP)";
+      }
+
+      setStatus(health.text);
+    }
+
+    async function fetchWithTimeout(url, ms = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), ms);
+      try {
+        return await fetch(url, { signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function handleLogin() {
+      const input = document.getElementById("studentInput");
+      const studentId = input.value.trim().toUpperCase();
+      if (!studentId) {
+        setStatus("Vui lòng nhập mã học sinh trước nhé!", true);
+        return;
+      }
+
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      setStatus("Đang mở vườn hoa của bạn...");
+
+      try {
+        const res = await fetchWithTimeout(
+          `${API_URL}?action=login&studentId=${encodeURIComponent(studentId)}`
+        );
+        const data = await res.json();
+        if (data.error) {
+          setStatus(data.error, true);
+        } else {
+          renderFlower(data, Boolean(data.isNew));
+          if (data.isNew) {
+            setStatus(`Chúc mừng! Bạn vừa quay ra ${data.flowerEmoji} ${data.flowerName} (${data.rarity})!`);
+          }
+        }
+      } catch (err) {
+        setStatus(
+          err.name === "AbortError"
+            ? "Máy chủ phản hồi chậm, thử lại nhé!"
+            : "Không kết nối được với máy chủ Google Sheet.",
+          true
+        );
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleWater() {
+      if (!currentStudent || !currentStudent.studentId) {
+        setStatus("Vui lòng nhập mã học sinh và bấm Vào vườn trước nhé!", true);
+        return;
+      }
+      const btn = document.getElementById("waterBtn");
+      btn.disabled = true;
+      setStatus("Đang tưới nước cho hoa...");
+
+      try {
+        const url = `${API_URL}?action=water&studentId=${encodeURIComponent(currentStudent.studentId)}`;
+        const res = await fetchWithTimeout(url);
+        const data = await res.json();
+
+        if (data.status === "already_watered") {
+          renderFlower(data, false);
+          setStatus(data.message);
+          return;
+        }
+        if (data.error) {
+          setStatus(data.error, true);
+          btn.disabled = false;
+          return;
+        }
+
+        renderFlower(data, false);
+        setStatus("💧 Tưới nước thành công! Hoa vừa nhận thêm +1 EXP.");
+      } catch (err) {
+        setStatus("Lỗi khi lưu lượt tưới nước, thử lại nhé!", true);
+        btn.disabled = false;
+      }
+    }
+
+    function resetView() {
+      currentStudent = null;
+      document.getElementById("gardenPanel").classList.remove("active");
+      document.getElementById("studentInput").value = "";
+      setStatus("");
+    }
+  </script>
+</body>
+</html>
