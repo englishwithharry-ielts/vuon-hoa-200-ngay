@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Game Hub — Vườn Hoa 200 Ngày</title>
+  <style>
+    :root {
+      --bg-cream: #fffaf5;
+      --card-white: #ffffff;
+      --pink-deep: #e879a9;
+      --mint-soft: #d8f3dc;
+      --mint-deep: #40916c;
+      --sky-soft: #e0f2fe;
+      --sky-deep: #0369a1;
+      --amber-soft: #fef9c3;
+      --amber-deep: #854d0e;
+      --text-main: #4a3f47;
+      --text-muted: #8a7b85;
+      --border-pastel: #f3e5ec;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
+
+    body {
+      background: linear-gradient(160deg, #fffaf5 0%, #fdf0f6 55%, #eefaf3 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hub-shell {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card-white);
+      border: 2px solid var(--border-pastel);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: 0 14px 36px rgba(232, 121, 169, 0.12);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill-student { background: var(--bg-cream); border: 1px solid var(--border-pastel); color: var(--text-main); }
+    .pill-coin { background: var(--amber-soft); border: 1.5px solid #facc15; color: var(--amber-deep); }
+
+    h1 { font-size: 22px; text-align: center; margin-bottom: 4px; }
+    .subtitle { font-size: 13px; color: var(--text-muted); text-align: center; margin-bottom: 16px; }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 480px) {
+      .hub-grid { grid-template-columns: 1fr; }
+    }
+
+    .game-card {
+      background: #fffaf5;
+      border: 2px solid var(--border-pastel);
+      border-radius: 22px;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .game-card:hover { transform: translateY(-2px); border-color: #f9a8d4; }
+    .game-icon { font-size: 38px; line-height: 1.1; }
+    .game-title { font-size: 16px; font-weight: 800; }
+    .game-desc { font-size: 12px; color: var(--text-muted); line-height: 1.4; flex: 1; }
+    .game-quota {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--mint-deep);
+      display: inline-block;
+      margin: 0 auto;
+    }
+    .game-quota.done { background: #f3f4f6; color: #6b7280; }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.2s ease;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-pink { background: linear-gradient(135deg, #ff9ebb, #e879a9); color: #fff; }
+    .btn-sky { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+    .btn-mint { background: linear-gradient(135deg, #74c69d, #40916c); color: #fff; }
+    .btn-ghost { background: #f5ebf0; color: var(--text-main); }
+    .btn-amber { background: #fef08a; color: #713f12; border: 1px solid #facc15; }
+
+    .panel { display: none; }
+    .panel.active { display: block; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .game-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #fffaf5;
+      border: 1.5px solid var(--border-pastel);
+      border-radius: 16px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Boss Bar cho Reading */
+    .boss-box {
+      background: linear-gradient(135deg, #fdf2f8, #f0f9ff);
+      border: 1.5px solid #fbcfe8;
+      border-radius: 18px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .boss-sprite { font-size: 40px; display: inline-block; transition: transform 0.2s ease; }
+    .boss-sprite.hit { transform: scale(0.85) rotate(-12deg); }
+    .hp-track {
+      width: 100%;
+      height: 12px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .hp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #fb7185, #e11d48);
+      transition: width 0.3s ease;
+      width: 100%;
+    }
+
+    .question-box {
+      background: #ffffff;
+      border: 2px solid var(--border-pastel);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.6;
+      text-align: left;
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .dict-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #e5d4df;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      margin-bottom: 10px;
+    }
+    .dict-input:focus { border-color: #e879a9; }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2px solid #e5d4df;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: #38bdf8; background: #f0f9ff; }
+    .opt-btn.correct { border-color: #22c55e; background: #dcfce7; color: #14532d; }
+    .opt-btn.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+    .opt-btn:disabled { cursor: default; }
+
+    .feedback-box {
+      display: none;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .feedback-box.ok { display: block; background: #dcfce7; border: 1px solid #86efac; color: #14532d; }
+    .feedback-box.err { display: block; background: #fee2e2; border: 1px solid #fca5a5; color: #991b1b; }
+
+    .timer-bar {
+      height: 7px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, #34d399, #0284c7);
+      transition: width 0.1s linear;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 12px 6px;
+    }
+    .result-emoji { font-size: 48px; margin-bottom: 8px; }
+    .result-score { font-size: 26px; font-weight: 800; color: var(--pink-deep); margin: 6px 0; }
+    .result-msg { font-size: 13px; color: var(--text-muted); margin-bottom: 16px; line-height: 1.5; }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover { color: var(--pink-deep); }
+    .status-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="hub-shell">
+    <div class="top-row">
+      <div class="pill pill-student">👤 HS: <span id="studentLabel">—</span></div>
+      <div class="pill pill-coin">🪙 <span id="coinLabel">0</span> Xu</div>
+    </div>
+
+    <!-- MÀN HÌNH CHÍNH (HUB) -->
+    <div class="panel active" id="hubPanel">
+      <h1>🎮 Mini Game Hub</h1>
+      <p class="subtitle">Đạt ≥ 70% mỗi lượt nhận <strong>+15 Xu</strong> (tối đa 2 lượt/trò/ngày = 60 Xu)</p>
+
+      <div class="hub-grid">
+        <div class="game-card">
+          <div class="game-icon">🎧</div>
+          <div class="game-title">Bắt Sóng Chính Tả</div>
+          <div class="game-desc">Nghe câu tiếng Anh & điền từ còn thiếu. Đúng liên tiếp 3 câu để giữ chuỗi Combo!</div>
+          <div class="game-quota" id="quotaListening">Còn 2/2 lượt Xu hôm nay</div>
+          <button class="btn btn-sky" onclick="startGame('listening')">Chơi Listening</button>
+        </div>
+
+        <div class="game-card">
+          <div class="game-icon">📖</div>
+          <div class="game-title">Săn Boss Từ Vựng</div>
+          <div class="game-desc">Trắc nghiệm nhanh 15 giây/câu để hạ Boss từ vựng. Có sẵn 1 lượt 50/50!</div>
+          <div class="game-quota" id="quotaReading">Còn 2/2 lượt Xu hôm nay</div>
+          <button class="btn btn-pink" onclick="startGame('reading')">Chơi Reading</button>
+        </div>
+      </div>
+
+      <div style="text-align:center;">
+        <a class="back-link" id="backToGardenLink" href="index.html">← Quay lại Vườn Hoa 200 Ngày</a>
+      </div>
+      <div class="status-note" id="hubStatus"></div>
+    </div>
+
+    <!-- MÀN HÌNH CHƠI LISTENING -->
+    <div class="panel" id="listeningPanel">
+      <div class="game-hud">
+        <span id="lProgress">Câu 1/5</span>
+        <span id="lLives">❤️❤️❤️</span>
+        <span id="lScore">Đúng: 0</span>
+        <button class="btn btn-ghost" style="padding:4px 10px; font-size:11px;" onclick="goHub()">Thoát</button>
+      </div>
+
+      <div class="question-box">
+        <div style="font-size:11px; font-weight:700; color:#0369a1; margin-bottom:6px;" id="lTopic">🎧 Listening Dictation</div>
+        <div id="lSentence" style="font-weight:700;">Đang tải câu hỏi...</div>
+        <div id="lMeaning" style="font-size:12px; color:#8a7b85; margin-top:6px;"></div>
+      </div>
+
+      <div class="audio-controls">
+        <button class="btn btn-sky" style="flex:1;" onclick="speakCurrent(1.0)">🔊 Nghe (1.0x)</button>
+        <button class="btn btn-ghost" onclick="speakCurrent(0.75)">🐢 Nghe chậm</button>
+        <button class="btn btn-amber" onclick="giveHint()">💡 Gợi ý</button>
+      </div>
+
+      <input type="text" id="lInput" class="dict-input" placeholder="Gõ từ còn thiếu..." autocomplete="off" onkeydown="if(event.key==='Enter') checkListening()" />
+      <div class="feedback-box" id="lFeedback"></div>
+
+      <button class="btn btn-mint" style="width:100%;" id="lSubmitBtn" onclick="checkListening()">Kiểm tra đáp án</button>
+      <button class="btn btn-sky" style="width:100%; display:none;" id="lNextBtn" onclick="nextListening()">Câu tiếp theo →</button>
+    </div>
+
+    <!-- MÀN HÌNH CHƠI READING -->
+    <div class="panel" id="readingPanel">
+      <div class="game-hud">
+        <span id="rProgress">Câu 1/5</span>
+        <span id="rTimerText">⏱️ 15s</span>
+        <span id="rScore">Đúng: 0</span>
+        <button class="btn btn-ghost" style="padding:4px 10px; font-size:11px;" onclick="goHub()">Thoát</button>
+      </div>
+
+      <div class="boss-box">
+        <div class="boss-sprite" id="bossSprite">👾</div>
+        <div style="font-size:11px; font-weight:700; color:#9d174d;">Boss Từ Vựng — HP: <span id="bossHpText">100%</span></div>
+        <div class="hp-track"><div class="hp-fill" id="bossHpFill"></div></div>
+      </div>
+
+      <div class="timer-bar"><div class="timer-fill" id="rTimerFill"></div></div>
+
+      <div class="question-box">
+        <div style="font-size:11px; font-weight:700; color:#be123c; margin-bottom:6px;" id="rTopic">📖 Reading Vocabulary</div>
+        <div id="rQuestion" style="font-weight:700;">Đang tải câu hỏi...</div>
+      </div>
+
+      <div class="options-list" id="rOptions"></div>
+      <div class="feedback-box" id="rFeedback"></div>
+
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-amber" id="btn5050" onclick="use5050()">🎯 50/50 (1 lần)</button>
+        <button class="btn btn-pink" style="flex:1; display:none;" id="rNextBtn" onclick="nextReading()">Câu tiếp theo →</button>
+      </div>
+    </div>
+
+    <!-- MÀN HÌNH KẾT QUẢ -->
+    <div class="panel" id="resultPanel">
+      <div class="result-box">
+        <div class="result-emoji" id="resEmoji">🎉</div>
+        <h2 id="resTitle">Hoàn thành!</h2>
+        <div class="result-score" id="resScore">0 / 5</div>
+        <div class="result-msg" id="resMsg">Đang cập nhật Xu...</div>
+        <div style="display:flex; gap:8px; justify-content:center;">
+          <button class="btn btn-pink" onclick="goHub()">Về Mini Game Hub</button>
+          <a class="btn btn-mint" id="resGardenBtn" style="text-decoration:none;" href="index.html">Về Vườn Hoa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxtufr9ucxVW6c8dE3V-4xBr_ORN0_gWxSSUPJw90wlJkwVpOMoqgYtFg8g_hPTMXS-uw/exec";
+    const COIN_SECRET = "HARRY_SECRET_2026";
+    const MAX_DAILY_REWARDS = 2; // tối đa 2 lượt/trò/ngày
+    const REWARD_COINS = 15;     // +15 Xu mỗi lượt đạt >= 70%
+
+    // Bộ câu dự phòng khi Google Sheet chưa nhập câu hỏi
+    const FALLBACK_LISTENING = [
+      { topic: "Cam8-T1-P1", fullSentence: "Before the invention of artificial light, the moon had greater social impact.", blankWord: "artificial", meaning: "nhân tạo" },
+      { topic: "Cam8-T1-P1", fullSentence: "Its waxing and waning was more conspicuous than the passing of the seasons.", blankWord: "conspicuous", meaning: "dễ nhận thấy, nổi bật" },
+      { topic: "Cam8-T1-P1", fullSentence: "The solar year became more crucial in northern regions.", blankWord: "crucial", meaning: "quan trọng, thiết yếu" },
+      { topic: "Cam8-T1-P1", fullSentence: "Inventors created sundials to track temporal hours during the day.", blankWord: "sundials", meaning: "đồng hồ mặt trời" },
+      { topic: "Cam8-T1-P1", fullSentence: "Highly accurate instruments calibrate modern electronic devices.", blankWord: "calibrate", meaning: "hiệu chỉnh, điều chỉnh" }
+    ];
+
+    const FALLBACK_READING = [
+      { topic: "Cam8-T1-P1", question: 'Từ nào có nghĩa: "coming, start, arrival, the time when something first begins to be widely used"?', A: "advent", B: "interval", C: "duration", D: "equinox", answer: "A", explanation: "advent (n): sự ra đời, sự xuất hiện." },
+      { topic: "Cam8-T1-P1", question: '"Its waxing and waning was more ________ than the passing of the seasons."', A: "conspicuous", B: "municipal", C: "cosmic", D: "precise", answer: "A", explanation: "conspicuous (adj): dễ nhận thấy, nổi bật." },
+      { topic: "Cam8-T1-P1", question: 'Từ đồng nghĩa gần nhất với "disseminate" là gì?', A: "spread, publish, distribute", B: "control, adjust", C: "engrave, carve", D: "drop, leak", answer: "A", explanation: "disseminate (v): truyền bá, phổ biến." },
+      { topic: "Cam8-T1-P1", question: '"Eventually these were ________ by small clock hours."', A: "superseded", B: "formulated", C: "accompanied", D: "adopted", answer: "A", explanation: "supersede (v): thay thế." },
+      { topic: "Cam8-T1-P1", question: '"integral" trong cụm "integral to day-to-day existence" có nghĩa là gì?', A: "forming a necessary part of something", B: "pleasing and reasonable", C: "relating to space", D: "man-made, synthetic", answer: "A", explanation: "integral (adj): thiết yếu, không thể thiếu." }
+    ];
+
+    let studentId = "";
+    let currentCoins = 0;
+    let mode = "";
+    let questions = [];
+    let qIdx = 0;
+    let correctCount = 0;
+    let lives = 3;
+    let used5050 = false;
+    let rTimer = null;
+    let rTimeLeft = 15;
+
+    function getTodayKey(gameMode) {
+      const d = new Date();
+      const dateStr = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+      return `mg_reward_${studentId}_${gameMode}_${dateStr}`;
+    }
+
+    function getRewardCount(gameMode) {
+      try { return Number(localStorage.getItem(getTodayKey(gameMode))) || 0; } catch (e) { return 0; }
+    }
+
+    function incRewardCount(gameMode) {
+      try { localStorage.setItem(getTodayKey(gameMode), String(getRewardCount(gameMode) + 1)); } catch (e) {}
+    }
+
+    function updateQuotaUI() {
+      const lLeft = Math.max(0, MAX_DAILY_REWARDS - getRewardCount("listening"));
+      const rLeft = Math.max(0, MAX_DAILY_REWARDS - getRewardCount("reading"));
+      const lEl = document.getElementById("quotaListening");
+      const rEl = document.getElementById("quotaReading");
+      lEl.textContent = lLeft > 0 ? `Còn ${lLeft}/${MAX_DAILY_REWARDS} lượt Xu hôm nay` : "Hết lượt Xu (chơi luyện tập)";
+      lEl.className = lLeft > 0 ? "game-quota" : "game-quota done";
+      rEl.textContent = rLeft > 0 ? `Còn ${rLeft}/${MAX_DAILY_REWARDS} lượt Xu hôm nay` : "Hết lượt Xu (chơi luyện tập)";
+      rEl.className = rLeft > 0 ? "game-quota" : "game-quota done";
+    }
+
+    function showPanel(id) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function goHub() {
+      clearInterval(rTimer);
+      window.speechSynthesis && window.speechSynthesis.cancel();
+      updateQuotaUI();
+      showPanel("hubPanel");
+    }
+
+    async function loadStudentCoins() {
+      if (!studentId) return;
+      try {
+        const res = await fetch(`${API_URL}?action=check&studentId=${encodeURIComponent(studentId)}`);
+        const data = await res.json();
+        if (typeof data.coins === "number") {
+          currentCoins = data.coins;
+          document.getElementById("coinLabel").textContent = currentCoins;
+        }
+      } catch (e) {}
+    }
+
+    async function startGame(gameMode) {
+      mode = gameMode;
+      qIdx = 0;
+      correctCount = 0;
+      lives = 3;
+      used5050 = false;
+      document.getElementById("hubStatus").textContent = "Đang tải bộ câu hỏi ngẫu nhiên...";
+
+      try {
+        const res = await fetch(`${API_URL}?action=getquestions&mode=${mode}&limit=10`);
+        const data = await res.json();
+        if (data.questions && data.questions.length > 0) {
+          questions = data.questions;
+        } else {
+          questions = mode === "listening" ? [...FALLBACK_LISTENING] : [...FALLBACK_READING];
+        }
+      } catch (e) {
+        questions = mode === "listening" ? [...FALLBACK_LISTENING] : [...FALLBACK_READING];
+      }
+
+      document.getElementById("hubStatus").textContent = "";
+      if (mode === "listening") {
+        showPanel("listeningPanel");
+        renderListening();
+      } else {
+        document.getElementById("btn5050").disabled = false;
+        showPanel("readingPanel");
+        renderReading();
+      }
+    }
+
+    /* ================= LISTENING ================= */
+    function renderListening() {
+      const q = questions[qIdx];
+      document.getElementById("lProgress").textContent = `Câu ${qIdx + 1}/${questions.length}`;
+      document.getElementById("lLives").textContent = "❤️".repeat(Math.max(0, lives)) || "💔";
+      document.getElementById("lScore").textContent = `Đúng: ${correctCount}`;
+      document.getElementById("lTopic").textContent = `🎧 ${q.topic || "Listening Dictation"}`;
+
+      const blank = String(q.blankWord || "").trim();
+      const masked = String(q.fullSentence || "").replace(new RegExp(`\\b${blank}\\b`, "i"), "________");
+      document.getElementById("lSentence").textContent = masked;
+      document.getElementById("lMeaning").textContent = q.meaning ? `Gợi ý nghĩa: ${q.meaning}` : "";
+
+      const inp = document.getElementById("lInput");
+      inp.value = "";
+      inp.disabled = false;
+      inp.focus();
+
+      const fb = document.getElementById("lFeedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+
+      document.getElementById("lSubmitBtn").style.display = "block";
+      document.getElementById("lNextBtn").style.display = "none";
+
+      speakCurrent(1.0);
+    }
+
+    function speakCurrent(rate) {
+      const q = questions[qIdx];
+      if (!q) return;
+      if (q.audioUrl) {
+        const audio = new Audio(q.audioUrl);
+        audio.playbackRate = rate;
+        audio.play().catch(() => {});
+        return;
+      }
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(q.fullSentence);
+      u.lang = "en-US";
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function giveHint() {
+      const q = questions[qIdx];
+      if (!q) return;
+      const w = String(q.blankWord || "").trim();
+      const inp = document.getElementById("lInput");
+      if (!inp.disabled && w.length > 0) {
+        inp.value = w.slice(0, Math.min(2, w.length));
+        inp.focus();
+      }
+    }
+
+    function checkListening() {
+      const q = questions[qIdx];
+      const inp = document.getElementById("lInput");
+      if (inp.disabled) return;
+      const ans = inp.value.trim().toLowerCase();
+      const target = String(q.blankWord || "").trim().toLowerCase();
+      const fb = document.getElementById("lFeedback");
+      inp.disabled = true;
+
+      if (ans === target) {
+        correctCount++;
+        fb.className = "feedback-box ok";
+        fb.textContent = `✅ Chính xác! Từ đúng là "${q.blankWord}".`;
+      } else {
+        lives--;
+        fb.className = "feedback-box err";
+        fb.textContent = `❌ Chưa đúng. Đáp án: "${q.blankWord}" (${q.fullSentence})`;
+      }
+
+      document.getElementById("lLives").textContent = "❤️".repeat(Math.max(0, lives)) || "💔";
+      document.getElementById("lScore").textContent = `Đúng: ${correctCount}`;
+      document.getElementById("lSubmitBtn").style.display = "none";
+      document.getElementById("lNextBtn").style.display = "block";
+    }
+
+    function nextListening() {
+      qIdx++;
+      if (qIdx >= questions.length || lives <= 0) {
+        finishGame();
+      } else {
+        renderListening();
+      }
+    }
+
+    /* ================= READING ================= */
+    function renderReading() {
+      clearInterval(rTimer);
+      const q = questions[qIdx];
+      document.getElementById("rProgress").textContent = `Câu ${qIdx + 1}/${questions.length}`;
+      document.getElementById("rScore").textContent = `Đúng: ${correctCount}`;
+      document.getElementById("rTopic").textContent = `📖 ${q.topic || "Reading Vocabulary"}`;
+      document.getElementById("rQuestion").textContent = q.question;
+
+      const hp = Math.max(0, Math.round(((questions.length - correctCount) / questions.length) * 100));
+      document.getElementById("bossHpText").textContent = `${hp}%`;
+      document.getElementById("bossHpFill").style.width = `${hp}%`;
+
+      const fb = document.getElementById("rFeedback");
+      fb.className = "feedback-box";
+      fb.textContent = "";
+      document.getElementById("rNextBtn").style.display = "none";
+
+      const opts = [
+        { k: "A", v: q.A },
+        { k: "B", v: q.B },
+        { k: "C", v: q.C },
+        { k: "D", v: q.D }
+      ];
+      document.getElementById("rOptions").innerHTML = opts.map(o =>
+        `<button class="opt-btn" data-key="${o.k}" onclick="selectReading('${o.k}', this)"><strong>${o.k}.</strong> ${o.v}</button>`
+      ).join("");
+
+      rTimeLeft = 15;
+      updateRTimerUI();
+      rTimer = setInterval(() => {
+        rTimeLeft = Math.max(0, +(rTimeLeft - 0.1).toFixed(1));
+        updateRTimerUI();
+        if (rTimeLeft <= 0) {
+          clearInterval(rTimer);
+          selectReading(null, null);
+        }
+      }, 100);
+    }
+
+    function updateRTimerUI() {
+      document.getElementById("rTimerText").textContent = `⏱️ ${Math.ceil(rTimeLeft)}s`;
+      document.getElementById("rTimerFill").style.width = `${(rTimeLeft / 15) * 100}%`;
+    }
+
+    function use5050() {
+      if (used5050) return;
+      used5050 = true;
+      document.getElementById("btn5050").disabled = true;
+      const ans = String(questions[qIdx].answer || "A").trim().toUpperCase();
+      const wrongBtns = Array.from(document.querySelectorAll(".opt-btn")).filter(b => b.dataset.key !== ans);
+      wrongBtns.sort(() => Math.random() - 0.5).slice(0, 2).forEach(b => {
+        b.style.opacity = "0.25";
+        b.disabled = true;
+      });
+    }
+
+    function selectReading(key, btnEl) {
+      clearInterval(rTimer);
+      const q = questions[qIdx];
+      const ans = String(q.answer || "A").trim().toUpperCase();
+      const fb = document.getElementById("rFeedback");
+
+      document.querySelectorAll(".opt-btn").forEach(b => {
+        b.disabled = true;
+        if (b.dataset.key === ans) b.classList.add("correct");
+      });
+
+      if (key === ans) {
+        correctCount++;
+        const sp = document.getElementById("bossSprite");
+        sp.classList.add("hit");
+        setTimeout(() => sp.classList.remove("hit"), 250);
+        fb.className = "feedback-box ok";
+        fb.textContent = `✅ Chính xác! ${q.explanation || ""}`;
+      } else {
+        if (btnEl) btnEl.classList.add("wrong");
+        fb.className = "feedback-box err";
+        fb.textContent = `${key ? "❌ Chưa đúng." : "⏱️ Hết giờ!"} Đáp án: ${ans}. ${q.explanation || ""}`;
+      }
+
+      document.getElementById("rScore").textContent = `Đúng: ${correctCount}`;
+      const hp = Math.max(0, Math.round(((questions.length - correctCount) / questions.length) * 100));
+      document.getElementById("bossHpText").textContent = `${hp}%`;
+      document.getElementById("bossHpFill").style.width = `${hp}%`;
+      document.getElementById("rNextBtn").style.display = "block";
+    }
+
+    function nextReading() {
+      qIdx++;
+      if (qIdx >= questions.length) {
+        finishGame();
+      } else {
+        renderReading();
+      }
+    }
+
+    /* ================= KẾT THÚC & CỘNG XU ================= */
+    async function finishGame() {
+      clearInterval(rTimer);
+      const total = questions.length || 1;
+      const pct = Math.round((correctCount / total) * 100);
+      const passed = pct >= 70;
+      const canReward = getRewardCount(mode) < MAX_DAILY_REWARDS;
+
+      showPanel("resultPanel");
+      document.getElementById("resScore").textContent = `${correctCount} / ${total} (${pct}%)`;
+      document.getElementById("resEmoji").textContent = passed ? "🏆" : "💪";
+      document.getElementById("resTitle").textContent = passed ? "Tuyệt vời!" : "Cố gắng thêm chút nữa nhé!";
+
+      const msgEl = document.getElementById("resMsg");
+      if (!studentId) {
+        msgEl.textContent = "Chưa có mã học sinh (?id=...) trên link nên chưa cộng Xu tự động được.";
+        return;
+      }
+
+      if (passed && canReward) {
+        msgEl.textContent = `Đang chuyển +${REWARD_COINS} Xu về Vườn Hoa 200 Ngày...`;
+        try {
+          const res = await fetch(`${API_URL}?action=addcoins&studentId=${encodeURIComponent(studentId)}&amount=${REWARD_COINS}&key=${COIN_SECRET}`);
+          const data = await res.json();
+          if (data.error) {
+            msgEl.textContent = data.error;
+          } else {
+            incRewardCount(mode);
+            currentCoins = Number(data.coins) || (currentCoins + REWARD_COINS);
+            document.getElementById("coinLabel").textContent = currentCoins;
+            msgEl.textContent = `🎉 Bạn nhận được +${REWARD_COINS} Xu! Tổng Xu hiện có: ${currentCoins} Xu.`;
+          }
+        } catch (e) {
+          msgEl.textContent = "Không kết nối được Google Sheet để cộng Xu.";
+        }
+      } else if (passed && !canReward) {
+        msgEl.textContent = `Hôm nay bạn đã nhận đủ ${MAX_DAILY_REWARDS} lượt Xu cho trò này. Quay lại ngày mai nhé!`;
+      } else {
+        msgEl.textContent = "Cần đạt tối thiểu 70% để nhận +15 Xu. Bạn thử chơi lại nhé!";
+      }
+    }
+
+    function initHub() {
+      const params = new URLSearchParams(window.location.search);
+      studentId = (params.get("id") || "").trim().toUpperCase();
+      document.getElementById("studentLabel").textContent = studentId || "Chưa có mã";
+
+      if (studentId) {
+        document.getElementById("backToGardenLink").href = `index.html?id=${encodeURIComponent(studentId)}`;
+        document.getElementById("resGardenBtn").href = `index.html?id=${encodeURIComponent(studentId)}`;
+        loadStudentCoins();
+      }
+      updateQuotaUI();
+    }
+
+    window.addEventListener("DOMContentLoaded", initHub);
+  </script>
+</body>
+</html>
