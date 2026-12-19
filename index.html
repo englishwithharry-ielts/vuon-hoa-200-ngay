@@ -67,7 +67,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 10px;
       flex-wrap: wrap;
     }
@@ -76,19 +76,36 @@
       background: var(--bg-cream);
       border: 1px solid var(--border-pastel);
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 4px 11px;
       font-size: 12px;
     }
 
+    .coin-tag {
+      background: #fef9c3;
+      color: #854d0e;
+      border: 1.5px solid #facc15;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .btn-shop, .btn-top5 {
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-shop {
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1.5px solid #fda4af;
+    }
     .btn-top5 {
       background: #fff3b0;
       color: #7c5800;
       border: 1.5px solid #fde047;
-      border-radius: 999px;
-      padding: 4px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .wheel-panel { display: none; }
@@ -169,7 +186,6 @@
     .room-card.theme-christmas .fx-christmas, .room-card.theme-halloween .fx-halloween,
     .room-card.theme-newyear .fx-newyear, .room-card.theme-lantern .fx-lantern { opacity: 1; }
 
-    /* Hiệu ứng cũ */
     .snowflake { position: absolute; top: -18px; color: #fff; font-size: 13px; text-shadow: 0 0 6px rgba(147,197,253,0.9); animation: snowDrift 6.5s linear infinite; }
     @keyframes snowDrift { 0% { transform: translate(0,0) rotate(0deg); opacity: 0; } 15% { opacity: 0.95; } 100% { transform: translate(38px,280px) rotate(180deg); opacity: 0; } }
 
@@ -192,74 +208,83 @@
     .sahara-glow { position: absolute; top: 12px; right: 28px; width: 72px; height: 72px; border-radius: 50%; background: radial-gradient(circle,#fef08a 0%,#fbbf24 55%,rgba(251,146,60,0) 75%); animation: sunPulse 4.5s ease-in-out infinite; }
     @keyframes sunPulse { 0%,100% { transform: scale(0.95); opacity: 0.85; } 50% { transform: scale(1.1); opacity: 1; } }
 
-    /* Hiệu ứng Lễ hội mới */
     .floating-lantern {
-      position: absolute;
-      bottom: -24px;
-      width: 14px;
-      height: 18px;
+      position: absolute; bottom: -24px; width: 14px; height: 18px;
       border-radius: 6px 6px 4px 4px;
       background: radial-gradient(circle at 50% 60%, #fef08a 0%, #fb923c 70%, #ea580c 100%);
       box-shadow: 0 0 12px rgba(251, 146, 60, 0.85);
       animation: lanternRise 9s linear infinite;
     }
-    @keyframes lanternRise {
-      0% { transform: translate(0, 0) scale(0.85); opacity: 0; }
-      15% { opacity: 0.95; }
-      100% { transform: translate(22px, -310px) scale(0.55); opacity: 0; }
-    }
+    @keyframes lanternRise { 0% { transform: translate(0, 0) scale(0.85); opacity: 0; } 15% { opacity: 0.95; } 100% { transform: translate(22px, -310px) scale(0.55); opacity: 0; } }
 
-    .firework-burst {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      opacity: 0;
-      animation: fwPop 2.8s ease-out infinite;
-    }
+    .firework-burst { position: absolute; width: 10px; height: 10px; border-radius: 50%; opacity: 0; animation: fwPop 2.8s ease-out infinite; }
     @keyframes fwPop {
       0% { transform: scale(0.2); opacity: 0; box-shadow: 0 0 0 0 currentColor; }
       25% { opacity: 1; }
       75% {
-        transform: scale(1.1);
-        opacity: 0.9;
-        box-shadow:
-          0 -26px 0 -2px currentColor,
-          22px -14px 0 -2px currentColor,
-          22px 14px 0 -2px currentColor,
-          0 26px 0 -2px currentColor,
-          -22px 14px 0 -2px currentColor,
-          -22px -14px 0 -2px currentColor;
+        transform: scale(1.1); opacity: 0.9;
+        box-shadow: 0 -26px 0 -2px currentColor, 22px -14px 0 -2px currentColor, 22px 14px 0 -2px currentColor, 0 26px 0 -2px currentColor, -22px 14px 0 -2px currentColor, -22px -14px 0 -2px currentColor;
       }
       100% {
-        transform: scale(1.35);
-        opacity: 0;
-        box-shadow:
-          0 -34px 0 -3px currentColor,
-          30px -18px 0 -3px currentColor,
-          30px 18px 0 -3px currentColor,
-          0 34px 0 -3px currentColor,
-          -30px 18px 0 -3px currentColor,
-          -30px -18px 0 -3px currentColor;
+        transform: scale(1.35); opacity: 0;
+        box-shadow: 0 -34px 0 -3px currentColor, 30px -18px 0 -3px currentColor, 30px 18px 0 -3px currentColor, 0 34px 0 -3px currentColor, -30px 18px 0 -3px currentColor, -30px -18px 0 -3px currentColor;
       }
     }
 
-    .bat {
-      position: absolute;
-      font-size: 16px;
-      animation: batFly 9s linear infinite;
-    }
-    @keyframes batFly {
-      0% { transform: translate(-40px, 0) scale(0.8); opacity: 0; }
-      10% { opacity: 1; }
-      50% { transform: translate(230px, -18px) scale(1); }
-      90% { opacity: 1; }
-      100% { transform: translate(520px, 6px) scale(0.85); opacity: 0; }
-    }
+    .bat { position: absolute; font-size: 16px; animation: batFly 9s linear infinite; }
+    @keyframes batFly { 0% { transform: translate(-40px, 0) scale(0.8); opacity: 0; } 10% { opacity: 1; } 50% { transform: translate(230px, -18px) scale(1); } 90% { opacity: 1; } 100% { transform: translate(520px, 6px) scale(0.85); opacity: 0; } }
 
     .rarity-tag { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.92); color: #9b5de5; border: 1px solid #e4d4f8; z-index: 4; white-space: nowrap; }
 
-    .svg-scene { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 230px; height: 206px; z-index: 3; pointer-events: none; }
+    /* Vật trang trí bên trái chậu */
+    .desk-decor-slot {
+      position: absolute;
+      bottom: 4px;
+      left: 18px;
+      z-index: 4;
+      font-size: 42px;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22));
+      transition: transform 0.25s ease;
+    }
+
+    /* Thú cưng bên phải chậu */
+    .desk-pet-slot {
+      position: absolute;
+      bottom: 2px;
+      right: 16px;
+      z-index: 4;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+    .desk-pet-slot.visible { display: flex; }
+    .pet-sprite-wrap {
+      position: relative;
+      font-size: 44px;
+      line-height: 1;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22));
+      animation: petBounce 2.6s ease-in-out infinite;
+    }
+    @keyframes petBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .pet-acc-hat { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 20px; }
+    .pet-acc-glasses { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-size: 18px; }
+    .pet-acc-scarf { position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%); font-size: 18px; }
+    .pet-hunger-bar {
+      width: 48px;
+      height: 6px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 3px;
+      border: 1px solid rgba(0,0,0,0.12);
+    }
+    .pet-hunger-fill { height: 100%; background: #22c55e; width: 100%; transition: width 0.3s ease; }
+
+    .svg-scene { position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); width: 220px; height: 200px; z-index: 3; pointer-events: none; }
     .svg-scene svg { width: 100%; height: 100%; overflow: visible; }
 
     .wood-table {
@@ -349,18 +374,49 @@
     .stat-val { font-size: 16px; font-weight: 800; color: var(--pink-deep); }
     .stat-lbl { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
 
+    /* Modal chung & Shop 4 tab */
     .modal-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(58, 42, 54, 0.45);
-      justify-content: center; align-items: center; padding: 16px; z-index: 99;
+      display: none; position: fixed; inset: 0; background: rgba(58, 42, 54, 0.48);
+      justify-content: center; align-items: center; padding: 14px; z-index: 99;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 400px; background: #fff; border-radius: 24px;
-      padding: 18px; box-shadow: 0 18px 40px rgba(0,0,0,0.18); text-align: left;
+      width: 100%; max-width: 440px; max-height: 88vh; overflow-y: auto;
+      background: #fff; border-radius: 24px; padding: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.2); text-align: left;
     }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .modal-title { font-size: 17px; font-weight: 800; color: var(--text-main); }
     .btn-close { border: none; background: #f5ebf0; color: #4a3f47; border-radius: 999px; width: 28px; height: 28px; font-weight: 700; cursor: pointer; }
+
+    .shop-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px;
+    }
+    .shop-tab {
+      border: 1px solid #f0dbe6; background: #fffaf5; color: var(--text-muted);
+      border-radius: 12px; padding: 6px 4px; font-size: 11px; font-weight: 700;
+      cursor: pointer; text-align: center;
+    }
+    .shop-tab.active {
+      background: #ffe4e6; border-color: #fb7185; color: #be123c;
+    }
+
+    .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .shop-item {
+      background: #fffaf5; border: 1.5px solid #f3e5ec; border-radius: 16px;
+      padding: 10px 8px; text-align: center; display: flex; flex-direction: column; gap: 5px;
+    }
+    .shop-emoji { font-size: 28px; line-height: 1.1; }
+    .shop-name { font-size: 12px; font-weight: 700; color: var(--text-main); min-height: 30px; display: flex; align-items: center; justify-content: center; }
+    .shop-price { font-size: 11px; font-weight: 800; color: #b45309; }
+    .btn-buy {
+      border: none; border-radius: 10px; padding: 6px; font-size: 11px; font-weight: 700;
+      cursor: pointer; background: #e879a9; color: #fff;
+    }
+    .btn-buy.owned { background: #dcfce7; color: #166534; }
+    .btn-buy.equipped { background: #3b82f6; color: #fff; }
+    .btn-buy:disabled { opacity: 0.55; cursor: not-allowed; }
+
     .lb-item {
       display: flex; justify-content: space-between; align-items: center;
       background: #fffaf5; border: 1px solid #f3e5ec; border-radius: 14px;
@@ -377,10 +433,12 @@
   <div class="garden-shell">
     <div class="badge-pill">🌸 Góc Chăm Hoa Mỗi Ngày</div>
     <h1>Vườn Hoa 200 Ngày</h1>
-    <p class="subtitle">Mỗi ngày tưới 1 lần (+1 EXP) • Không tưới 3 ngày hoa sẽ héo</p>
+    <p class="subtitle">Tưới hoa mỗi ngày (+1 EXP) • Chơi Mini Game để kiếm Xu mua đồ & nuôi Pet</p>
 
     <div class="top-bar" id="topBar" style="display:none;">
-      <div class="student-tag">Học sinh: <strong id="headerStudentId">—</strong></div>
+      <div class="student-tag">HS: <strong id="headerStudentId">—</strong></div>
+      <div class="coin-tag">🪙 <span id="headerCoins">0</span> Xu</div>
+      <button type="button" class="btn-shop" onclick="openShop()">🛒 Cửa hàng</button>
       <button type="button" class="btn-top5" onclick="openLeaderboard()">🏆 Top 5</button>
     </div>
 
@@ -441,7 +499,6 @@
             </div>
             <div class="fx-layer fx-vietnam"><div class="cloud c1" style="opacity:0.65;"></div></div>
 
-            <!-- 6 hiệu ứng lễ hội mới -->
             <div class="fx-layer fx-tet">
               <div class="petal-fall yellow" style="left:16%; animation-delay:0s;"></div>
               <div class="petal-fall yellow" style="left:40%; animation-delay:1.8s;"></div>
@@ -484,6 +541,22 @@
           <div class="window-mullion-v"></div>
           <div class="window-mullion-h"></div>
           <div class="rarity-tag" id="rarityTag">Độ hiếm: —</div>
+
+          <!-- Vật trang trí bên trái chậu hoa -->
+          <div class="desk-decor-slot" id="deskDecorSlot"></div>
+
+          <!-- Thú cưng bên phải chậu hoa -->
+          <div class="desk-pet-slot" id="deskPetSlot">
+            <div class="pet-sprite-wrap">
+              <span class="pet-acc-hat" id="petHatEl"></span>
+              <span class="pet-acc-glasses" id="petGlassesEl"></span>
+              <span id="petBodyEl">🐱</span>
+              <span class="pet-acc-scarf" id="petScarfEl"></span>
+            </div>
+            <div class="pet-hunger-bar" title="Độ no của thú cưng">
+              <div class="pet-hunger-fill" id="petHungerFill"></div>
+            </div>
+          </div>
 
           <div class="svg-scene" id="svgScene">
             <svg class="watering-can" id="wateringCan" viewBox="0 0 90 70">
@@ -571,6 +644,23 @@
     </div>
   </div>
 
+  <!-- Modal Cửa hàng 4 tab -->
+  <div class="modal-backdrop" id="shopModal" onclick="if(event.target===this) closeShop()">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🛒 Cửa hàng Vườn Hoa (🪙 <span id="shopCoins">0</span>)</div>
+        <button type="button" class="btn-close" onclick="closeShop()">✕</button>
+      </div>
+      <div class="shop-tabs">
+        <button type="button" class="shop-tab active" onclick="switchShopTab('decor', this)">Trang trí</button>
+        <button type="button" class="shop-tab" onclick="switchShopTab('pot', this)">Chậu cây</button>
+        <button type="button" class="shop-tab" onclick="switchShopTab('pet', this)">Thú cưng</button>
+        <button type="button" class="shop-tab" onclick="switchShopTab('petcare', this)">Thức ăn & Đeo</button>
+      </div>
+      <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </div>
+
   <!-- Modal Bảng xếp hạng Top 5 -->
   <div class="modal-backdrop" id="lbModal" onclick="if(event.target===this) closeLeaderboard()">
     <div class="modal-card">
@@ -586,7 +676,62 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxtufr9ucxVW6c8dE3V-4xBr_ORN0_gWxSSUPJw90wlJkwVpOMoqgYtFg8g_hPTMXS-uw/exec";
     const MAX_EXP = 200;
 
-    // Kho 500 câu Quote / Idiom tiếng Anh không trùng lặp
+    // Danh mục 23 món đồng bộ với Mã.gs
+    const SHOP_ITEMS = [
+      // Trang trí bàn gỗ
+      { id: "decor_boba", tab: "decor", emoji: "🧋", name: "Ly trà sữa", price: 50 },
+      { id: "decor_coffee", tab: "decor", emoji: "🥤", name: "Cà phê muối", price: 50 },
+      { id: "decor_books", tab: "decor", emoji: "📚", name: "Sách tiếng Anh", price: 70 },
+      { id: "decor_clock", tab: "decor", emoji: "🕰️", name: "Đồng hồ pastel", price: 90 },
+      { id: "decor_lamp", tab: "decor", emoji: "🕯️", name: "Nến thơm ấm", price: 110 },
+      { id: "decor_headset", tab: "decor", emoji: "🎧", name: "Tai nghe mini", price: 130 },
+      { id: "decor_succulent", tab: "decor", emoji: "🪴", name: "Chậu sen đá", price: 140 },
+      { id: "decor_musicbox", tab: "decor", emoji: "🎵", name: "Hộp nhạc gỗ", price: 180 },
+
+      // Mẫu chậu cây
+      { id: "default", tab: "pot", emoji: "🪴", name: "Đất nung (Gốc)", price: 0, isDefault: true },
+      { id: "pot_white", tab: "pot", emoji: "🤍", name: "Gốm trắng", price: 100 },
+      { id: "pot_pinkbow", tab: "pot", emoji: "🎀", name: "Hồng pastel nơ", price: 150 },
+      { id: "pot_matcha", tab: "pot", emoji: "🌿", name: "Xanh rêu Nhật", price: 180 },
+      { id: "pot_crystal", tab: "pot", emoji: "💎", name: "Pha lê lấp lánh", price: 280 },
+      { id: "pot_royal", tab: "pot", emoji: "👑", name: "Viền vàng hoàng gia", price: 380 },
+
+      // Thú cưng
+      { id: "pet_cat", tab: "pet", emoji: "🐱", name: "Mèo mướp pastel", price: 300 },
+      { id: "pet_dog", tab: "pet", emoji: "🐶", name: "Cún corgi nhỏ", price: 360 },
+      { id: "pet_bunny", tab: "pet", emoji: "🐰", name: "Thỏ trắng tai dài", price: 400 },
+      { id: "pet_fox", tab: "pet", emoji: "🦊", name: "Cáo nhỏ mùa thu", price: 450 },
+      { id: "pet_mudkip", tab: "pet", emoji: "💧", name: "Bé Mudkip hiếm", price: 550 },
+
+      // Thức ăn & Phụ kiện Pet
+      { id: "food_pack", tab: "petcare", emoji: "🐟", name: "Hạt (+30% no)", price: 20, consumable: true },
+      { id: "food_cupcake", tab: "petcare", emoji: "🧁", name: "Cupcake (+60% no)", price: 35, consumable: true },
+      { id: "acc_scarf", tab: "petcare", emoji: "🧣", name: "Khăn choàng len", price: 120 },
+      { id: "acc_hat", tab: "petcare", emoji: "🎩", name: "Mũ len / Nón", price: 150 },
+      { id: "acc_glasses", tab: "petcare", emoji: "🕶️", name: "Kính râm ngầu", price: 180 }
+    ];
+
+    const DECOR_EMOJI = {
+      decor_boba: "🧋", decor_coffee: "🥤", decor_books: "📚", decor_clock: "🕰️",
+      decor_lamp: "🕯️", decor_headset: "🎧", decor_succulent: "🪴", decor_musicbox: "🎵"
+    };
+
+    const PET_EMOJI = {
+      cat: "🐱", dog: "🐶", bunny: "🐰", fox: "🦊", mudkip: "💧"
+    };
+
+    const POT_STYLES = {
+      default: { body: "#e6a57e", light: "#edba99", rim: "#d98e62", bow: false },
+      pot_white: { body: "#e5e7eb", light: "#ffffff", rim: "#d1d5db", bow: false },
+      pot_pinkbow: { body: "#f9a8d4", light: "#fbcfe8", rim: "#f472b6", bow: true },
+      pot_matcha: { body: "#86efac", light: "#bbf7d0", rim: "#4ade80", bow: false },
+      pot_crystal: { body: "#7dd3fc", light: "#e0f2fe", rim: "#38bdf8", bow: false },
+      pot_royal: { body: "#fbbf24", light: "#fef08a", rim: "#d97706", bow: true }
+    };
+
+    let currentShopTab = "decor";
+
+    // Kho 500 câu Quote / Idiom tiếng Anh
     const BASE_QUOTES = [
       ["Practice makes perfect.", "Có công mài sắt, có ngày nên kim."],
       ["Every day is a new beginning.", "Mỗi ngày là một khởi đầu mới."],
@@ -614,7 +759,6 @@
       ["Go the extra mile.", "Nỗ lực nhiều hơn mong đợi."],
       ["Hang in there.", "Kiên trì lên, đừng bỏ cuộc!"]
     ];
-
     const VERB_PHRASES = [
       ["keep practicing", "tiếp tục luyện tập"], ["stay curious", "luôn tò mò học hỏi"],
       ["trust your effort", "tin vào nỗ lực của mình"], ["learn from mistakes", "học từ những sai lầm"],
@@ -646,16 +790,12 @@
     ];
     const PREFIXES = ["If you ", "When you ", "As long as you ", "Because you ", "Remember to "];
     const PREFIX_VI = ["Nếu bạn ", "Khi bạn ", "Miễn là bạn ", "Bởi vì bạn ", "Hãy nhớ "];
-
     const QUOTE_BANK = [...BASE_QUOTES];
     outer: for (let p = 0; p < PREFIXES.length; p++) {
       for (let v = 0; v < VERB_PHRASES.length; v++) {
         for (let o = 0; o < OUTCOMES.length; o++) {
           if (QUOTE_BANK.length >= 500) break outer;
-          QUOTE_BANK.push([
-            `${PREFIXES[p]}${VERB_PHRASES[v][0]}, ${OUTCOMES[o][0]}`,
-            `${PREFIX_VI[p]}${VERB_PHRASES[v][1]}, ${OUTCOMES[o][1]}`
-          ]);
+          QUOTE_BANK.push([`${PREFIXES[p]}${VERB_PHRASES[v][0]}, ${OUTCOMES[o][0]}`, `${PREFIX_VI[p]}${VERB_PHRASES[v][1]}, ${OUTCOMES[o][1]}`]);
         }
       }
     }
@@ -667,32 +807,21 @@
       document.getElementById("quoteEn").textContent = `"${en}"`;
       document.getElementById("quoteVi").textContent = vi;
     }
-
     function showDailyQuote() {
       const d = new Date();
       const dayOfYear = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
       showQuoteByIndex(dayOfYear + (studentId ? studentId.charCodeAt(studentId.length - 1) : 0));
     }
-
-    function showRandomQuote() {
-      showQuoteByIndex(Math.floor(Math.random() * QUOTE_BANK.length));
-    }
+    function showRandomQuote() { showQuoteByIndex(Math.floor(Math.random() * QUOTE_BANK.length)); }
 
     const SCENERY_LIST = [
-      { id: "auto", name: "Tự động theo giờ" },
-      { id: "everest", name: "Núi Everest" },
-      { id: "amazon", name: "Rừng Amazon" },
-      { id: "fuji", name: "Phú Sĩ & Anh đào" },
-      { id: "maldives", name: "Biển Maldives" },
-      { id: "sahara", name: "Sa mạc Sahara" },
-      { id: "aurora", name: "Cực quang Bắc Cực" },
-      { id: "vietnam", name: "Đồng quê Việt Nam" },
-      { id: "tet", name: "Tết Nguyên Đán" },
-      { id: "midautumn", name: "Trung Thu" },
-      { id: "christmas", name: "Giáng Sinh" },
-      { id: "halloween", name: "Halloween" },
-      { id: "newyear", name: "Giao thừa Quốc tế" },
-      { id: "lantern", name: "Lễ hội Đèn lồng" }
+      { id: "auto", name: "Tự động theo giờ" }, { id: "everest", name: "Núi Everest" },
+      { id: "amazon", name: "Rừng Amazon" }, { id: "fuji", name: "Phú Sĩ & Anh đào" },
+      { id: "maldives", name: "Biển Maldives" }, { id: "sahara", name: "Sa mạc Sahara" },
+      { id: "aurora", name: "Cực quang Bắc Cực" }, { id: "vietnam", name: "Đồng quê Việt Nam" },
+      { id: "tet", name: "Tết Nguyên Đán" }, { id: "midautumn", name: "Trung Thu" },
+      { id: "christmas", name: "Giáng Sinh" }, { id: "halloween", name: "Halloween" },
+      { id: "newyear", name: "Giao thừa Quốc tế" }, { id: "lantern", name: "Lễ hội Đèn lồng" }
     ];
 
     const WHEEL_ITEMS = [
@@ -742,55 +871,12 @@
       if (theme === "maldives") return `<rect x="0" y="218" width="500" height="72" fill="#38bdf8" opacity="0.72"/><path d="M0 282 Q180 258 340 285 T500 278 L500 330 L0 330 Z" fill="#fde68a"/><path d="M62 288 Q52 215 86 155" stroke="#92400e" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M86 155 Q40 135 20 165 Q60 160 86 155 Z" fill="#22c55e"/><path d="M86 155 Q132 125 154 152 Q115 156 86 155 Z" fill="#16a34a"/><path d="M86 155 Q95 100 130 108 Q105 132 86 155 Z" fill="#4ade80"/>`;
       if (theme === "sahara") return `<path d="M0 245 Q150 185 310 250 T500 225 L500 330 L0 330 Z" fill="#f59e0b" opacity="0.65"/><path d="M0 275 Q180 225 360 280 T500 255 L500 330 L0 330 Z" fill="#d97706" opacity="0.55"/><rect x="74" y="202" width="16" height="68" rx="8" fill="#15803d"/><path d="M74 236 Q56 236 56 218" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M90 226 Q108 226 108 208" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/>`;
       if (theme === "aurora") return `<polygon points="0,285 110,185 225,285" fill="#1e293b"/><polygon points="165,285 305,160 450,285" fill="#0f172a"/><polygon points="350,285 445,200 520,285" fill="#1e293b"/><rect x="0" y="275" width="500" height="55" fill="#0b1120" opacity="0.8"/>`;
-
-      // 6 cảnh lễ hội
-      if (theme === "tet") return `
-        <line x1="78" y1="0" x2="78" y2="54" stroke="#facc15" stroke-width="3"/>
-        <ellipse cx="78" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
-        <line x1="422" y1="0" x2="422" y2="54" stroke="#facc15" stroke-width="3"/>
-        <ellipse cx="422" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/>
-        <circle cx="38" cy="148" r="14" fill="#facc15"/><circle cx="66" cy="134" r="10" fill="#fde047"/>
-        <circle cx="462" cy="146" r="14" fill="#facc15"/><circle cx="436" cy="132" r="10" fill="#fde047"/>
-        <rect x="0" y="270" width="500" height="60" fill="#7f1d1d" opacity="0.5"/>
-      `;
-      if (theme === "midautumn") return `
-        <circle cx="250" cy="88" r="46" fill="#fef08a" opacity="0.95"/>
-        <path d="M0 278 Q120 225 250 268 T500 250 L500 320 L0 320 Z" fill="#1e1b4b"/>
-        <path d="M40 245 L58 245 L58 280 L40 280 Z" fill="#312e81"/>
-        <polygon points="34,245 49,226 64,245" fill="#4338ca"/>
-      `;
-      if (theme === "christmas") return `
-        <rect x="0" y="268" width="500" height="60" fill="#f8fafc"/>
-        <polygon points="62,268 102,165 142,268" fill="#15803d"/>
-        <polygon points="70,220 102,145 134,220" fill="#16a34a"/>
-        <circle cx="102" cy="140" r="8" fill="#facc15"/>
-        <circle cx="88" cy="212" r="5" fill="#ef4444"/><circle cx="116" cy="236" r="5" fill="#facc15"/>
-        <polygon points="370,268 412,155 454,268" fill="#15803d"/>
-        <polygon points="380,215 412,135 444,215" fill="#16a34a"/>
-        <circle cx="412" cy="130" r="8" fill="#facc15"/>
-      `;
-      if (theme === "halloween") return `
-        <circle cx="408" cy="72" r="34" fill="#fef08a" opacity="0.9"/>
-        <path d="M0 260 Q150 215 320 262 T500 240 L500 320 L0 320 Z" fill="#1e1b4b"/>
-        <ellipse cx="82" cy="264" rx="28" ry="20" fill="#f97316"/>
-        <rect x="78" y="236" width="8" height="12" fill="#15803d"/>
-        <polygon points="68,258 76,258 72,250" fill="#fef08a"/>
-        <polygon points="88,258 96,258 92,250" fill="#fef08a"/>
-      `;
-      if (theme === "newyear") return `
-        <rect x="42" y="210" width="44" height="110" fill="#1e293b"/>
-        <rect x="102" y="180" width="52" height="140" fill="#0f172a"/>
-        <rect x="356" y="195" width="48" height="125" fill="#1e293b"/>
-        <rect x="418" y="220" width="42" height="100" fill="#0f172a"/>
-        <rect x="0" y="280" width="500" height="45" fill="#020617"/>
-      `;
-      if (theme === "lantern") return `
-        <rect x="0" y="268" width="500" height="58" fill="#1c1917"/>
-        <path d="M0 268 Q125 258 250 268 T500 268" stroke="#f59e0b" stroke-width="2" fill="none" opacity="0.45"/>
-        <ellipse cx="96" cy="268" rx="18" ry="7" fill="#fb923c" opacity="0.7"/>
-        <ellipse cx="404" cy="268" rx="18" ry="7" fill="#fbbf24" opacity="0.7"/>
-      `;
-
+      if (theme === "tet") return `<line x1="78" y1="0" x2="78" y2="54" stroke="#facc15" stroke-width="3"/><ellipse cx="78" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/><line x1="422" y1="0" x2="422" y2="54" stroke="#facc15" stroke-width="3"/><ellipse cx="422" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/><circle cx="38" cy="148" r="14" fill="#facc15"/><circle cx="66" cy="134" r="10" fill="#fde047"/><circle cx="462" cy="146" r="14" fill="#facc15"/><circle cx="436" cy="132" r="10" fill="#fde047"/><rect x="0" y="270" width="500" height="60" fill="#7f1d1d" opacity="0.5"/>`;
+      if (theme === "midautumn") return `<circle cx="250" cy="88" r="46" fill="#fef08a" opacity="0.95"/><path d="M0 278 Q120 225 250 268 T500 250 L500 320 L0 320 Z" fill="#1e1b4b"/><path d="M40 245 L58 245 L58 280 L40 280 Z" fill="#312e81"/><polygon points="34,245 49,226 64,245" fill="#4338ca"/>`;
+      if (theme === "christmas") return `<rect x="0" y="268" width="500" height="60" fill="#f8fafc"/><polygon points="62,268 102,165 142,268" fill="#15803d"/><polygon points="70,220 102,145 134,220" fill="#16a34a"/><circle cx="102" cy="140" r="8" fill="#facc15"/><circle cx="88" cy="212" r="5" fill="#ef4444"/><circle cx="116" cy="236" r="5" fill="#facc15"/><polygon points="370,268 412,155 454,268" fill="#15803d"/><polygon points="380,215 412,135 444,215" fill="#16a34a"/><circle cx="412" cy="130" r="8" fill="#facc15"/>`;
+      if (theme === "halloween") return `<circle cx="408" cy="72" r="34" fill="#fef08a" opacity="0.9"/><path d="M0 260 Q150 215 320 262 T500 240 L500 320 L0 320 Z" fill="#1e1b4b"/><ellipse cx="82" cy="264" rx="28" ry="20" fill="#f97316"/><rect x="78" y="236" width="8" height="12" fill="#15803d"/><polygon points="68,258 76,258 72,250" fill="#fef08a"/><polygon points="88,258 96,258 92,250" fill="#fef08a"/>`;
+      if (theme === "newyear") return `<rect x="42" y="210" width="44" height="110" fill="#1e293b"/><rect x="102" y="180" width="52" height="140" fill="#0f172a"/><rect x="356" y="195" width="48" height="125" fill="#1e293b"/><rect x="418" y="220" width="42" height="100" fill="#0f172a"/><rect x="0" y="280" width="500" height="45" fill="#020617"/>`;
+      if (theme === "lantern") return `<rect x="0" y="268" width="500" height="58" fill="#1c1917"/><path d="M0 268 Q125 258 250 268 T500 268" stroke="#f59e0b" stroke-width="2" fill="none" opacity="0.45"/><ellipse cx="96" cy="268" rx="18" ry="7" fill="#fb923c" opacity="0.7"/><ellipse cx="404" cy="268" rx="18" ry="7" fill="#fbbf24" opacity="0.7"/>`;
       return `<path d="M0 235 Q130 195 270 240 T500 215 L500 330 L0 330 Z" fill="#86efac"/><path d="M0 262 Q160 228 340 268 T500 250 L500 330 L0 330 Z" fill="#4ade80"/><path d="M0 288 Q210 268 500 284 L500 330 L0 330 Z" fill="#22c55e" opacity="0.85"/><circle cx="95" cy="95" r="34" fill="#fef08a" opacity="0.9"/>`;
     }
 
@@ -880,9 +966,18 @@
       return "";
     }
 
-    function renderFlowerSvg(flowerName, mode) {
+    function renderFlowerSvg(flowerName, mode, activePot = "default") {
       const svg = document.getElementById("flowerSvg");
-      const potSvg = `<path d="M80 158 L160 158 L149 206 C148 210, 144 212, 140 212 L100 212 C96 212, 92 210, 91 206 Z" fill="#e6a57e"/><path d="M80 158 L120 158 L120 212 L100 212 C96 212, 92 210, 91 206 Z" fill="#edba99"/><rect x="73" y="148" width="94" height="14" rx="7" fill="#d98e62"/><ellipse cx="120" cy="153" rx="40" ry="7" fill="#7f5539"/><ellipse cx="120" cy="151" rx="34" ry="4" fill="#9c6644"/>`;
+      const pStyle = POT_STYLES[activePot] || POT_STYLES.default;
+      const bowSvg = pStyle.bow ? `<text x="108" y="188" font-size="22">🎀</text>` : "";
+      const potSvg = `
+        <path d="M80 158 L160 158 L149 206 C148 210, 144 212, 140 212 L100 212 C96 212, 92 210, 91 206 Z" fill="${pStyle.body}"/>
+        <path d="M80 158 L120 158 L120 212 L100 212 C96 212, 92 210, 91 206 Z" fill="${pStyle.light}" opacity="0.65"/>
+        <rect x="73" y="148" width="94" height="14" rx="7" fill="${pStyle.rim}"/>
+        <ellipse cx="120" cy="153" rx="40" ry="7" fill="#7f5539"/>
+        <ellipse cx="120" cy="151" rx="34" ry="4" fill="#9c6644"/>
+        ${bowSvg}
+      `;
       let plantContent = "";
       if (mode === "seed") plantContent = `<path d="M120 152 L120 132" stroke="#74c69d" stroke-width="5" stroke-linecap="round"/><ellipse cx="111" cy="130" rx="10" ry="6" transform="rotate(-24 111 130)" fill="#95d5b2"/><ellipse cx="129" cy="130" rx="10" ry="6" transform="rotate(24 129 130)" fill="#74c69d"/>`;
       else if (mode === "sprout") plantContent = `<path d="M120 152 Q118 128 120 108" fill="none" stroke="#52b788" stroke-width="6" stroke-linecap="round"/><path d="M119 134 Q96 130 92 114 Q112 112 119 134 Z" fill="#74c69d"/><path d="M121 128 Q144 124 148 108 Q128 106 121 128 Z" fill="#52b788"/><ellipse cx="113" cy="106" rx="9" ry="5" transform="rotate(-30 113 106)" fill="#95d5b2"/><ellipse cx="127" cy="106" rx="9" ry="5" transform="rotate(30 127 106)" fill="#74c69d"/>`;
@@ -890,36 +985,39 @@
       svg.innerHTML = `<g class="sway-group">${plantContent}</g>${potSvg}`;
     }
 
-    function updateBadges(exp, bestStreak) {
-      const e = Number(exp) || 0;
-      const s = Number(bestStreak) || 0;
-      const score = Math.max(e, s);
+    function renderDeskItems(data) {
+      // Hiển thị đồ trang trí bên trái
+      const decorEl = document.getElementById("deskDecorSlot");
+      decorEl.textContent = DECOR_EMOJI[data.activeDecor] || "";
 
+      // Hiển thị thú cưng bên phải
+      const petSlot = document.getElementById("deskPetSlot");
+      const pet = data.pet || { type: "none", hunger: 100, hat: "none", scarf: "none", glasses: "none" };
+      if (pet.type && pet.type !== "none" && PET_EMOJI[pet.type]) {
+        petSlot.classList.add("visible");
+        document.getElementById("petBodyEl").textContent = PET_EMOJI[pet.type];
+        document.getElementById("petHatEl").textContent = pet.hat === "acc_hat" ? "🎩" : "";
+        document.getElementById("petGlassesEl").textContent = pet.glasses === "acc_glasses" ? "🕶️" : "";
+        document.getElementById("petScarfEl").textContent = pet.scarf === "acc_scarf" ? "🧣" : "";
+        const h = Math.max(0, Math.min(100, Number(pet.hunger) || 0));
+        const fill = document.getElementById("petHungerFill");
+        fill.style.width = `${h}%`;
+        fill.style.background = h > 50 ? "#22c55e" : (h > 25 ? "#f59e0b" : "#ef4444");
+      } else {
+        petSlot.classList.remove("visible");
+      }
+    }
+
+    function updateBadges(exp, bestStreak) {
+      const e = Number(exp) || 0, s = Number(bestStreak) || 0, score = Math.max(e, s);
       const badge = document.getElementById("heroBadge");
       const icon = document.getElementById("hbIcon");
       const text = document.getElementById("hbText");
-
-      if (e >= 200) {
-        badge.className = "hero-badge tier-200";
-        icon.textContent = "👑";
-        text.textContent = "Huyền thoại 200 ngày";
-      } else if (score >= 100) {
-        badge.className = "hero-badge tier-100";
-        icon.textContent = "⭐";
-        text.textContent = "Học bá kiên trì (100 ngày)";
-      } else if (score >= 30) {
-        badge.className = "hero-badge tier-30";
-        icon.textContent = "🌿";
-        text.textContent = "Bàn tay xanh (30 ngày)";
-      } else if (score >= 7) {
-        badge.className = "hero-badge tier-7";
-        icon.textContent = "🌱";
-        text.textContent = "Mầm non chăm chỉ (7 ngày)";
-      } else {
-        badge.className = "hero-badge tier-0";
-        icon.textContent = "🌰";
-        text.textContent = "Tân binh chăm hoa";
-      }
+      if (e >= 200) { badge.className = "hero-badge tier-200"; icon.textContent = "👑"; text.textContent = "Huyền thoại 200 ngày"; }
+      else if (score >= 100) { badge.className = "hero-badge tier-100"; icon.textContent = "⭐"; text.textContent = "Học bá kiên trì (100 ngày)"; }
+      else if (score >= 30) { badge.className = "hero-badge tier-30"; icon.textContent = "🌿"; text.textContent = "Bàn tay xanh (30 ngày)"; }
+      else if (score >= 7) { badge.className = "hero-badge tier-7"; icon.textContent = "🌱"; text.textContent = "Mầm non chăm chỉ (7 ngày)"; }
+      else { badge.className = "hero-badge tier-0"; icon.textContent = "🌰"; text.textContent = "Tân binh chăm hoa"; }
     }
 
     function playWaterAnimation() {
@@ -950,12 +1048,17 @@
       document.getElementById("gardenPanel").classList.add("active");
 
       const exp = Number(data.exp) || 0;
+      const coins = Number(data.coins) || 0;
       const stage = getGrowthStage(exp);
       const health = getHealthInfo(data.lastWatered);
 
+      document.getElementById("headerCoins").textContent = coins;
+      document.getElementById("shopCoins").textContent = coins;
+
       currentMood = health.moodClass;
       applyStageClasses();
-      renderFlowerSvg(data.flowerName, stage.mode);
+      renderFlowerSvg(data.flowerName, stage.mode, data.activePot || "default");
+      renderDeskItems(data);
       updateBadges(exp, data.bestStreak);
 
       document.getElementById("rarityTag").textContent = `Độ hiếm: ${data.rarity}`;
@@ -978,6 +1081,86 @@
       setStatus(health.text);
     }
 
+    /* Logic Cửa hàng 4 tab */
+    function openShop() {
+      if (!currentStudent) return;
+      document.getElementById("shopModal").classList.add("open");
+      renderShopGrid();
+    }
+    function closeShop() { document.getElementById("shopModal").classList.remove("open"); }
+    function switchShopTab(tab, btn) {
+      currentShopTab = tab;
+      document.querySelectorAll(".shop-tab").forEach((el) => el.classList.remove("active"));
+      btn.classList.add("active");
+      renderShopGrid();
+    }
+
+    function renderShopGrid() {
+      if (!currentStudent) return;
+      const owned = currentStudent.owned || [];
+      const coins = Number(currentStudent.coins) || 0;
+      const pet = currentStudent.pet || {};
+      const items = SHOP_ITEMS.filter((it) => it.tab === currentShopTab);
+      document.getElementById("shopCoins").textContent = coins;
+
+      document.getElementById("shopGrid").innerHTML = items.map((it) => {
+        const isOwned = it.isDefault || owned.includes(it.id);
+        let isEquipped = false;
+        if (it.id === "default" && (!currentStudent.activePot || currentStudent.activePot === "default")) isEquipped = true;
+        if (it.tab === "decor" && currentStudent.activeDecor === it.id) isEquipped = true;
+        if (it.tab === "pot" && currentStudent.activePot === it.id) isEquipped = true;
+        if (it.tab === "pet" && pet.type === it.id.replace("pet_", "")) isEquipped = true;
+        if (it.id === "acc_hat" && pet.hat === "acc_hat") isEquipped = true;
+        if (it.id === "acc_scarf" && pet.scarf === "acc_scarf") isEquipped = true;
+        if (it.id === "acc_glasses" && pet.glasses === "acc_glasses") isEquipped = true;
+
+        let btnHtml = "";
+        if (it.consumable) {
+          btnHtml = `<button class="btn-buy" ${coins < it.price ? "disabled" : ""} onclick="buyItem('${it.id}')">Mua ngay</button>`;
+        } else if (isEquipped) {
+          btnHtml = `<button class="btn-buy equipped" onclick="equipItem('${it.id}', '${it.tab}')">${it.tab === "petcare" ? "Đang đeo (Tháo)" : "Đang dùng"}</button>`;
+        } else if (isOwned) {
+          btnHtml = `<button class="btn-buy owned" onclick="equipItem('${it.id}', '${it.tab}')">Trang bị</button>`;
+        } else {
+          btnHtml = `<button class="btn-buy" ${coins < it.price ? "disabled" : ""} onclick="buyItem('${it.id}')">Mua (${it.price} Xu)</button>`;
+        }
+
+        return `
+          <div class="shop-item">
+            <div class="shop-emoji">${it.emoji}</div>
+            <div class="shop-name">${it.name}</div>
+            <div class="shop-price">${it.isDefault ? "Miễn phí" : `🪙 ${it.price} Xu`}</div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function buyItem(itemId) {
+      try {
+        const res = await fetch(`${API_URL}?action=buy&studentId=${encodeURIComponent(studentId)}&itemId=${encodeURIComponent(itemId)}`);
+        const data = await res.json();
+        if (data.error) { alert(data.error); return; }
+        renderFlower(data);
+        renderShopGrid();
+      } catch (e) {
+        alert("Lỗi kết nối khi mua vật phẩm!");
+      }
+    }
+
+    async function equipItem(itemId, tab) {
+      try {
+        const slot = tab === "pot" ? "pot" : "";
+        const res = await fetch(`${API_URL}?action=equip&studentId=${encodeURIComponent(studentId)}&itemId=${encodeURIComponent(itemId)}&slot=${slot}`);
+        const data = await res.json();
+        if (data.error) { alert(data.error); return; }
+        renderFlower(data);
+        renderShopGrid();
+      } catch (e) {
+        alert("Lỗi kết nối khi trang bị!");
+      }
+    }
+
     async function openLeaderboard() {
       const modal = document.getElementById("lbModal");
       const content = document.getElementById("lbContent");
@@ -992,11 +1175,11 @@
         content.innerHTML = top.map((u, i) => `
           <div class="lb-item">
             <div><span class="lb-rank">${medals[i]}</span><strong>${u.studentId}</strong> • ${u.flowerEmoji} ${u.flowerName}</div>
-            <div class="lb-stats">${u.exp} EXP<br/><small>🔥 ${u.streak} ngày</small></div>
+            <div class="lb-stats">${u.exp} EXP<br/><small>🔥 ${u.streak}d • 🪙 ${u.coins || 0}</small></div>
           </div>
         `).join("");
       } catch (e) {
-        content.innerHTML = "Chưa kết nối được bảng xếp hạng (kiểm tra đã deploy Mã.gs mới chưa nhé).";
+        content.innerHTML = "Chưa kết nối được bảng xếp hạng.";
       }
     }
     function closeLeaderboard() { document.getElementById("lbModal").classList.remove("open"); }
