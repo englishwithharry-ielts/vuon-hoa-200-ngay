@@ -497,6 +497,33 @@
   0%, 100% { transform: scale(0.3); opacity: 0; }
   50% { transform: scale(1.2); opacity: 0.95; }
 }
+    /* Phóng to và căn nổi bật cụm chậu hoa */
+.svg-scene {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) scale(1.35); /* Tăng tỷ lệ từ 1.0 lên 1.35x */
+  transform-origin: bottom center;
+  width: 220px;
+  height: 200px;
+  z-index: 5;
+  filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+}
+
+/* Lớp phủ làm dịu nền phía sau chậu cây để tập trung vào cây */
+.window-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 40%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Hiệu ứng hào quang lấp lánh quanh hoa khi lớn */
+.sway-group {
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
+}
   </style>
 </head>
 <body>
