@@ -664,6 +664,144 @@ body {
   font-size: 13px;
   border-radius: 12px;
 }
+    /* ===== ĐỒNG BỘ KHUNG CỬA SỔ VẼ TAY window_frame.png & BỐ CỤC 1 MÀN HÌNH ===== */
+.garden-shell {
+  max-width: 500px;
+  padding: 12px 14px;
+}
+
+.room-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+/* Tắt toàn bộ khung, song cửa và bệ gỗ CSS cũ */
+.window-frame {
+  aspect-ratio: 16 / 9;       /* Khớp đúng tỷ lệ 16:9 của window_frame.png */
+  height: auto !important;
+  border: none !important;
+  border-radius: 14px;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: hidden;
+}
+.window-frame::before,
+.window-frame::after,
+.window-mullion-v,
+.window-mullion-h,
+.wood-table {
+  display: none !important;
+}
+
+/* Lớp ảnh nền .webp lọt vừa bên trong khung cửa sổ */
+.theme-bg-layer {
+  inset: 7% 12% 16% 12%;      /* Thu nhẹ 4 cạnh để không tràn ra ngoài viền gỗ */
+  border-radius: 4px;
+}
+
+/* Lớp ảnh khung cửa sổ + bàn gỗ vẽ tay đè lên trên nền */
+.window-frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Tag độ hiếm nằm gọn góc trên phải bên trong ô kính */
+.rarity-tag {
+  top: 12%;
+  right: 14%;
+  font-size: 10px;
+  padding: 3px 10px;
+  z-index: 6;
+}
+
+/* Cụm chậu + hoa đặt đứng thật trên mặt bàn gỗ bên trái */
+.svg-scene {
+  left: 33%;
+  bottom: 8%;                 /* Chạm đúng mặt bệ gỗ trong ảnh */
+  transform: translateX(-50%);
+  width: 160px;
+  height: 165px;
+  z-index: 5;
+}
+
+.plant-stage-stack {
+  width: 160px;
+  height: 165px;
+}
+
+/* Bóng đổ tiếp xúc sát đáy chậu lên mặt bàn */
+.plant-stage-stack::after {
+  bottom: 4px;
+  left: 55%;
+  width: 82px;
+  height: 12px;
+  background: radial-gradient(ellipse at center, rgba(66, 38, 15, 0.5) 0%, rgba(66, 38, 15, 0) 75%);
+}
+
+/* Thu gọn chậu & hoa cho cân đối với khung 16:9 */
+.pot-layer {
+  bottom: 6px;
+  width: 84px;
+  z-index: 2;
+}
+
+.plant-layer {
+  bottom: 58px;
+  width: 98px;
+  max-height: 102px;
+  z-index: 3;
+}
+
+.plant-layer[src*="plant_sprout"] {
+  width: 66px;
+  bottom: 62px;
+}
+
+/* Đồ decor & thú cưng cùng đứng trên mặt bàn gỗ mới */
+.desk-decor-slot {
+  bottom: 11%;
+  left: 14%;
+  font-size: 32px;
+  z-index: 6;
+}
+
+.desk-pet-slot {
+  bottom: 10%;
+  right: 18%;
+  z-index: 6;
+}
+.pet-sprite-wrap { font-size: 34px; }
+
+/* Gom gọn các hàng bên dưới để nút Tưới nước luôn hiện trên 1 màn hình */
+.flower-info-bar {
+  margin-bottom: 6px;
+}
+.scenery-control {
+  padding: 5px 10px;
+  margin-bottom: 6px;
+}
+.quote-box {
+  padding: 6px 10px;
+  margin-bottom: 8px;
+}
+.progress-wrap {
+  margin-bottom: 6px;
+}
+.stats-grid {
+  margin-bottom: 6px;
+}
+.btn-water {
+  margin-top: 2px;
+  padding: 10px 14px;
+}
   </style>
 </head>
 <body>
@@ -792,7 +930,7 @@ body {
               <div class="pet-hunger-fill" id="petHungerFill"></div>
             </div>
           </div>
-
+<img src="./themes/window_frame.png" alt="Khung cửa sổ gỗ" class="window-frame-overlay" />
           <div class="svg-scene" id="svgScene">
             <svg class="watering-can" id="wateringCan" viewBox="0 0 90 70">
               <path d="M55 24 C75 24, 78 46, 56 48" fill="none" stroke="#64b5f6" stroke-width="5" stroke-linecap="round"/>
