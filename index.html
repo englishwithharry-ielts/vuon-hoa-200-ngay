@@ -427,6 +427,74 @@
 
     .error-box { display: none; background: #fff0f3; border: 1.5px solid #ffccd5; color: #c9184a; border-radius: 18px; padding: 16px; font-size: 14px; line-height: 1.5; }
     .error-box.active { display: block; }
+ /* ===== THEME ẢNH NỀN THỦ CÔNG & HIỆU ỨNG ===== */
+.theme-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.45s ease-in-out;
+  border-radius: inherit;
+}
+
+.scene-effect-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none; /* Không chặn thao tác bấm vào chậu cây */
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+/* Hạt rơi (tuyết, hoa anh đào, hoa mai, lá thu, đèn lồng...) */
+.theme-particle {
+  position: absolute;
+  top: -24px;
+  user-select: none;
+  animation: themeFall linear infinite;
+}
+
+@keyframes themeFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(380px) translateX(35px) rotate(360deg);
+    opacity: 0.15;
+  }
+}
+
+/* Hiệu ứng Cực quang Bắc Cực */
+.theme-aurora-glow {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 75%;
+  background: linear-gradient(120deg, rgba(16,185,129,0.0), rgba(16,185,129,0.35), rgba(139,92,246,0.32), rgba(56,189,248,0.0));
+  filter: blur(22px);
+  animation: auroraWave 6s ease-in-out infinite alternate;
+}
+
+@keyframes auroraWave {
+  0% { transform: translateX(-8%) skewX(-8deg); opacity: 0.5; }
+  100% { transform: translateX(8%) skewX(8deg); opacity: 0.9; }
+}
+
+/* Đốm sáng lấp lánh (Pháo hoa, Biển Maldives, Đèn lồng) */
+.theme-sparkle {
+  position: absolute;
+  border-radius: 50%;
+  animation: sparklePop ease-in-out infinite;
+}
+
+@keyframes sparklePop {
+  0%, 100% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.2); opacity: 0.95; }
+}
   </style>
 </head>
 <body>
@@ -1244,5 +1312,130 @@
 
     window.addEventListener("DOMContentLoaded", initApp);
   </script>
+<script>
+(function () {
+  // Ánh xạ tên hiển thị trong dropdown với tên file ảnh & hiệu ứng
+  const THEME_MAP = {
+    'Núi Everest':        { img: './themes/everest.webp',   effect: 'snow' },
+    'Rừng Amazon':        { img: './themes/amazon.webp',    effect: 'leaf' },
+    'Phú Sĩ & Anh đào':   { img: './themes/fuji.webp',      effect: 'sakura' },
+    'Biển Maldives':      { img: './themes/maldives.webp',  effect: 'sparkle' },
+    'Sa mạc Sahara':      { img: './themes/sahara.webp',    effect: 'dust' },
+    'Cực quang Bắc Cực':  { img: './themes/aurora.webp',    effect: 'aurora' },
+    'Đồng quê Việt Nam':  { img: './themes/vietnam.webp',   effect: 'leaf' },
+    'Tết Nguyên Đán':     { img: './themes/tet.webp',       effect: 'tet' },
+    'Trung Thu':          { img: './themes/trungthu.webp',  effect: 'lantern' },
+    'Giáng Sinh':         { img: './themes/giangsinh.webp', effect: 'snow' },
+    'Halloween':          { img: './themes/halloween.webp', effect: 'halloween' },
+    'Giao thừa Quốc tế':  { img: './themes/giaothua.webp',  effect: 'firework' },
+    'Lễ hội Đèn lồng':    { img: './themes/denlong.webp',   effect: 'lantern' }
+  };
+
+  // Tìm khung cửa sổ trồng hoa (thay selector nếu web bạn đặt tên khác)
+  function getWindowContainer() {
+    return (
+      document.querySelector('.window-scene') ||
+      document.querySelector('#window-scene') ||
+      document.querySelector('.scene-container') ||
+      document.querySelector('.garden-window')
+    );
+  }
+
+  function renderEffect(layer, type) {
+    layer.innerHTML = '';
+    if (type === 'aurora') {
+      const glow = document.createElement('div');
+      glow.className = 'theme-aurora-glow';
+      layer.appendChild(glow);
+      return;
+    }
+
+    if (type === 'firework' || type === 'sparkle') {
+      const count = type === 'firework' ? 18 : 12;
+      const colors = type === 'firework'
+        ? ['#fde047', '#f472b6', '#38bdf8', '#4ade80', '#fb923c']
+        : ['#ffffff', '#bae6fd', '#fef08a'];
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'theme-sparkle';
+        const size = (Math.random() * 6 + 4).toFixed(1) + 'px';
+        dot.style.width = size;
+        dot.style.height = size;
+        dot.style.left = Math.random() * 95 + '%';
+        dot.style.top = (type === 'firework' ? Math.random() * 55 : Math.random() * 85) + '%';
+        dot.style.background = colors[Math.floor(Math.random() * colors.length)];
+        dot.style.boxShadow = '0 0 8px ' + dot.style.background;
+        dot.style.animationDuration = (Math.random() * 2 + 1.5).toFixed(2) + 's';
+        dot.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+        layer.appendChild(dot);
+      }
+      return;
+    }
+
+    const icons = {
+      snow:      ['❄️', '•'],
+      sakura:    ['🌸', '🩷'],
+      tet:       ['🌼', '🌸'],
+      leaf:      ['🍃', '🌿'],
+      dust:      ['•'],
+      lantern:   ['✨', '🏮'],
+      halloween: ['🍂', '🦇']
+    }[type] || ['✨'];
+
+    const total = type === 'snow' ? 20 : 14;
+    for (let i = 0; i < total; i++) {
+      const p = document.createElement('span');
+      p.className = 'theme-particle';
+      p.textContent = icons[Math.floor(Math.random() * icons.length)];
+      p.style.left = Math.random() * 96 + '%';
+      p.style.fontSize = (Math.random() * 10 + 10).toFixed(0) + 'px';
+      p.style.animationDuration = (Math.random() * 4 + 4).toFixed(2) + 's';
+      p.style.animationDelay = (Math.random() * 5).toFixed(2) + 's';
+      layer.appendChild(p);
+    }
+  }
+
+  window.applyCustomThemeByName = function (themeName) {
+    const cfg = THEME_MAP[themeName];
+    const container = getWindowContainer();
+    if (!cfg || !container) return;
+
+    if (getComputedStyle(container).position === 'static') {
+      container.style.position = 'relative';
+    }
+
+    let bgLayer = container.querySelector('.theme-bg-layer');
+    if (!bgLayer) {
+      bgLayer = document.createElement('div');
+      bgLayer.className = 'theme-bg-layer';
+      container.prepend(bgLayer);
+    }
+
+    let fxLayer = container.querySelector('.scene-effect-layer');
+    if (!fxLayer) {
+      fxLayer = document.createElement('div');
+      fxLayer.className = 'scene-effect-layer';
+      bgLayer.after(fxLayer);
+    }
+
+    bgLayer.style.backgroundImage = `url('${cfg.img}')`;
+    renderEffect(fxLayer, cfg.effect);
+  };
+
+  // Tự động lắng nghe khi người dùng chọn theme trong menu
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.tagName === 'SELECT') {
+      const opt = e.target.options[e.target.selectedIndex];
+      const text = opt ? opt.text.replace(/[^\p{L}\p{N}\s&]/gu, '').trim() : '';
+      for (const name of Object.keys(THEME_MAP)) {
+        if (text.includes(name)) {
+          window.applyCustomThemeByName(name);
+          break;
+        }
+      }
+    }
+  });
+})();
+</script>
 </body>
 </html>
