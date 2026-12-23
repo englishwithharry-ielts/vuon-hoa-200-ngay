@@ -157,8 +157,8 @@
       transition: background 0.6s ease;
     }
 
-    .window-mullion-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; transform: translateX(-50%); background: rgba(255, 253, 249, 0.55); pointer-events: none; z-index: 2; }
-    .window-mullion-h { position: absolute; left: 0; right: 0; top: 46%; height: 6px; background: rgba(255, 253, 249, 0.55); pointer-events: none; z-index: 2; }
+    .window-mullion-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 6px; transform: translateX(-50%); background: rgba(255, 253, 249, 0.55); pointer-events: none; z-index: 2; opacity: 0.25; }
+    .window-mullion-h { position: absolute; left: 0; right: 0; top: 34%; height: 6px; background: rgba(255, 253, 249, 0.55); pointer-events: none; z-index: 2; opacity: 0.22; }
 
     /* Bảng màu 13 khung cảnh (7 thiên nhiên + 6 lễ hội) */
     .room-card.theme-everest .window-frame { background: linear-gradient(180deg, #bfdbfe 0%, #e0f2fe 58%, #f8fafc 100%); }
@@ -239,7 +239,7 @@
     /* Vật trang trí bên trái chậu */
     .desk-decor-slot {
       position: absolute;
-      bottom: 4px;
+      bottom: 8px;
       left: 18px;
       z-index: 4;
       font-size: 42px;
@@ -250,7 +250,7 @@
     /* Thú cưng bên phải chậu */
     .desk-pet-slot {
       position: absolute;
-      bottom: 2px;
+      bottom: 6px;
       right: 16px;
       z-index: 4;
       display: none;
@@ -285,20 +285,20 @@
     .pet-hunger-fill { height: 100%; background: #22c55e; width: 100%; transition: width 0.3s ease; }
 
     .svg-scene {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 220px;
-  height: 200px;
-  z-index: 5;
-  pointer-events: none;
-}
-.svg-scene svg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 240px;
+      height: 220px;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .svg-scene svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
 
     .wood-table {
       position: relative; height: 24px;
@@ -308,19 +308,11 @@
       margin-bottom: 10px; z-index: 4;
     }
 
-    .sway-group { transform-origin: 120px 158px; animation: breeze 3.6s ease-in-out infinite; transition: filter 0.4s ease, transform 0.4s ease; }
-    @keyframes breeze { 0%,100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.8deg); } }
-
-    .mood-fresh .sway-group { filter: none; }
-    .mood-thirsty .sway-group { filter: saturate(0.75); animation: none; transform: rotate(-4deg); }
-    .mood-warning .sway-group { filter: sepia(0.38) saturate(0.78); animation: none; transform: rotate(-8deg); }
-    .mood-wilted .sway-group { filter: grayscale(0.65) sepia(0.35) brightness(0.84); animation: none; transform: rotate(-15deg); }
-
-    .watering-can { position: absolute; top: 10px; right: 10px; width: 76px; height: 60px; opacity: 0; pointer-events: none; transform-origin: 70% 50%; z-index: 5; }
+    .watering-can { position: absolute; top: 10px; right: 10px; width: 76px; height: 60px; opacity: 0; pointer-events: none; transform-origin: 70% 50%; z-index: 6; }
     .watering-can.pouring { animation: pourAnim 1.5s ease-in-out forwards; }
     @keyframes pourAnim { 0% { opacity: 0; transform: translate(20px,-10px) rotate(0deg); } 20% { opacity: 1; transform: translate(0,0) rotate(-28deg); } 75% { opacity: 1; transform: translate(0,4px) rotate(-34deg); } 100% { opacity: 0; transform: translate(15px,-12px) rotate(0deg); } }
 
-    .drop { position: absolute; width: 7px; height: 11px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: #64b5f6; opacity: 0; pointer-events: none; z-index: 5; }
+    .drop { position: absolute; width: 7px; height: 11px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: #64b5f6; opacity: 0; pointer-events: none; z-index: 6; }
     .drop.falling { animation: dropFall 0.9s ease-in forwards; }
     @keyframes dropFall { 0% { opacity: 0; transform: translateY(0) scale(0.8); } 20% { opacity: 0.95; } 100% { opacity: 0; transform: translateY(95px) scale(0.6); } }
 
@@ -440,168 +432,111 @@
 
     .error-box { display: none; background: #fff0f3; border: 1.5px solid #ffccd5; color: #c9184a; border-radius: 18px; padding: 16px; font-size: 14px; line-height: 1.5; }
     .error-box.active { display: block; }
- /* ===== THEME ẢNH NỀN THỦ CÔNG & HIỆU ỨNG ===== */
-    /* Ẩn hình vẽ phẳng SVG cũ để lộ ảnh nền .webp thủ công */
-#sceneryBgSvg { display: none; }
-.theme-bg-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  transition: background-image 0.45s ease-in-out;
-  border-radius: inherit;
-}
 
-.scene-effect-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none; /* Không chặn thao tác bấm vào chậu cây */
-  overflow: hidden;
-  border-radius: inherit;
-}
+    /* ===== THEME ẢNH NỀN THỦ CÔNG & HIỆU ỨNG ===== */
+    #sceneryBgSvg { display: none; }
+    .theme-bg-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      transition: background-image 0.45s ease-in-out;
+      border-radius: inherit;
+    }
 
-/* Hạt rơi (tuyết, hoa anh đào, hoa mai, lá thu, đèn lồng...) */
-.theme-particle {
-  position: absolute;
-  top: -24px;
-  user-select: none;
-  animation: themeFall linear infinite;
-}
+    /* Bệ cửa sổ bên trong khung để chậu có chỗ đứng vững */
+    .window-frame::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 26px;
+      background: linear-gradient(180deg, rgba(255, 248, 238, 0.94) 0%, rgba(214, 173, 134, 0.96) 100%);
+      border-top: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.18);
+      z-index: 1;
+      pointer-events: none;
+    }
 
-@keyframes themeFall {
-  0% {
-    transform: translateY(0) translateX(0) rotate(0deg);
-    opacity: 0.95;
-  }
-  100% {
-    transform: translateY(380px) translateX(35px) rotate(360deg);
-    opacity: 0.15;
-  }
-}
+    /* Lớp phủ làm dịu nền phía sau chậu cây */
+    .window-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.06) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 2;
+    }
 
-/* Hiệu ứng Cực quang Bắc Cực */
-.theme-aurora-glow {
-  position: absolute;
-  top: -20%;
-  left: -20%;
-  width: 140%;
-  height: 75%;
-  background: linear-gradient(120deg, rgba(16,185,129,0.0), rgba(16,185,129,0.35), rgba(139,92,246,0.32), rgba(56,189,248,0.0));
-  filter: blur(22px);
-  animation: auroraWave 6s ease-in-out infinite alternate;
-}
-
-@keyframes auroraWave {
-  0% { transform: translateX(-8%) skewX(-8deg); opacity: 0.5; }
-  100% { transform: translateX(8%) skewX(8deg); opacity: 0.9; }
-}
-
-/* Đốm sáng lấp lánh (Pháo hoa, Biển Maldives, Đèn lồng) */
-.theme-sparkle {
-  position: absolute;
-  border-radius: 50%;
-  animation: sparklePop ease-in-out infinite;
-}
-
-@keyframes sparklePop {
-  0%, 100% { transform: scale(0.3); opacity: 0; }
-  50% { transform: scale(1.2); opacity: 0.95; }
-}
-    /* Phóng to và căn nổi bật cụm chậu hoa */
-.svg-scene {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 220px;
-  height: 200px;
-  z-index: 5;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 15px rgba(0, 0, 0, 0.45)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
-}
-
-/* Lớp phủ làm dịu nền phía sau chậu cây để tập trung vào cây */
-.window-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.1) 40%, transparent 70%);
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Hiệu ứng hào quang lấp lánh quanh hoa khi lớn */
-.sway-group {
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.75));
-}
     /* ===== LỚP ẢNH CHẬU + HOA TÁCH LỚP (.png) ===== */
-.plant-stage-stack {
-  position: relative;
-  width: 220px;
-  height: 200px;
-  margin: 0 auto;
-  transform-origin: 50% 95%;
-  animation: plantBreeze 3.8s ease-in-out infinite;
-  will-change: transform, filter;
-}
+    .plant-stage-stack {
+      position: relative;
+      width: 240px;
+      height: 220px;
+      margin: 0 auto;
+      pointer-events: none;
+    }
 
-.plant-stage-stack img {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  pointer-events: none;
-  user-select: none;
-}
+    .plant-stage-stack img {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      user-select: none;
+    }
 
-/* Chậu nằm dưới */
-.pot-layer {
-  bottom: 4px;
-  width: 105px;
-  height: auto;
-  z-index: 1;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.28));
-}
+    /* Chậu đứng im trên bệ cửa sổ */
+    .pot-layer {
+      bottom: 10px;
+      width: 112px;
+      height: auto;
+      z-index: 2;
+      filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.42));
+    }
 
-/* Hoa nằm trên, thu gọn và nhấc lên khớp miệng chậu */
-.plant-layer {
-  bottom: 72px;
-  width: 120px;
-  max-height: 115px;
-  object-fit: contain;
-  object-position: bottom center;
-  z-index: 2;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.22));
-}
+    /* Chỉ cây/hoa đung đưa theo gió, neo ngay miệng đất chậu */
+    .plant-layer {
+      bottom: 78px;
+      width: 126px;
+      max-height: 128px;
+      object-fit: contain;
+      object-position: bottom center;
+      z-index: 3;
+      transform-origin: 50% 96%;
+      animation: plantBreeze 3.8s ease-in-out infinite;
+      will-change: transform, filter;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+    }
 
-/* Riêng mầm non nhỏ hơn để rễ không tràn viền chậu */
-.plant-layer[src*="plant_sprout"] {
-  width: 78px;
-  bottom: 76px;
-}
+    /* Riêng mầm non nhỏ hơn để rễ không tràn viền chậu */
+    .plant-layer[src*="plant_sprout"] {
+      width: 82px;
+      bottom: 84px;
+    }
 
-@keyframes plantBreeze {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(1.8deg); }
-}
+    @keyframes plantBreeze {
+      0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+      50% { transform: translateX(-50%) rotate(2.2deg); }
+    }
 
-.plant-stage-stack.watering-joy {
-  animation: plantJoy 0.9s ease-out;
-}
+    .plant-layer.watering-joy {
+      animation: plantJoy 0.9s ease-out;
+    }
 
-@keyframes plantJoy {
-  0% { transform: scale(1) rotate(0deg); }
-  35% { transform: scale(1.06, 0.95) rotate(-3deg); }
-  70% { transform: scale(0.98, 1.03) rotate(2.5deg); }
-  100% { transform: scale(1) rotate(0deg); }
-}
+    @keyframes plantJoy {
+      0% { transform: translateX(-50%) scale(1) rotate(0deg); }
+      35% { transform: translateX(-50%) scale(1.06, 0.94) rotate(-3.5deg); }
+      70% { transform: translateX(-50%) scale(0.98, 1.03) rotate(3deg); }
+      100% { transform: translateX(-50%) scale(1) rotate(0deg); }
+    }
 
-/* Đồng bộ độ tươi/héo cho cả cụm chậu + hoa */
-.mood-thirsty .plant-stage-stack { filter: saturate(0.75); animation: none; transform: rotate(-4deg); }
-.mood-warning .plant-stage-stack { filter: sepia(0.38) saturate(0.78); animation: none; transform: rotate(-8deg); }
-.mood-wilted .plant-stage-stack { filter: grayscale(0.65) sepia(0.35) brightness(0.84); animation: none; transform: rotate(-15deg); }
+    /* Đồng bộ độ tươi/héo cho riêng cây/hoa (chậu giữ nguyên) */
+    .mood-thirsty .plant-layer { filter: saturate(0.75); animation: none; transform: translateX(-50%) rotate(-4deg); }
+    .mood-warning .plant-layer { filter: sepia(0.38) saturate(0.78); animation: none; transform: translateX(-50%) rotate(-8deg); }
+    .mood-wilted .plant-layer { filter: grayscale(0.65) sepia(0.35) brightness(0.84); animation: none; transform: translateX(-50%) rotate(-15deg); }
   </style>
 </head>
 <body>
@@ -851,9 +786,7 @@
     const API_URL = "https://script.google.com/macros/s/AKfycbxtufr9ucxVW6c8dE3V-4xBr_ORN0_gWxSSUPJw90wlJkwVpOMoqgYtFg8g_hPTMXS-uw/exec";
     const MAX_EXP = 200;
 
-    // Danh mục 23 món đồng bộ với Mã.gs
     const SHOP_ITEMS = [
-      // Trang trí bàn gỗ
       { id: "decor_boba", tab: "decor", emoji: "🧋", name: "Ly trà sữa", price: 50 },
       { id: "decor_coffee", tab: "decor", emoji: "🥤", name: "Cà phê muối", price: 50 },
       { id: "decor_books", tab: "decor", emoji: "📚", name: "Sách tiếng Anh", price: 70 },
@@ -863,7 +796,6 @@
       { id: "decor_succulent", tab: "decor", emoji: "🪴", name: "Chậu sen đá", price: 140 },
       { id: "decor_musicbox", tab: "decor", emoji: "🎵", name: "Hộp nhạc gỗ", price: 180 },
 
-      // Mẫu chậu cây
       { id: "default", tab: "pot", emoji: "🪴", name: "Đất nung (Gốc)", price: 0, isDefault: true },
       { id: "pot_white", tab: "pot", emoji: "🤍", name: "Gốm trắng", price: 100 },
       { id: "pot_pinkbow", tab: "pot", emoji: "🎀", name: "Hồng pastel nơ", price: 150 },
@@ -871,14 +803,12 @@
       { id: "pot_crystal", tab: "pot", emoji: "💎", name: "Pha lê lấp lánh", price: 280 },
       { id: "pot_royal", tab: "pot", emoji: "👑", name: "Viền vàng hoàng gia", price: 380 },
 
-      // Thú cưng
       { id: "pet_cat", tab: "pet", emoji: "🐱", name: "Mèo mướp pastel", price: 300 },
       { id: "pet_dog", tab: "pet", emoji: "🐶", name: "Cún corgi nhỏ", price: 360 },
       { id: "pet_bunny", tab: "pet", emoji: "🐰", name: "Thỏ trắng tai dài", price: 400 },
       { id: "pet_fox", tab: "pet", emoji: "🦊", name: "Cáo nhỏ mùa thu", price: 450 },
       { id: "pet_mudkip", tab: "pet", emoji: "💧", name: "Bé Mudkip hiếm", price: 550 },
 
-      // Thức ăn & Phụ kiện Pet
       { id: "food_pack", tab: "petcare", emoji: "🐟", name: "Hạt (+30% no)", price: 20, consumable: true },
       { id: "food_cupcake", tab: "petcare", emoji: "🧁", name: "Cupcake (+60% no)", price: 35, consumable: true },
       { id: "acc_scarf", tab: "petcare", emoji: "🧣", name: "Khăn choàng len", price: 120 },
@@ -895,18 +825,8 @@
       cat: "🐱", dog: "🐶", bunny: "🐰", fox: "🦊", mudkip: "💧"
     };
 
-    const POT_STYLES = {
-      default: { body: "#e6a57e", light: "#edba99", rim: "#d98e62", bow: false },
-      pot_white: { body: "#e5e7eb", light: "#ffffff", rim: "#d1d5db", bow: false },
-      pot_pinkbow: { body: "#f9a8d4", light: "#fbcfe8", rim: "#f472b6", bow: true },
-      pot_matcha: { body: "#86efac", light: "#bbf7d0", rim: "#4ade80", bow: false },
-      pot_crystal: { body: "#7dd3fc", light: "#e0f2fe", rim: "#38bdf8", bow: false },
-      pot_royal: { body: "#fbbf24", light: "#fef08a", rim: "#d97706", bow: true }
-    };
-
     let currentShopTab = "decor";
 
-    // Kho 500 câu Quote / Idiom tiếng Anh
     const BASE_QUOTES = [
       ["Practice makes perfect.", "Có công mài sắt, có ngày nên kim."],
       ["Every day is a new beginning.", "Mỗi ngày là một khởi đầu mới."],
@@ -1006,17 +926,6 @@
       { emoji: "🪷", color: "#e2ece9" }, { emoji: "🪻", color: "#e5ddff" }
     ];
 
-    const FLOWER_COLORS = {
-      "Hoa Hướng Dương": { petal: "#ffd166", inner: "#ffb703", center: "#6f4518", type: "sunflower" },
-      "Hoa Tulip": { petal: "#ff8fab", inner: "#fb6f92", center: "#ffe5ec", type: "tulip" },
-      "Hoa Cúc": { petal: "#fffdf7", inner: "#f1ede2", center: "#ffbe0b", type: "daisy" },
-      "Hoa Hồng": { petal: "#ff5c8a", inner: "#e01e5a", center: "#ffccd5", type: "rose" },
-      "Hoa Dâm Bụt": { petal: "#ff7b54", inner: "#ff4d6d", center: "#ffd166", type: "hibiscus" },
-      "Hoa Anh Đào": { petal: "#ffc2d1", inner: "#ff8fab", center: "#ff4d6d", type: "sakura" },
-      "Hoa Sen": { petal: "#ff9ebb", inner: "#ffb3c6", center: "#ffd166", type: "lotus" },
-      "Hoa Oải Hương": { petal: "#b892ff", inner: "#8e6cef", center: "#e0c3fc", type: "lavender" }
-    };
-
     let studentId = "";
     let currentStudent = null;
     let wheelRotation = 0;
@@ -1039,22 +948,6 @@
       return { theme: "aurora", label: `Ban đêm (${timeStr}) • Cực quang Bắc Cực` };
     }
 
-    function getScenerySvgMarkup(theme) {
-      if (theme === "everest") return `<polygon points="0,280 120,130 250,280" fill="#94a3b8"/><polygon points="120,130 85,180 110,172 128,186 150,170" fill="#ffffff"/><polygon points="180,280 330,90 470,280" fill="#64748b"/><polygon points="330,90 282,158 315,148 340,166 376,150" fill="#ffffff"/><polygon points="330,280 435,175 520,280" fill="#cbd5e1"/><rect x="0" y="272" width="500" height="60" fill="#f1f5f9"/>`;
-      if (theme === "amazon") return `<path d="M0 265 Q120 215 250 255 T500 245 L500 320 L0 320 Z" fill="#1b4332"/><circle cx="55" cy="140" r="85" fill="#2d6a4f" opacity="0.9"/><circle cx="445" cy="135" r="95" fill="#2d6a4f" opacity="0.9"/><path d="M75 0 Q85 95 55 165" stroke="#52b788" stroke-width="5" fill="none" opacity="0.7"/><path d="M410 0 Q395 85 425 160" stroke="#74c69d" stroke-width="4" fill="none" opacity="0.7"/><rect x="0" y="272" width="500" height="60" fill="#081c15" opacity="0.45"/>`;
-      if (theme === "fuji") return `<path d="M90 265 Q210 155 250 105 Q290 155 410 265 Z" fill="#64748b"/><path d="M214 150 Q235 125 250 105 Q265 125 286 150 L270 142 L256 156 L242 140 L228 154 Z" fill="#ffffff"/><rect x="0" y="265" width="500" height="65" fill="#bae6fd" opacity="0.8"/><circle cx="42" cy="80" r="56" fill="#ffc2d1" opacity="0.7"/><circle cx="460" cy="70" r="52" fill="#ffb3c6" opacity="0.7"/>`;
-      if (theme === "maldives") return `<rect x="0" y="218" width="500" height="72" fill="#38bdf8" opacity="0.72"/><path d="M0 282 Q180 258 340 285 T500 278 L500 330 L0 330 Z" fill="#fde68a"/><path d="M62 288 Q52 215 86 155" stroke="#92400e" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M86 155 Q40 135 20 165 Q60 160 86 155 Z" fill="#22c55e"/><path d="M86 155 Q132 125 154 152 Q115 156 86 155 Z" fill="#16a34a"/><path d="M86 155 Q95 100 130 108 Q105 132 86 155 Z" fill="#4ade80"/>`;
-      if (theme === "sahara") return `<path d="M0 245 Q150 185 310 250 T500 225 L500 330 L0 330 Z" fill="#f59e0b" opacity="0.65"/><path d="M0 275 Q180 225 360 280 T500 255 L500 330 L0 330 Z" fill="#d97706" opacity="0.55"/><rect x="74" y="202" width="16" height="68" rx="8" fill="#15803d"/><path d="M74 236 Q56 236 56 218" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M90 226 Q108 226 108 208" stroke="#15803d" stroke-width="9" fill="none" stroke-linecap="round"/>`;
-      if (theme === "aurora") return `<polygon points="0,285 110,185 225,285" fill="#1e293b"/><polygon points="165,285 305,160 450,285" fill="#0f172a"/><polygon points="350,285 445,200 520,285" fill="#1e293b"/><rect x="0" y="275" width="500" height="55" fill="#0b1120" opacity="0.8"/>`;
-      if (theme === "tet") return `<line x1="78" y1="0" x2="78" y2="54" stroke="#facc15" stroke-width="3"/><ellipse cx="78" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/><line x1="422" y1="0" x2="422" y2="54" stroke="#facc15" stroke-width="3"/><ellipse cx="422" cy="78" rx="22" ry="26" fill="#dc2626" stroke="#facc15" stroke-width="3"/><circle cx="38" cy="148" r="14" fill="#facc15"/><circle cx="66" cy="134" r="10" fill="#fde047"/><circle cx="462" cy="146" r="14" fill="#facc15"/><circle cx="436" cy="132" r="10" fill="#fde047"/><rect x="0" y="270" width="500" height="60" fill="#7f1d1d" opacity="0.5"/>`;
-      if (theme === "midautumn") return `<circle cx="250" cy="88" r="46" fill="#fef08a" opacity="0.95"/><path d="M0 278 Q120 225 250 268 T500 250 L500 320 L0 320 Z" fill="#1e1b4b"/><path d="M40 245 L58 245 L58 280 L40 280 Z" fill="#312e81"/><polygon points="34,245 49,226 64,245" fill="#4338ca"/>`;
-      if (theme === "christmas") return `<rect x="0" y="268" width="500" height="60" fill="#f8fafc"/><polygon points="62,268 102,165 142,268" fill="#15803d"/><polygon points="70,220 102,145 134,220" fill="#16a34a"/><circle cx="102" cy="140" r="8" fill="#facc15"/><circle cx="88" cy="212" r="5" fill="#ef4444"/><circle cx="116" cy="236" r="5" fill="#facc15"/><polygon points="370,268 412,155 454,268" fill="#15803d"/><polygon points="380,215 412,135 444,215" fill="#16a34a"/><circle cx="412" cy="130" r="8" fill="#facc15"/>`;
-      if (theme === "halloween") return `<circle cx="408" cy="72" r="34" fill="#fef08a" opacity="0.9"/><path d="M0 260 Q150 215 320 262 T500 240 L500 320 L0 320 Z" fill="#1e1b4b"/><ellipse cx="82" cy="264" rx="28" ry="20" fill="#f97316"/><rect x="78" y="236" width="8" height="12" fill="#15803d"/><polygon points="68,258 76,258 72,250" fill="#fef08a"/><polygon points="88,258 96,258 92,250" fill="#fef08a"/>`;
-      if (theme === "newyear") return `<rect x="42" y="210" width="44" height="110" fill="#1e293b"/><rect x="102" y="180" width="52" height="140" fill="#0f172a"/><rect x="356" y="195" width="48" height="125" fill="#1e293b"/><rect x="418" y="220" width="42" height="100" fill="#0f172a"/><rect x="0" y="280" width="500" height="45" fill="#020617"/>`;
-      if (theme === "lantern") return `<rect x="0" y="268" width="500" height="58" fill="#1c1917"/><path d="M0 268 Q125 258 250 268 T500 268" stroke="#f59e0b" stroke-width="2" fill="none" opacity="0.45"/><ellipse cx="96" cy="268" rx="18" ry="7" fill="#fb923c" opacity="0.7"/><ellipse cx="404" cy="268" rx="18" ry="7" fill="#fbbf24" opacity="0.7"/>`;
-      return `<path d="M0 235 Q130 195 270 240 T500 215 L500 330 L0 330 Z" fill="#86efac"/><path d="M0 262 Q160 228 340 268 T500 250 L500 330 L0 330 Z" fill="#4ade80"/><path d="M0 288 Q210 268 500 284 L500 330 L0 330 Z" fill="#22c55e" opacity="0.85"/><circle cx="95" cy="95" r="34" fill="#fef08a" opacity="0.9"/>`;
-    }
-
     function applyStageClasses() {
       const stageEl = document.getElementById("plantStage");
       const badgeEl = document.getElementById("timeBadge");
@@ -1070,7 +963,6 @@
         if (badgeEl) badgeEl.textContent = `Đang chọn: ${item ? item.name : selectedTheme}`;
       }
       stageEl.className = `room-card theme-${activeTheme} ${currentMood}`;
-      document.getElementById("sceneryBgSvg").innerHTML = getScenerySvgMarkup(activeTheme);
       const idx = SCENERY_LIST.findIndex((s) => s.id === selectedTheme);
       if (selectEl) selectEl.value = selectedTheme;
       if (sliderEl && idx >= 0) sliderEl.value = idx;
@@ -1116,32 +1008,7 @@
       return { label: "Hạt giống / Nảy mầm", mode: "seed" };
     }
 
-    function buildFlowerHeadSvg(flowerName, mode) {
-      const cfg = FLOWER_COLORS[flowerName] || FLOWER_COLORS["Hoa Anh Đào"];
-      if (mode === "bud_small") return `<path d="M120 96 C106 84, 110 66, 120 62 C130 66, 134 84, 120 96 Z" fill="${cfg.petal}" stroke="${cfg.inner}" stroke-width="2"/>`;
-      if (mode === "bud_big") return `<ellipse cx="110" cy="80" rx="12" ry="18" transform="rotate(-16 110 80)" fill="${cfg.inner}" opacity="0.9"/><ellipse cx="130" cy="80" rx="12" ry="18" transform="rotate(16 130 80)" fill="${cfg.inner}" opacity="0.9"/><ellipse cx="120" cy="76" rx="13" ry="20" fill="${cfg.petal}"/>`;
-      if (mode === "bloom") {
-        if (cfg.type === "tulip") return `<path d="M96 74 C96 42, 120 44, 120 74 Z" fill="${cfg.inner}"/><path d="M144 74 C144 42, 120 44, 120 74 Z" fill="${cfg.inner}"/><path d="M98 70 C94 94, 108 100, 120 100 C132 100, 146 94, 142 70 C134 52, 126 56, 120 44 C114 56, 106 52, 98 70 Z" fill="${cfg.petal}"/>`;
-        if (cfg.type === "lavender") {
-          let buds = "";
-          for (let i = 0; i < 6; i++) {
-            const y = 44 + i * 9;
-            buds += `<ellipse cx="112" cy="${y}" rx="6" ry="4.5" transform="rotate(-20 112 ${y})" fill="${cfg.petal}"/><ellipse cx="128" cy="${y}" rx="6" ry="4.5" transform="rotate(20 128 ${y})" fill="${cfg.inner}"/>`;
-          }
-          return buds + `<ellipse cx="120" cy="39" rx="6" ry="8" fill="${cfg.center}"/>`;
-        }
-        const petalsCount = cfg.type === "sunflower" ? 12 : (cfg.type === "daisy" ? 10 : 6);
-        let petals = "";
-        for (let i = 0; i < petalsCount; i++) {
-          const angle = (360 / petalsCount) * i;
-          petals += `<ellipse cx="120" cy="48" rx="${cfg.type === "sunflower" ? 9 : 14}" ry="${cfg.type === "sunflower" ? 20 : 22}" fill="${i % 2 === 0 ? cfg.petal : cfg.inner}" transform="rotate(${angle} 120 72)"/>`;
-        }
-        return `<text class="sparkle" x="72" y="42" font-size="14">✨</text><text class="sparkle" x="158" y="38" font-size="13">✨</text>` + petals + `<circle cx="120" cy="72" r="${cfg.type === "sunflower" ? 15 : 11}" fill="${cfg.center}"/>`;
-      }
-      return "";
-    }
-
-function renderFlowerSvg(flowerName, mode, activePot = "default") {
+    function renderFlowerSvg(flowerName, mode, activePot = "default") {
       const container = document.getElementById("svgScene");
       if (!container) return;
 
@@ -1164,7 +1031,6 @@ function renderFlowerSvg(flowerName, mode, activePot = "default") {
         (mode === "bud_small" || mode === "bud_big") ? `${key}_stage3.png` :
         `${key}_stage4.png`;
 
-      // Giữ lại bình tưới & 3 giọt nước nằm sẵn trong #svgScene
       const fxNodes = Array.from(container.querySelectorAll("#wateringCan, .drop"));
 
       container.innerHTML = `
@@ -1176,18 +1042,15 @@ function renderFlowerSvg(flowerName, mode, activePot = "default") {
 
       fxNodes.forEach((node) => container.prepend(node));
 
-      // Ẩn ảnh nếu file chưa upload để không hiện icon vỡ
       container.querySelectorAll("img").forEach((img) => {
         img.onerror = () => { img.style.display = "none"; };
       });
     }
 
     function renderDeskItems(data) {
-      // Hiển thị đồ trang trí bên trái
       const decorEl = document.getElementById("deskDecorSlot");
       decorEl.textContent = DECOR_EMOJI[data.activeDecor] || "";
 
-      // Hiển thị thú cưng bên phải
       const petSlot = document.getElementById("deskPetSlot");
       const pet = data.pet || { type: "none", hunger: 100, hat: "none", scarf: "none", glasses: "none" };
       if (pet.type && pet.type !== "none" && PET_EMOJI[pet.type]) {
@@ -1223,11 +1086,11 @@ function renderFlowerSvg(flowerName, mode, activePot = "default") {
       can.classList.remove("pouring"); void can.offsetWidth; can.classList.add("pouring");
       drops.forEach((d) => { d.classList.remove("falling"); void d.offsetWidth; d.classList.add("falling"); });
 
-      const swayWrap = document.getElementById("plantStageStack");
-      if (swayWrap) {
-        swayWrap.classList.remove("watering-joy");
-        void swayWrap.offsetWidth;
-        swayWrap.classList.add("watering-joy");
+      const plantEl = document.querySelector("#plantStageStack .plant-layer");
+      if (plantEl) {
+        plantEl.classList.remove("watering-joy");
+        void plantEl.offsetWidth;
+        plantEl.classList.add("watering-joy");
       }
     }
 
@@ -1285,7 +1148,6 @@ function renderFlowerSvg(flowerName, mode, activePot = "default") {
       setStatus(health.text);
     }
 
-    /* Logic Cửa hàng 4 tab */
     function openShop() {
       if (!currentStudent) return;
       document.getElementById("shopModal").classList.add("open");
@@ -1448,57 +1310,53 @@ function renderFlowerSvg(flowerName, mode, activePot = "default") {
 
     window.addEventListener("DOMContentLoaded", initApp);
   </script>
-<script>
-(function () {
-  // Ánh xạ chính xác ID theme trong code của bạn -> tên file ảnh .webp trong thư mục themes/
-  const THEME_IMAGES = {
-    everest:   './themes/everest.webp',
-    amazon:    './themes/amazon.webp',
-    fuji:      './themes/fuji.webp',
-    maldives:  './themes/maldives.webp',
-    sahara:    './themes/sahara.webp',
-    aurora:    './themes/aurora.webp',
-    vietnam:   './themes/vietnam.webp',
-    tet:       './themes/tet.webp',
-    midautumn: './themes/trungthu.webp',
-    christmas: './themes/giangsinh.webp',
-    halloween: './themes/halloween.webp',
-    newyear:   './themes/giaothua.webp',
-    lantern:   './themes/denlong.webp'
-  };
+  <script>
+  (function () {
+    const THEME_IMAGES = {
+      everest:   './themes/everest.webp',
+      amazon:    './themes/amazon.webp',
+      fuji:      './themes/fuji.webp',
+      maldives:  './themes/maldives.webp',
+      sahara:    './themes/sahara.webp',
+      aurora:    './themes/aurora.webp',
+      vietnam:   './themes/vietnam.webp',
+      tet:       './themes/tet.webp',
+      midautumn: './themes/trungthu.webp',
+      christmas: './themes/giangsinh.webp',
+      halloween: './themes/halloween.webp',
+      newyear:   './themes/giaothua.webp',
+      lantern:   './themes/denlong.webp'
+    };
 
-  function syncCustomThemeBg() {
-    const stageEl = document.getElementById('plantStage');
-    const frameEl = document.querySelector('.window-frame');
-    if (!stageEl || !frameEl) return;
+    function syncCustomThemeBg() {
+      const stageEl = document.getElementById('plantStage');
+      const frameEl = document.querySelector('.window-frame');
+      if (!stageEl || !frameEl) return;
 
-    // Đọc theme hiện tại đang gắn trên #plantStage (vd: theme-fuji, theme-maldives...)
-    const match = stageEl.className.match(/theme-([a-z]+)/);
-    const activeTheme = match ? match[1] : 'fuji';
-    const imgPath = THEME_IMAGES[activeTheme];
-    if (!imgPath) return;
+      const match = stageEl.className.match(/theme-([a-z]+)/);
+      const activeTheme = match ? match[1] : 'fuji';
+      const imgPath = THEME_IMAGES[activeTheme];
+      if (!imgPath) return;
 
-    let bgLayer = frameEl.querySelector('.theme-bg-layer');
-    if (!bgLayer) {
-      bgLayer = document.createElement('div');
-      bgLayer.className = 'theme-bg-layer';
-      frameEl.prepend(bgLayer);
+      let bgLayer = frameEl.querySelector('.theme-bg-layer');
+      if (!bgLayer) {
+        bgLayer = document.createElement('div');
+        bgLayer.className = 'theme-bg-layer';
+        frameEl.prepend(bgLayer);
+      }
+
+      bgLayer.style.backgroundImage = `url('${imgPath}')`;
     }
 
-    bgLayer.style.backgroundImage = `url('${imgPath}')`;
-  }
+    const stageEl = document.getElementById('plantStage');
+    if (stageEl) {
+      const observer = new MutationObserver(syncCustomThemeBg);
+      observer.observe(stageEl, { attributes: true, attributeFilter: ['class'] });
+    }
 
-  // Tự động chạy mỗi khi #plantStage đổi class (chọn dropdown, kéo thanh trượt, hoặc tự động theo giờ)
-  const stageEl = document.getElementById('plantStage');
-  if (stageEl) {
-    const observer = new MutationObserver(syncCustomThemeBg);
-    observer.observe(stageEl, { attributes: true, attributeFilter: ['class'] });
-  }
-
-  // Gọi ngay khi tải trang
-  window.addEventListener('DOMContentLoaded', () => setTimeout(syncCustomThemeBg, 100));
-  syncCustomThemeBg();
-})();
-</script>
+    window.addEventListener('DOMContentLoaded', () => setTimeout(syncCustomThemeBg, 100));
+    syncCustomThemeBg();
+  })();
+  </script>
 </body>
 </html>
