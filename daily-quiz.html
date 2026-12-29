@@ -42,6 +42,23 @@
       box-shadow: 0 14px 36px rgba(232, 121, 169, 0.14);
     }
 
+    /* Khóa chọn chữ / copy trong vùng làm quiz */
+    .quiz-lock,
+    .quiz-lock * {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    /* Vẫn cho phép gõ chữ trong ô trả lời Listening */
+    .quiz-lock input,
+    .quiz-lock textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
     .top-bar {
       display: flex;
       justify-content: space-between;
@@ -301,7 +318,7 @@
       Đang tải 5 câu hỏi hôm nay của bạn...
     </div>
 
-    <div id="quizPanel" style="display:none;">
+    <div id="quizPanel" class="quiz-lock" style="display:none;">
       <div class="progress-row">
         <span id="progressLabel">Câu 1 / 5</span>
         <span id="scoreLabel">Đúng: 0</span>
@@ -415,7 +432,48 @@
       window.location.href = studentId ? `./index.html?id=${encodeURIComponent(studentId)}` : "./index.html";
     }
 
+    // Khóa copy / cut / paste / chuột phải / phím tắt trong lúc làm quiz
+    function lockQuizCopyPaste() {
+      const quizEl = document.getElementById("quizPanel");
+      if (!quizEl) return;
+
+      const blockEvent = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+      };
+
+      ["copy", "cut", "paste", "contextmenu", "dragstart", "drop"].forEach((evt) => {
+        quizEl.addEventListener(evt, blockEvent, true);
+      });
+
+      quizEl.addEventListener("selectstart", (e) => {
+        const tag = (e.target.tagName || "").toLowerCase();
+        if (tag !== "input" && tag !== "textarea") {
+          blockEvent(e);
+        }
+      }, true);
+
+      document.addEventListener("keydown", (e) => {
+        if (quizEl.style.display === "none") return;
+        const key = (e.key || "").toLowerCase();
+        const mod = e.ctrlKey || e.metaKey;
+        const isBlockedCombo =
+          (mod && ["c", "v", "x", "a", "u", "s", "p"].includes(key)) ||
+          e.key === "F12" ||
+          (mod && e.shiftKey && ["i", "j", "c"].includes(key));
+
+        if (isBlockedCombo) {
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      }, true);
+    }
+
     async function initQuiz() {
+      lockQuizCopyPaste();
+
       const params = new URLSearchParams(window.location.search);
       studentId = (params.get("id") || "DEMO").trim().toUpperCase();
       document.getElementById("studentIdLabel").textContent = studentId;
@@ -538,6 +596,7 @@
           <div class="hint-text">Gợi ý: ${q.hint || `${q.answer.length} chữ cái`}</div>
           <div class="listen-input-row">
             <input type="text" class="listen-input" id="listenInput" placeholder="Gõ từ còn thiếu..." autocomplete="off"
+              onpaste="return false;" oncopy="return false;" oncut="return false;" ondrop="return false;"
               onkeydown="if(event.key==='Enter') answerListening()" />
             <button class="btn-submit-listen" id="submitListenBtn" onclick="answerListening()">Kiểm tra</button>
           </div>
