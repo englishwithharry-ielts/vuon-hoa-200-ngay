@@ -139,6 +139,55 @@
     .room-card.theme-christmas .fx-christmas, .room-card.theme-halloween .fx-halloween,
     .room-card.theme-newyear .fx-newyear, .room-card.theme-lantern .fx-lantern { opacity: 1; }
 
+    /* Layer trang trí khung cửa sổ (chỉ 1 món đang bật, nhẹ & không che chữ) */
+    .window-decor-slot {
+      position: absolute;
+      inset: 8% 12% 16% 12%;
+      pointer-events: none;
+      z-index: 3;
+      overflow: hidden;
+    }
+    .win-fairy {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      display: flex; justify-content: space-around; align-items: center;
+      padding: 4px 10px;
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
+      border-radius: 0 0 50% 50% / 0 0 12px 12px;
+      font-size: 11px;
+      opacity: 0.92;
+      animation: twinkle 2.4s ease-in-out infinite;
+    }
+    .win-curtain {
+      position: absolute; inset: 0;
+      display: flex; justify-content: space-between;
+    }
+    .win-curtain::before, .win-curtain::after {
+      content: "";
+      width: 18%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(255, 250, 240, 0.78), rgba(255, 245, 238, 0.42));
+      border-bottom: 2px dashed rgba(244, 114, 182, 0.25);
+    }
+    .win-curtain::before { border-right: 1px solid rgba(255,255,255,0.65); border-bottom-right-radius: 40%; }
+    .win-curtain::after { border-left: 1px solid rgba(255,255,255,0.65); border-bottom-left-radius: 40%; }
+    .win-chime {
+      position: absolute; top: 2%; left: 16%;
+      font-size: 26px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18));
+      animation: chimeSway 3.4s ease-in-out infinite;
+      transform-origin: top center;
+    }
+    @keyframes chimeSway {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(6deg); }
+    }
+    .win-sunset {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(251, 146, 60, 0.30) 0%, rgba(244, 114, 182, 0.22) 55%, rgba(253, 224, 71, 0.14) 100%);
+      mix-blend-mode: soft-light;
+    }
+
     /* Giữ nguyên trọn vẹn khung gỗ & bệ bàn */
     .window-frame-overlay {
       position: absolute;
@@ -388,7 +437,7 @@
     .stat-val { font-size: 13px; font-weight: 800; color: var(--pink-deep); }
     .stat-lbl { font-size: 9px; color: var(--text-muted); margin-top: 1px; }
 
-    /* Modal chung & Shop 4 tab */
+    /* Modal chung & Shop 5 tab */
     .modal-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(58, 42, 54, 0.48);
       justify-content: center; align-items: center; padding: 14px; z-index: 99;
@@ -403,10 +452,10 @@
     .modal-title { font-size: 17px; font-weight: 800; color: var(--text-main); }
     .btn-close { border: none; background: #f5ebf0; color: #4a3f47; border-radius: 999px; width: 28px; height: 28px; font-weight: 700; cursor: pointer; }
 
-    .shop-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+    .shop-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 12px; }
     .shop-tab {
       border: 1px solid #f0dbe6; background: #fffaf5; color: var(--text-muted);
-      border-radius: 12px; padding: 6px 4px; font-size: 11px; font-weight: 700;
+      border-radius: 10px; padding: 6px 2px; font-size: 10px; font-weight: 700;
       cursor: pointer; text-align: center;
     }
     .shop-tab.active { background: #ffe4e6; border-color: #fb7185; color: #be123c; }
@@ -550,6 +599,9 @@
             </div>
           </div>
 
+          <!-- Khe trang trí khung cửa sổ (1 layer gọn mắt) -->
+          <div class="window-decor-slot" id="windowDecorSlot" aria-hidden="true"></div>
+
           <img src="./themes/window_frame.png" alt="Khung cửa sổ gỗ" class="window-frame-overlay" />
           <div class="rarity-tag" id="rarityTag">Độ hiếm: —</div>
 
@@ -639,7 +691,7 @@
     </div>
   </div>
 
-  <!-- Modal Cửa hàng 4 tab -->
+  <!-- Modal Cửa hàng 5 tab -->
   <div class="modal-backdrop" id="shopModal" onclick="if(event.target===this) closeShop()">
     <div class="modal-card">
       <div class="modal-header">
@@ -648,9 +700,10 @@
       </div>
       <div class="shop-tabs">
         <button type="button" class="shop-tab active" onclick="switchShopTab('decor', this)">Trang trí</button>
+        <button type="button" class="shop-tab" onclick="switchShopTab('window', this)">Cửa sổ</button>
         <button type="button" class="shop-tab" onclick="switchShopTab('pot', this)">Chậu cây</button>
         <button type="button" class="shop-tab" onclick="switchShopTab('pet', this)">Thú cưng</button>
-        <button type="button" class="shop-tab" onclick="switchShopTab('petcare', this)">Thức ăn & Đeo</button>
+        <button type="button" class="shop-tab" onclick="switchShopTab('petcare', this)">Thức ăn</button>
       </div>
       <div class="shop-grid" id="shopGrid"></div>
     </div>
@@ -687,34 +740,45 @@
       lantern:   "./themes/denlong.webp"
     };
 
+    // Bảng giá Phương án B (khớp nhịp 50-70 Xu/ngày từ Daily Quiz)
     const SHOP_ITEMS = [
-      { id: "decor_boba", tab: "decor", img: "./themes/decor_boba.png", emoji: "🧋", name: "Ly trà sữa", price: 50 },
-      { id: "decor_coffee", tab: "decor", img: "./themes/decor_coffee.png", emoji: "🥤", name: "Cà phê muối", price: 50 },
-      { id: "decor_books", tab: "decor", img: "./themes/decor_books.png", emoji: "📚", name: "Sách tiếng Anh", price: 70 },
-      { id: "decor_clock", tab: "decor", img: "./themes/decor_clock.png", emoji: "🕰️", name: "Đồng hồ pastel", price: 90 },
-      { id: "decor_lamp", tab: "decor", img: "./themes/decor_lamp.png", emoji: "🕯️", name: "Nến thơm ấm", price: 110 },
-      { id: "decor_headset", tab: "decor", img: "./themes/decor_headset.png", emoji: "🎧", name: "Tai nghe mini", price: 130 },
-      { id: "decor_succulent", tab: "decor", img: "./themes/decor_succulent.png", emoji: "🪴", name: "Chậu sen đá", price: 140 },
-      { id: "decor_musicbox", tab: "decor", img: "./themes/decor_musicbox.png", emoji: "🎵", name: "Hộp nhạc gỗ", price: 180 },
+      // Tab Trang trí (bệ cửa trái)
+      { id: "decor_boba", tab: "decor", img: "./themes/decor_boba.png", emoji: "🧋", name: "Ly trà sữa", price: 120 },
+      { id: "decor_coffee", tab: "decor", img: "./themes/decor_coffee.png", emoji: "🥤", name: "Cà phê muối", price: 130 },
+      { id: "decor_books", tab: "decor", img: "./themes/decor_books.png", emoji: "📚", name: "Sách tiếng Anh", price: 200 },
+      { id: "decor_clock", tab: "decor", img: "./themes/decor_clock.png", emoji: "🕰️", name: "Đồng hồ pastel", price: 260 },
+      { id: "decor_lamp", tab: "decor", img: "./themes/decor_lamp.png", emoji: "🕯️", name: "Nến thơm ấm", price: 350 },
+      { id: "decor_headset", tab: "decor", img: "./themes/decor_headset.png", emoji: "🎧", name: "Tai nghe mini", price: 420 },
+      { id: "decor_succulent", tab: "decor", img: "./themes/decor_succulent.png", emoji: "🪴", name: "Chậu sen đá", price: 240 },
+      { id: "decor_musicbox", tab: "decor", img: "./themes/decor_musicbox.png", emoji: "🎵", name: "Hộp nhạc gỗ", price: 320 },
 
+      // Tab Cửa sổ (mới - 1 lớp nhẹ nhàng)
+      { id: "win_fairy", tab: "window", emoji: "✨", name: "Dây đèn fairy lights", price: 220 },
+      { id: "win_curtain", tab: "window", emoji: "🪟", name: "Rèm voan kem", price: 300 },
+      { id: "win_chime", tab: "window", emoji: "🎐", name: "Chuông gió gốm", price: 380 },
+      { id: "win_sunset", tab: "window", emoji: "🌇", name: "Ánh nắng hoàng hôn", price: 550 },
+
+      // Tab Chậu cây
       { id: "default", tab: "pot", img: "./themes/pot_default.png", emoji: "🪴", name: "Đất nung (Gốc)", price: 0, isDefault: true },
-      { id: "pot_white", tab: "pot", img: "./themes/pot_white.png", emoji: "🤍", name: "Gốm trắng", price: 100 },
-      { id: "pot_pinkbow", tab: "pot", img: "./themes/pot_pinkbow.png", emoji: "🎀", name: "Hồng pastel nơ", price: 150 },
-      { id: "pot_matcha", tab: "pot", img: "./themes/pot_matcha.png", emoji: "🌿", name: "Xanh rêu Nhật", price: 180 },
-      { id: "pot_crystal", tab: "pot", img: "./themes/pot_crystal.png", emoji: "💎", name: "Pha lê lấp lánh", price: 280 },
-      { id: "pot_royal", tab: "pot", img: "./themes/pot_royal.png", emoji: "👑", name: "Viền vàng hoàng gia", price: 380 },
+      { id: "pot_white", tab: "pot", img: "./themes/pot_white.png", emoji: "🤍", name: "Gốm trắng", price: 180 },
+      { id: "pot_pinkbow", tab: "pot", img: "./themes/pot_pinkbow.png", emoji: "🎀", name: "Hồng pastel nơ", price: 260 },
+      { id: "pot_matcha", tab: "pot", img: "./themes/pot_matcha.png", emoji: "🌿", name: "Xanh rêu Nhật", price: 300 },
+      { id: "pot_crystal", tab: "pot", img: "./themes/pot_crystal.png", emoji: "💎", name: "Pha lê lấp lánh", price: 450 },
+      { id: "pot_royal", tab: "pot", img: "./themes/pot_royal.png", emoji: "👑", name: "Viền vàng hoàng gia", price: 600 },
 
-      { id: "pet_cat", tab: "pet", img: "./themes/pet_cat.png", emoji: "🐱", name: "Mèo mướp pastel", price: 300 },
-      { id: "pet_dog", tab: "pet", img: "./themes/pet_dog.png", emoji: "🐶", name: "Cún corgi nhỏ", price: 360 },
-      { id: "pet_bunny", tab: "pet", img: "./themes/pet_bunny.png", emoji: "🐰", name: "Thỏ trắng tai dài", price: 400 },
-      { id: "pet_fox", tab: "pet", img: "./themes/pet_fox.png", emoji: "🦊", name: "Cáo nhỏ mùa thu", price: 450 },
-      { id: "pet_mudkip", tab: "pet", img: "./themes/pet_mudkip.png", emoji: "💧", name: "Bé Mudkip hiếm", price: 550 },
+      // Tab Thú cưng
+      { id: "pet_cat", tab: "pet", img: "./themes/pet_cat.png", emoji: "🐱", name: "Mèo mướp pastel", price: 420 },
+      { id: "pet_dog", tab: "pet", img: "./themes/pet_dog.png", emoji: "🐶", name: "Cún corgi nhỏ", price: 480 },
+      { id: "pet_bunny", tab: "pet", img: "./themes/pet_bunny.png", emoji: "🐰", name: "Thỏ trắng tai dài", price: 520 },
+      { id: "pet_fox", tab: "pet", img: "./themes/pet_fox.png", emoji: "🦊", name: "Cáo nhỏ mùa thu", price: 580 },
+      { id: "pet_mudkip", tab: "pet", img: "./themes/pet_mudkip.png", emoji: "💧", name: "Bé Mudkip hiếm", price: 700 },
 
-      { id: "food_pack", tab: "petcare", emoji: "🐟", name: "Hạt (+30% no)", price: 20, consumable: true },
-      { id: "food_cupcake", tab: "petcare", emoji: "🧁", name: "Cupcake (+60% no)", price: 35, consumable: true },
-      { id: "acc_scarf", tab: "petcare", img: "./themes/acc_scarf.png", emoji: "🧣", name: "Khăn choàng len", price: 120 },
-      { id: "acc_hat", tab: "petcare", img: "./themes/acc_hat.png", emoji: "🎩", name: "Mũ len / Nón", price: 150 },
-      { id: "acc_glasses", tab: "petcare", img: "./themes/acc_glasses.png", emoji: "🕶️", name: "Kính râm ngầu", price: 180 }
+      // Tab Thức ăn & Phụ kiện
+      { id: "food_pack", tab: "petcare", emoji: "🐟", name: "Hạt (+30% no)", price: 30, consumable: true },
+      { id: "food_cupcake", tab: "petcare", emoji: "🧁", name: "Cupcake (+60% no)", price: 50, consumable: true },
+      { id: "acc_scarf", tab: "petcare", img: "./themes/acc_scarf.png", emoji: "🧣", name: "Khăn choàng len", price: 180 },
+      { id: "acc_hat", tab: "petcare", img: "./themes/acc_hat.png", emoji: "🎩", name: "Mũ len / Nón", price: 220 },
+      { id: "acc_glasses", tab: "petcare", img: "./themes/acc_glasses.png", emoji: "🕶️", name: "Kính râm ngầu", price: 260 }
     ];
 
     const PET_IMAGES = {
@@ -874,6 +938,31 @@
       applyStageClasses();
     }
 
+    function getActiveWindowDecor() {
+      if (currentStudent && currentStudent.activeWindow) return currentStudent.activeWindow;
+      try {
+        return localStorage.getItem(`garden_window_${studentId}`) || "none";
+      } catch (e) {
+        return "none";
+      }
+    }
+
+    function renderWindowDecor(winId) {
+      const slot = document.getElementById("windowDecorSlot");
+      if (!slot) return;
+      if (winId === "win_fairy") {
+        slot.innerHTML = `<div class="win-fairy"><span>✨</span><span>💡</span><span>✨</span><span>💡</span><span>✨</span></div>`;
+      } else if (winId === "win_curtain") {
+        slot.innerHTML = `<div class="win-curtain"></div>`;
+      } else if (winId === "win_chime") {
+        slot.innerHTML = `<div class="win-chime">🎐</div>`;
+      } else if (winId === "win_sunset") {
+        slot.innerHTML = `<div class="win-sunset"></div>`;
+      } else {
+        slot.innerHTML = "";
+      }
+    }
+
     function drawWheel() {
       const canvas = document.getElementById("wheelCanvas");
       const ctx = canvas.getContext("2d");
@@ -946,6 +1035,8 @@
       } else {
         decorEl.innerHTML = "";
       }
+
+      renderWindowDecor(getActiveWindowDecor());
 
       const petSlot = document.getElementById("deskPetSlot");
       const pet = data.pet || { type: "none", hunger: 100, hat: "none", scarf: "none", glasses: "none" };
@@ -1061,6 +1152,7 @@
       const owned = currentStudent.owned || [];
       const coins = Number(currentStudent.coins) || 0;
       const pet = currentStudent.pet || {};
+      const activeWin = getActiveWindowDecor();
       const items = SHOP_ITEMS.filter((it) => it.tab === currentShopTab);
       document.getElementById("shopCoins").textContent = coins;
 
@@ -1069,6 +1161,7 @@
         let isEquipped = false;
         if (it.id === "default" && (!currentStudent.activePot || currentStudent.activePot === "default")) isEquipped = true;
         if (it.tab === "decor" && currentStudent.activeDecor === it.id) isEquipped = true;
+        if (it.tab === "window" && activeWin === it.id) isEquipped = true;
         if (it.tab === "pot" && currentStudent.activePot === it.id) isEquipped = true;
         if (it.tab === "pet" && pet.type === it.id.replace("pet_", "")) isEquipped = true;
         if (it.id === "acc_hat" && pet.hat === "acc_hat") isEquipped = true;
@@ -1083,7 +1176,7 @@
         if (it.consumable) {
           btnHtml = `<button class="btn-buy" ${coins < it.price ? "disabled" : ""} onclick="buyItem('${it.id}')">Mua ngay</button>`;
         } else if (isEquipped) {
-          btnHtml = `<button class="btn-buy equipped" onclick="equipItem('${it.id}', '${it.tab}')">${it.tab === "petcare" ? "Đang đeo (Tháo)" : "Đang dùng"}</button>`;
+          btnHtml = `<button class="btn-buy equipped" onclick="equipItem('${it.id}', '${it.tab}')">${it.tab === "petcare" || it.tab === "window" ? "Đang dùng (Tắt)" : "Đang dùng"}</button>`;
         } else if (isOwned) {
           btnHtml = `<button class="btn-buy owned" onclick="equipItem('${it.id}', '${it.tab}')">Trang bị</button>`;
         } else {
@@ -1112,6 +1205,19 @@
     }
 
     async function equipItem(itemId, tab) {
+      if (tab === "window") {
+        const current = getActiveWindowDecor();
+        const nextVal = current === itemId ? "none" : itemId;
+        try { localStorage.setItem(`garden_window_${studentId}`, nextVal); } catch (e) {}
+        if (currentStudent) currentStudent.activeWindow = nextVal;
+        renderWindowDecor(nextVal);
+        renderShopGrid();
+        try {
+          await fetch(`${API_URL}?action=equip&studentId=${encodeURIComponent(studentId)}&itemId=${encodeURIComponent(itemId)}&slot=window`);
+        } catch (e) {}
+        return;
+      }
+
       try {
         const slot = tab === "pot" ? "pot" : "";
         const res = await fetch(`${API_URL}?action=equip&studentId=${encodeURIComponent(studentId)}&itemId=${encodeURIComponent(itemId)}&slot=${slot}`);
