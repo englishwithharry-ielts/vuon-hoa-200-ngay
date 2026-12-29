@@ -164,6 +164,10 @@
       object-position: top center;
       padding: 0 2%;
     }
+    .win-img-curtain {
+      object-fit: fill;
+      opacity: 0.9;
+    }
     .win-img-chime {
       width: 13%;
       height: auto;
@@ -175,50 +179,47 @@
       transform-origin: top center;
       animation: chimeSway 3.4s ease-in-out infinite;
     }
-    .win-fairy {
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      display: flex; justify-content: space-around; align-items: center;
-      padding: 4px 10px;
-      border-bottom: 1.5px solid rgba(251, 191, 36, 0.55);
-      border-radius: 0 0 50% 50% / 0 0 12px 12px;
-      font-size: 11px;
-      opacity: 0.92;
-      animation: twinkle 2.4s ease-in-out infinite;
-    }
-    .win-curtain {
-      position: absolute; inset: 0;
-      display: flex; justify-content: space-between;
-    }
-    .win-curtain::before, .win-curtain::after {
-      content: "";
-      width: 18%;
-      height: 100%;
-      background: linear-gradient(180deg, rgba(255, 250, 240, 0.78), rgba(255, 245, 238, 0.42));
-      border-bottom: 2px dashed rgba(244, 114, 182, 0.25);
-    }
-    .win-curtain::before { border-right: 1px solid rgba(255,255,255,0.65); border-bottom-right-radius: 40%; }
-    .win-curtain::after { border-left: 1px solid rgba(255,255,255,0.65); border-bottom-left-radius: 40%; }
-    .win-chime {
-      position: absolute; top: 2%; left: 6%;
-      font-size: 24px;
-      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.18));
-      animation: chimeSway 3.4s ease-in-out infinite;
-      transform-origin: top center;
-    }
     @keyframes chimeSway {
       0%, 100% { transform: rotate(-6deg); }
       50% { transform: rotate(6deg); }
     }
-    .win-sunset {
-      position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(251, 146, 60, 0.30) 0%, rgba(244, 114, 182, 0.22) 55%, rgba(253, 224, 71, 0.14) 100%);
+
+    /* Hiệu ứng CSS sạch cho 3 món nền/thời tiết (không đè mất cảnh .webp) */
+    .win-fx-sunset {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(254, 240, 138, 0.35), transparent 45%),
+        linear-gradient(180deg, rgba(251, 146, 60, 0.24), rgba(244, 114, 182, 0.18));
       mix-blend-mode: soft-light;
+      pointer-events: none;
     }
-    .win-aurora {
-      position: absolute; inset: 0;
-      background: linear-gradient(135deg, rgba(52, 211, 153, 0.28) 0%, rgba(129, 140, 248, 0.28) 50%, rgba(192, 132, 252, 0.22) 100%);
-      mix-blend-mode: screen;
+    .win-fx-aurora {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(52, 211, 153, 0.22), rgba(129, 140, 248, 0.24), rgba(192, 132, 252, 0.18));
+      filter: blur(6px);
+      animation: auroraWave 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .win-fx-rain {
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          102deg,
+          rgba(255, 255, 255, 0) 0px,
+          rgba(255, 255, 255, 0) 14px,
+          rgba(224, 242, 254, 0.42) 15px,
+          rgba(255, 255, 255, 0) 16px
+        );
+      background-size: 140px 140px;
+      animation: rainSlide 0.9s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes rainSlide {
+      from { background-position: 0 0; }
+      to { background-position: -28px 140px; }
     }
 
     /* Giữ nguyên trọn vẹn khung gỗ & bệ bàn */
@@ -634,7 +635,7 @@
             </div>
           </div>
 
-          <!-- Khe trang trí khung cửa sổ (1 layer gọn mắt) -->
+          <!-- Khe trang trí khung cửa sổ (PNG cho viền/treo, CSS FX cho hiệu ứng) -->
           <div class="window-decor-slot" id="windowDecorSlot" aria-hidden="true"></div>
 
           <img src="./themes/window_frame.png" alt="Khung cửa sổ gỗ" class="window-frame-overlay" />
@@ -790,12 +791,13 @@
       { id: "decor_camera", tab: "decor", img: "./themes/decor_camera.png", emoji: "📷", name: "Máy ảnh phim (Hiếm)", price: 620 },
       { id: "decor_lantern", tab: "decor", img: "./themes/decor_lantern.png", emoji: "🏮", name: "Đèn lồng Hội An (Hiếm)", price: 650 },
 
-      // Tab Cửa sổ (1 lớp nhẹ nhàng, ưu tiên ảnh PNG nếu đã cắt)
+      // Tab Cửa sổ: PNG thật cho viền/treo; hiệu ứng CSS sạch cho hoàng hôn, cực quang, mưa
       { id: "win_fairy", tab: "window", img: "./themes/win_fairy.png", emoji: "✨", name: "Dây đèn fairy lights", price: 220 },
       { id: "win_curtain", tab: "window", img: "./themes/win_curtain.png", emoji: "🪟", name: "Rèm voan kem", price: 300 },
       { id: "win_chime", tab: "window", img: "./themes/win_chime.png", emoji: "🎐", name: "Chuông gió gốm", price: 380 },
-      { id: "win_sunset", tab: "window", img: "./themes/win_sunset.png", emoji: "🌇", name: "Ánh nắng hoàng hôn", price: 550 },
-      { id: "win_aurora", tab: "window", img: "./themes/win_aurora.png", emoji: "🌌", name: "Cực quang đêm sao (Hiếm)", price: 750 },
+      { id: "win_rain", tab: "window", emoji: "🌧️", name: "Mưa rơi nhẹ", price: 280 },
+      { id: "win_sunset", tab: "window", emoji: "🌇", name: "Ánh nắng hoàng hôn", price: 550 },
+      { id: "win_aurora", tab: "window", emoji: "🌌", name: "Cực quang đêm sao (Hiếm)", price: 750 },
 
       // Tab Chậu cây
       { id: "default", tab: "pot", img: "./themes/pot_default.png", emoji: "🪴", name: "Đất nung (Gốc)", price: 0, isDefault: true },
@@ -992,30 +994,32 @@
     function renderWindowDecor(winId) {
       const slot = document.getElementById("windowDecorSlot");
       if (!slot) return;
+
       if (!winId || winId === "none") {
         slot.innerHTML = "";
         return;
       }
 
-      const fallbackMap = {
-        win_fairy: `<div class="win-fairy"><span>✨</span><span>💡</span><span>✨</span><span>💡</span><span>✨</span></div>`,
-        win_curtain: `<div class="win-curtain"></div>`,
-        win_chime: `<div class="win-chime">🎐</div>`,
-        win_sunset: `<div class="win-sunset"></div>`,
-        win_aurora: `<div class="win-aurora"></div>`
-      };
+      if (winId === "win_sunset") {
+        slot.innerHTML = `<div class="win-fx-sunset"></div>`;
+        return;
+      }
+      if (winId === "win_aurora") {
+        slot.innerHTML = `<div class="win-fx-aurora"></div>`;
+        return;
+      }
+      if (winId === "win_rain") {
+        slot.innerHTML = `<div class="win-fx-rain"></div>`;
+        return;
+      }
+
       const cls =
         winId === "win_fairy" ? "win-img-overlay win-img-fairy" :
+        winId === "win_curtain" ? "win-img-overlay win-img-curtain" :
         winId === "win_chime" ? "win-img-overlay win-img-chime" :
         "win-img-overlay";
 
-      slot.innerHTML = `<img src="./themes/${winId}.png" alt="${winId}" class="${cls}" />`;
-      const img = slot.querySelector("img");
-      if (img) {
-        img.onerror = () => {
-          slot.innerHTML = fallbackMap[winId] || "";
-        };
-      }
+      slot.innerHTML = `<img src="./themes/${winId}.png" alt="${winId}" class="${cls}" onerror="this.remove()" />`;
     }
 
     function drawWheel() {
